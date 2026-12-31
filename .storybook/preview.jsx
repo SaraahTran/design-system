@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
-import { useDarkMode } from 'storybook-dark-mode';
+import { addons } from 'storybook/preview-api';
+import { DARK_MODE_EVENT_NAME } from 'storybook-dark-mode';
 import { lightTheme, darkTheme } from './theme.js';
 import '../src/tokens.css';
 import '../src/design-system.css';
@@ -12,10 +13,19 @@ import { themes } from '../src/tokens.js';
 // dark-mode toolbar toggle, colour is the addon-themes toolbar,
 // tokens are combined into each section with each specimen.
 function ModeWrapper({ children }) {
-  const dark = useDarkMode();
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const channel = addons.getChannel();
+    const onDark = (value) => setDark(Boolean(value));
+    channel.on(DARK_MODE_EVENT_NAME, onDark);
+    return () => channel.off(DARK_MODE_EVENT_NAME, onDark);
+  }, []);
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-mode-source', 'saved');
+    if (!document.documentElement.getAttribute('data-main-theme')) {
+      document.documentElement.setAttribute('data-main-theme', themes[0].id);
+    }
     window.__dsSyncModeUI?.();
   }, [dark]);
   useEffect(() => {
@@ -25,13 +35,17 @@ function ModeWrapper({ children }) {
   }, []);
   return <div className="ds-root" data-mode={dark ? 'dark' : 'light'}>{children}</div>;
 }
+const themeDecorator = withThemeByDataAttribute({
+  themes: Object.fromEntries(themes.map((t) => [t.name, t.id])),
+  defaultTheme: 'Purple',
+  attributeName: 'data-main-theme',
+});
 const preview = {
   decorators: [
-    withThemeByDataAttribute({
-      themes: Object.fromEntries(themes.map((t) => [t.name, t.id])),
-      defaultTheme: 'Purple',
-      attributeName: 'data-main-theme',
-    }),
+    // addon-themes calls Storybook preview hooks, which Docs
+    // pages do not provide. Skip it in Docs view; SectionPage
+    // listens to the globals channel and sets the attribute.
+    (Story, context) => (context.viewMode === 'docs' ? <Story /> : themeDecorator(Story, context)),
     (Story) => (<ModeWrapper><Story /></ModeWrapper>),
   ],
   parameters: {
@@ -47,7 +61,7 @@ const preview = {
     docs: { theme: lightTheme },
     a11y: { test: 'todo' },
     darkMode: { current: 'light', light: lightTheme, dark: darkTheme, stylePreview: true },
-    options: { storySort: { order: ['Colours','Gradients','Backgrounds','Typography','Patterns','Buttons','Search','Tags','Components','Cards','Menus','Animations','Spaces'] } },
+    options: { storySort: { order: ['Colours','Gradients','Backgrounds','Typography','Patterns','Buttons','Search','Tags','Components','Cards','Menus','Background Animations','Text Animations','Spaces'] } },
   },
 };
 export default preview;

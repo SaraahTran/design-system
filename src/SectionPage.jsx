@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
-import { useGlobals } from 'storybook/preview-api';
-import { useDarkMode } from 'storybook-dark-mode';
+import React, { useEffect, useState } from 'react';
+import { addons } from 'storybook/preview-api';
+import { DARK_MODE_EVENT_NAME } from 'storybook-dark-mode';
 import { SpaceHtml } from './SpaceSection.jsx';
 import { spaceData } from './space/sections.js';
 import { Snippet } from './Snippet.jsx';
@@ -23,14 +23,32 @@ const tagNotes = {
 // One flat page per section: whole section, all types on the page,
 // copyable snippet per type for Buttons and Tags. No All entry.
 export function SectionPage({ id }) {
-  const dark = useDarkMode();
-  const [globals] = useGlobals();
+  const [dark, setDark] = useState(false);
+  const [themeName, setThemeName] = useState('Purple');
+  useEffect(() => {
+    const channel = addons.getChannel();
+    const onDark = (value) => setDark(Boolean(value));
+    const onGlobals = (payload) => {
+      const globals = payload?.globals || payload || {};
+      if (globals.theme) setThemeName(globals.theme);
+    };
+    channel.on(DARK_MODE_EVENT_NAME, onDark);
+    channel.on('globalsUpdated', onGlobals);
+    channel.on('setGlobals', onGlobals);
+    channel.on('updateGlobals', onGlobals);
+    return () => {
+      channel.off(DARK_MODE_EVENT_NAME, onDark);
+      channel.off('globalsUpdated', onGlobals);
+      channel.off('setGlobals', onGlobals);
+      channel.off('updateGlobals', onGlobals);
+    };
+  }, []);
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    const theme = themes.find((t) => t.name === globals.theme) || themes[0];
+    const theme = themes.find((t) => t.name === themeName) || themes[0];
     document.documentElement.setAttribute('data-main-theme', theme.id);
     window.__dsSyncModeUI?.();
-  }, [dark, globals.theme]);
+  }, [dark, themeName]);
   const cards = id === 'buttons' ? spaceData.buttonCards : id === 'tags' ? (spaceData.tagCards || []) : [];
   const notes = id === 'buttons' ? buttonNotes : tagNotes;
   return (

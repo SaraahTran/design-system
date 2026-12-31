@@ -113,3 +113,44 @@ the Storybook dark-mode toolbar instead of the floating space toggle.
 - Spec/details dropdowns removed entirely. Token labels stay.
 - Cannot be exact, plainly: Skills Library and Travel mini tiles, Travel globe, photo specimens with sample content, Material values not published in text specs, dark heading tints beyond purple, card shadow token, spacing scale, Weather specimen week data, browser page content, Polaroid photos and tape image.
 - Remaining Storybook chrome differences: sidebar, top toolbar, viewport/theme/dark-mode/a11y/designs controls, docs snippet blocks under Buttons and Tags, nested Components stories, and the dark-mode toolbar instead of the space floating toggle.
+
+## Audit fix latest (1 Jan 2027)
+
+- Section filter in the space: nav pills switch one section at a time,
+  the selected section is remembered per person server-side, pill
+  switches push hash history so swipe-back walks back through sections
+  and out of the space. Animations run only in the visible section and
+  on screen; hidden sections pause.
+- Weather is one specimen, in Components. An extra closing div before
+  the Weather card implicitly closed the Components section, so Weather
+  showed under every pill (Colours, Text Animations); fixed and
+  probe-verified. Day squares change the graph on one consistent scale:
+  Fri 1 Jan 27 Sunny 0%, Sat 2 Jan 24, Sun 3 Jan 21 showers 60%,
+  Mon 4 Jan 20, Tue 5 Jan 28 clear 31 high, Wed 6 Jan 26,
+  Thu 7 Jan 19 rain 80% 21 high, Fri 8 Jan 25.
+- Date Picker is the full Dashboard Select date sheet centred in its
+  own card, no calendar behind it, separate code dropdown. Calendar
+  keeps its exact Dashboard behaviour including its own picker sheet.
+- Flip Card in Cards, tap flips front to boarding pass and back, exact
+  Travel flip values; front photo is a gradient, passenger and flight
+  data are generic.
+- Rating stars are the Restaurants ten-star control: half stars, tap
+  cycle full to half to clear, peek lift and commit pop, value beside
+  the stars.
+- Text Animations labels sit above their specimens. Underline
+  Highlight uses the exact Skills Library Monospace values and the
+  sentence "This underline can be highlighted" with "highlighted"
+  underlined; typing text is "I am typing". Generic example text
+  everywhere, no personal or placeholder names.
+- Storybook: the Design System space header is removed from stories;
+  Storybook keeps its own themed sidebar and toolbar. The Docs hooks
+  error ("preview hooks can only be called inside decorators and story
+  functions") came from useGlobals/useDarkMode in Docs components and
+  the addon-themes decorator running in Docs view; both now use the
+  addons channel and the decorator is skipped in Docs. Every Storybook
+  page was verified at phone width locally with no errors. Dark mode
+  docs canvas is dark so text is readable, and docs content is kept
+  inside phone width.
+- Code dropdown CSS is matched live stylesheet rules serialised by the
+  browser, not byte-exact authored CSS text. HTML is live specimen
+  markup and JS is the behaviour block from the page script.

@@ -124,3 +124,24 @@ body { font-family: 'Geist', sans-serif; margin: 0; }
 @font-face { font-family: 'Poppins'; src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
 @font-face { font-family: 'Poppins'; src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
 @font-face { font-family: 'Poppins'; src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+
+/* Storybook chrome in dark mode and on phones: Docs pages use
+   the light docs theme, so paint the docs canvas dark when the
+   dark-mode toggle is on, otherwise dark-mode section text is
+   light on white and unreadable. Keep docs content inside the
+   phone width. */
+html[data-theme='dark'] body { background: #171A2B; }
+html[data-theme='dark'] .sbdocs-wrapper { background: #171A2B !important; }
+html[data-theme='dark'] .sbdocs-content > h1,
+html[data-theme='dark'] .sbdocs-content > h2,
+html[data-theme='dark'] .sbdocs-content > h3,
+html[data-theme='dark'] .sbdocs-content > p,
+html[data-theme='dark'] .sbdocs-content > ul li { color: #E6E8F5; }
+.sbdocs-content { max-width: 100%; box-sizing: border-box; overflow-x: clip; }
+.sbdocs-content pre, .sbdocs-content code { max-width: 100%; overflow-x: auto; }
+.sbdocs-content img { max-width: 100%; height: auto; }
+.ds-root { overflow-x: clip; }
+@media (max-width: 560px) {
+  .sbdocs-wrapper { padding: 16px 12px !important; }
+  .ds-root { padding: 16px 12px; }
+}
