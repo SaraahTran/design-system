@@ -78,7 +78,7 @@ export const shape = [
   ['radius-tile', '16px'], ['radius-card', '20px'],
   ['radius-pill', '999px'], ['radius-search', '16px'],
   ['search-height', '60px'], ['search-padding', '16px'],
-  ['radius-pill-menu', '16px'], ['radius-pill-menu-item', '12px'],
+  ['radius-rectangle-menu', '16px'], ['radius-rectangle-menu-item', '12px'],
   ['border-gradient-tile', '8px'],
 ];
 
@@ -105,8 +105,8 @@ export const systemTokens = [
 export const componentTokens = [
   ['button-primary', 'bg primary, radius 8, min-height 48'],
   ['button-secondary', 'bg secondary'],
-  ['pill-menu', 'container r16, padding 4, gap 4, blur 8; item Geist 600 14px, padding 8x22, min-height 40, r12'],
-  ['pill-menu-thumb', 'theme fill, motion-rubber'],
+  ['rectangle-menu', 'container r16, padding 4, gap 4, blur 8; item Geist 600 14px, padding 8x22, min-height 40, r12'],
+  ['rectangle-menu-thumb', 'theme fill, motion-rubber'],
   ['search-bar', 'white, r16, height 60, padding 16, Poppins 400 13px'],
   ['tag-sale', '#E06565 pill, white text, sale only'],
   ['tag-status', 'pill, Geist Bold 12px, padding 4px 12px, colour is the status'],

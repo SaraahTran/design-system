@@ -653,6 +653,529 @@ export function runSpaceScript() {
         });
       })();
 
+      /* ---------- Batch update specimens (1 Jan 2027) ---------- */
+      (function () {
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Calendar (mine): Dashboard calendar / date picker */
+        (function () {
+          var demo = document.getElementById("cal-demo");
+          if (!demo) return;
+          var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+          var SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+          var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+          var CATS = [
+            { name: "Holidays", colour: "#FDD982" },
+            { name: "Family", colour: "#D5DA6D" },
+            { name: "Personal", colour: "#BBC8FC" },
+            { name: "Admin", colour: "#FD9E65" }
+          ];
+          var EVENTS = [
+            { date: "2027-01-01", title: "New Year's Day", loc: "Holidays", cat: "Holidays" },
+            { date: "2027-01-09", title: "Family lunch", loc: "Family", cat: "Family" },
+            { date: "2027-01-17", title: "Birthday", loc: "Personal", cat: "Personal" },
+            { date: "2027-01-26", title: "Item renews — $7.99", loc: "Admin", cat: "Admin" },
+            { date: "2027-01-26", title: "Australia Day", loc: "Holidays", cat: "Holidays" }
+          ];
+          var cursor = { year: 2027, month: 0 };
+          var selected = "2027-01-01";
+          var hidden = {};
+          var grid = document.getElementById("cal-grid");
+          var tagsEl = document.getElementById("cal-tags");
+          var monthBtn = document.getElementById("cal-month-btn");
+          var detail = document.getElementById("cal-day-detail");
+          var detailInner = document.getElementById("cal-day-inner");
+          function key(y, m, d) { return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+          function parse(k) { var p = k.split("-").map(Number); return { y: p[0], m: p[1] - 1, d: p[2] }; }
+          function colourOf(cat) { var c = CATS.filter(function (x) { return x.name === cat; })[0]; return c ? c.colour : "#BCB9E0"; }
+          function visibleEvents() { return EVENTS.filter(function (e) { return !hidden[e.cat]; }); }
+          function rowHtml(ev, dayKey) {
+            var p = parse(dayKey);
+            var dow = DOW[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()];
+            return '<li class="dash-event-row"><span class="dash-date-square" aria-hidden="true">' +
+              '<span class="dash-date-dow">' + dow + '</span><span class="dash-date-num">' + p.d + "</span></span>" +
+              '<span class="dash-event-bar" style="background:' + colourOf(ev.cat) + '" aria-hidden="true"></span>' +
+              '<span class="dash-event-text"><span class="dash-event-title">' + ev.title + "</span>" +
+              '<span class="dash-event-loc">' + ev.loc + "</span></span></li>";
+          }
+          function renderTags() {
+            tagsEl.innerHTML = "";
+            CATS.forEach(function (cat) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "cal-tag";
+              b.textContent = cat.name;
+              b.setAttribute("aria-pressed", hidden[cat.name] ? "false" : "true");
+              b.setAttribute("aria-label", cat.name + " calendar");
+              b.style.borderColor = cat.colour;
+              if (!hidden[cat.name]) b.style.background = cat.colour;
+              b.addEventListener("click", function () {
+                hidden[cat.name] = !hidden[cat.name]; render();
+              });
+              tagsEl.appendChild(b);
+            });
+          }
+          function renderDetail() {
+            if (!selected) { detail.classList.remove("is-open"); return; }
+            var evs = visibleEvents().filter(function (e) { return e.date === selected; });
+            var p = parse(selected);
+            var dow = DOW[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()];
+            if (evs.length) {
+              detailInner.innerHTML = '<ul class="dash-event-list">' +
+                evs.map(function (e) { return rowHtml(e, selected); }).join("") + "</ul>";
+            } else {
+              detailInner.innerHTML = '<div class="cal-nothing"><span class="dash-date-square" aria-hidden="true">' +
+                '<span class="dash-date-dow">' + dow + '</span><span class="dash-date-num">' + p.d + "</span></span>" +
+                '<span aria-hidden="true" style="width:6px;flex:none"></span><p>Nothing on this day.</p></div>';
+            }
+            detail.classList.add("is-open");
+          }
+          function render() {
+            monthBtn.textContent = SHORT[cursor.month] + " " + cursor.year;
+            monthBtn.setAttribute("aria-label", "Change month and year, currently " + MONTHS[cursor.month] + " " + cursor.year);
+            renderTags();
+            var first = new Date(Date.UTC(cursor.year, cursor.month, 1));
+            var offset = (first.getUTCDay() + 6) % 7;
+            var start = new Date(Date.UTC(cursor.year, cursor.month, 1 - offset));
+            grid.innerHTML = "";
+            for (var i = 0; i < 42; i++) {
+              (function () {
+                var d = new Date(start.getTime() + i * 86400000);
+                var k = key(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+                var inMonth = d.getUTCMonth() === cursor.month;
+                var evs = visibleEvents().filter(function (e) { return e.date === k; });
+                var b = document.createElement("button");
+                b.type = "button"; b.className = "cal-day" + (inMonth ? "" : " is-out") +
+                  (k === selected ? " is-selected" : "") + (k === "2027-01-01" ? " is-today" : "");
+                b.setAttribute("aria-label", DOW[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] +
+                  (evs.length ? ", " + evs.length + " events" : ""));
+                b.setAttribute("aria-expanded", k === selected ? "true" : "false");
+                b.innerHTML = "<span>" + d.getUTCDate() + "</span>" + (evs.length ?
+                  '<span class="cal-dots" aria-hidden="true">' + evs.slice(0, 5).map(function (e) {
+                    return '<span class="cal-dot" style="background:' + colourOf(e.cat) + '"></span>';
+                  }).join("") + "</span>" : "");
+                b.addEventListener("click", function () {
+                  selected = selected === k ? null : k; render();
+                });
+                grid.appendChild(b);
+              })();
+            }
+            renderDetail();
+          }
+          function stepMonth(n) {
+            var idx = cursor.year * 12 + cursor.month + n;
+            cursor = { year: Math.floor(idx / 12), month: ((idx % 12) + 12) % 12 };
+            selected = null; render();
+          }
+          document.getElementById("cal-prev").addEventListener("click", function () { stepMonth(-1); });
+          document.getElementById("cal-next").addEventListener("click", function () { stepMonth(1); });
+          /* Search reveal */
+          var searchToggle = document.getElementById("cal-search-toggle");
+          var searchBox = document.getElementById("cal-search");
+          var searchInput = document.getElementById("cal-search-input");
+          var searchResults = document.getElementById("cal-search-results");
+          var searchEmpty = document.getElementById("cal-search-empty");
+          searchToggle.addEventListener("click", function () {
+            var open = searchBox.hidden;
+            searchBox.hidden = !open;
+            searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            searchToggle.setAttribute("aria-label", open ? "Close search" : "Search events");
+            if (open) searchInput.focus();
+            else { searchInput.value = ""; searchResults.innerHTML = ""; searchEmpty.hidden = true; }
+          });
+          searchInput.addEventListener("input", function () {
+            var q = searchInput.value.trim().toLowerCase();
+            if (!q) { searchResults.innerHTML = ""; searchEmpty.hidden = true; return; }
+            var matches = visibleEvents().filter(function (e) { return e.title.toLowerCase().indexOf(q) !== -1; });
+            searchResults.innerHTML = matches.map(function (e) { return rowHtml(e, e.date); }).join("");
+            searchEmpty.hidden = matches.length > 0;
+          });
+          /* Date picker */
+          var picker = document.getElementById("cal-picker");
+          var pickMonth = cursor.month, pickYear = cursor.year;
+          function renderPicker() {
+            var monthsEl = document.getElementById("cal-picker-months");
+            var yearsEl = document.getElementById("cal-picker-years");
+            monthsEl.innerHTML = ""; yearsEl.innerHTML = "";
+            SHORT.forEach(function (name, i) {
+              var b = document.createElement("button");
+              b.type = "button"; b.textContent = name;
+              b.setAttribute("aria-pressed", i === pickMonth ? "true" : "false");
+              b.addEventListener("click", function () { pickMonth = i; renderPicker(); });
+              monthsEl.appendChild(b);
+            });
+            [2026, 2027, 2028].forEach(function (y) {
+              var b = document.createElement("button");
+              b.type = "button"; b.textContent = y;
+              b.setAttribute("aria-pressed", y === pickYear ? "true" : "false");
+              b.addEventListener("click", function () { pickYear = y; renderPicker(); });
+              yearsEl.appendChild(b);
+            });
+          }
+          monthBtn.addEventListener("click", function () {
+            pickMonth = cursor.month; pickYear = cursor.year;
+            renderPicker(); picker.hidden = false;
+          });
+          document.getElementById("cal-picker-cancel").addEventListener("click", function () { picker.hidden = true; });
+          document.getElementById("cal-picker-ok").addEventListener("click", function () {
+            cursor = { year: pickYear, month: pickMonth }; selected = null;
+            picker.hidden = true; render();
+          });
+          picker.addEventListener("click", function (e) { if (e.target === picker) picker.hidden = true; });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !picker.hidden) picker.hidden = true;
+          });
+          render();
+        })();
+
+        /* Weather (mine): changes every day with the day */
+        (function () {
+          var box = document.getElementById("my-weather-box");
+          if (!box) return;
+          var DAYS = [
+            { date: "1 Jan", dow: "Fri", emoji: "☀️", condition: "Sunny", now: 27, high: 29, low: 16, rain: 0, humidity: 41, wind: 14, uv: "8 (Very high)", sun: "5:52 am – 8:47 pm", temps: [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17] },
+            { date: "2 Jan", dow: "Sat", emoji: "🌤️", condition: "Partly cloudy", now: 24, high: 26, low: 15, rain: 10, humidity: 48, wind: 18, uv: "7 (High)", sun: "5:53 am – 8:47 pm", temps: [16,15,15,16,18,20,22,24,25,26,26,25,24,23,22,20,19,18,17,17,16,16,15,15] },
+            { date: "3 Jan", dow: "Sun", emoji: "🌦️", condition: "Light showers", now: 21, high: 23, low: 14, rain: 60, humidity: 72, wind: 22, uv: "5 (Moderate)", sun: "5:53 am – 8:47 pm", temps: [15,14,14,15,16,18,19,21,22,23,23,22,21,20,19,18,17,16,16,15,15,14,14,14] },
+            { date: "4 Jan", dow: "Mon", emoji: "☁️", condition: "Overcast", now: 20, high: 22, low: 13, rain: 30, humidity: 64, wind: 16, uv: "4 (Moderate)", sun: "5:54 am – 8:47 pm", temps: [14,13,13,14,15,17,18,20,21,22,22,21,20,19,18,17,16,15,15,14,14,13,13,13] },
+            { date: "5 Jan", dow: "Tue", emoji: "☀️", condition: "Clear sky", now: 28, high: 31, low: 17, rain: 0, humidity: 36, wind: 12, uv: "9 (Very high)", sun: "5:54 am – 8:46 pm", temps: [18,17,17,18,20,23,25,27,29,30,31,31,30,29,27,25,23,22,21,20,19,19,18,18] },
+            { date: "6 Jan", dow: "Wed", emoji: "🌤️", condition: "Mostly clear", now: 26, high: 28, low: 16, rain: 5, humidity: 44, wind: 15, uv: "8 (Very high)", sun: "5:55 am – 8:46 pm", temps: [17,16,16,17,19,21,23,25,26,27,28,28,27,26,24,23,21,20,19,18,18,17,17,16] },
+            { date: "7 Jan", dow: "Thu", emoji: "🌧️", condition: "Rain", now: 19, high: 21, low: 13, rain: 80, humidity: 81, wind: 26, uv: "3 (Moderate)", sun: "5:55 am – 8:46 pm", temps: [14,13,13,14,15,16,17,19,20,21,21,20,19,18,17,16,15,15,14,14,13,13,13,13] },
+            { date: "8 Jan", dow: "Fri", emoji: "☀️", condition: "Sunny", now: 25, high: 27, low: 15, rain: 0, humidity: 40, wind: 13, uv: "8 (Very high)", sun: "5:56 am – 8:46 pm", temps: [16,15,15,16,18,20,22,24,25,26,27,27,26,25,23,22,20,19,18,17,17,16,16,15] }
+          ];
+          var METRICS = {
+            temperature: { colour: "#E0AC3A", fill: "#FDD982", unit: "°" },
+            precipitation: { colour: "#7E93E0", fill: "#BBC8FC", unit: "%" },
+            wind: { colour: "#8F83D8", fill: "#BCB9E0", unit: "" }
+          };
+          var dayIndex = 0, metric = "temperature";
+          function tempColour(t) { return t >= 28 ? "#E07B39" : t >= 24 ? "#E0AC3A" : t >= 19 ? "#A9B73C" : "#7E93E0"; }
+          function values(day) {
+            if (metric === "temperature") return day.temps;
+            return day.temps.map(function (t, h) {
+              if (metric === "precipitation") return Math.max(0, Math.min(100, day.rain + Math.round(Math.sin(h / 3.4) * 18)));
+              return Math.max(2, day.wind + Math.round(Math.sin(h / 2.8) * 6));
+            });
+          }
+          function draw() {
+            var day = DAYS[dayIndex];
+            document.getElementById("my-weather-emoji").textContent = day.emoji;
+            document.getElementById("my-weather-temp").textContent =
+              (metric === "wind" ? day.wind + " km/h" : day.now + "°");
+            document.getElementById("my-weather-condition").textContent = day.condition;
+            document.getElementById("my-weather-rain").textContent = day.rain + "% chance of rain";
+            document.getElementById("my-weather-when").textContent = day.dow + " " + day.date;
+            box.querySelectorAll("[data-my-metric]").forEach(function (b) {
+              var on = b.getAttribute("data-my-metric") === metric;
+              b.classList.toggle("is-selected", on);
+              b.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            var vals = values(day);
+            var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+            if (metric === "precipitation") { min = 0; max = 100; }
+            if (max - min < 8) { var mid = (min + max) / 2; min = mid - 4; max = mid + 4; }
+            var W = 320, H = 148, padX = 18, top = 26, base = H - 30;
+            var pts = vals.map(function (v, i) {
+              return { x: padX + i * (W - padX * 2) / 23, y: base - (v - min) / (max - min) * (base - top), v: v };
+            });
+            var line = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+            for (var i = 0; i < pts.length - 1; i++) {
+              var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+              line += " C " + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + " " + (p1.y + (p2.y - p0.y) / 6).toFixed(1) +
+                ", " + (p2.x - (p3.x - p1.x) / 6).toFixed(1) + " " + (p2.y - (p3.y - p1.y) / 6).toFixed(1) +
+                ", " + p2.x.toFixed(1) + " " + p2.y.toFixed(1);
+            }
+            var cfg = METRICS[metric];
+            var labels = pts.filter(function (_, i) { return i % 3 === 0; }).map(function (p) {
+              return '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) +
+                '" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">' +
+                Math.round(p.v) + cfg.unit + "</text>";
+            }).join("");
+            var hours = ["12 AM","3 AM","6 AM","9 AM","12 PM","3 PM","6 PM","9 PM"].map(function (h, i) {
+              return '<text x="' + (padX + i * 3 * (W - padX * 2) / 23).toFixed(1) + '" y="' + (H - 8) +
+                '" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" opacity="0.65">' + h + "</text>";
+            }).join("");
+            var chart = document.getElementById("my-weather-chart");
+            chart.setAttribute("aria-label", "Hourly " + metric + " curve for " + day.dow + " " + day.date);
+            chart.innerHTML = '<path d="' + line + " L " + pts[23].x.toFixed(1) + " " + base + " L " + pts[0].x.toFixed(1) + " " + base +
+              ' Z" fill="' + cfg.fill + '" opacity="0.45"/><path d="' + line + '" fill="none" stroke="' + cfg.colour +
+              '" stroke-width="2.5" stroke-linecap="round"/>' + labels + hours;
+            var daysEl = document.getElementById("my-weather-days");
+            daysEl.innerHTML = "";
+            DAYS.forEach(function (d, i) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "my-weather-day" + (i === dayIndex ? " is-selected" : "");
+              b.setAttribute("aria-pressed", i === dayIndex ? "true" : "false");
+              b.setAttribute("aria-label", d.dow + " " + d.date + " — show its weather");
+              b.innerHTML = '<span class="d-date">' + d.date + '</span><span class="d-dow">' + d.dow +
+                '</span><span class="d-emoji" aria-hidden="true">' + d.emoji + '</span>' +
+                '<span class="d-temps"><span style="color:' + tempColour(d.high) + '">' + d.high + "°</span> " +
+                '<span style="color:' + tempColour(d.low) + '">' + d.low + "°</span></span>";
+              b.addEventListener("click", function () { dayIndex = i; draw(); });
+              daysEl.appendChild(b);
+            });
+            document.getElementById("my-weather-detail").innerHTML =
+              "<h5>" + day.emoji + " " + day.date + " " + day.dow +
+              ' <span style="font-weight:400">· <span style="color:' + tempColour(day.high) + '">' + day.high +
+              "°</span> / " + '<span style="color:' + tempColour(day.low) + '">' + day.low + "°</span></span></h5>" +
+              '<dl class="dropdown-panel">' +
+              '<div class="dropdown-row dropdown-row--short"><dt class="dropdown-label">Precipitation</dt><dd class="dropdown-value">Up to ' + day.rain + '% chance of rain</dd></div>' +
+              '<div class="dropdown-row dropdown-row--short"><dt class="dropdown-label">Humidity</dt><dd class="dropdown-value">' + day.humidity + '%</dd></div>' +
+              '<div class="dropdown-row dropdown-row--short"><dt class="dropdown-label">Wind</dt><dd class="dropdown-value">Up to ' + day.wind + ' km/h</dd></div>' +
+              '<div class="dropdown-row dropdown-row--short"><dt class="dropdown-label">UV</dt><dd class="dropdown-value">' + day.uv + "</dd></div>" +
+              '<div class="dropdown-row dropdown-row--short"><dt class="dropdown-label">Sun</dt><dd class="dropdown-value">' + day.sun + "</dd></div></dl>";
+          }
+          box.querySelectorAll("[data-my-metric]").forEach(function (b) {
+            b.addEventListener("click", function () { metric = b.getAttribute("data-my-metric"); draw(); });
+          });
+          draw();
+        })();
+
+        /* Cards versions */
+        document.querySelectorAll("[data-fan] .fan-win").forEach(function (win) {
+          win.addEventListener("click", function () {
+            win.parentElement.querySelectorAll(".fan-win").forEach(function (w) { w.classList.remove("is-front"); });
+            win.classList.add("is-front");
+          });
+        });
+        document.querySelectorAll("[data-stamp]").forEach(function (stamp) {
+          stamp.addEventListener("click", function () {
+            var ink = stamp.querySelector(".mini-stamp-ink");
+            var on = stamp.getAttribute("aria-pressed") === "true";
+            stamp.setAttribute("aria-pressed", on ? "false" : "true");
+            if (ink) ink.hidden = on;
+          });
+        });
+        document.querySelectorAll("[data-folder]").forEach(function (folder) {
+          folder.addEventListener("click", function () {
+            var open = folder.getAttribute("data-open") === "true";
+            folder.setAttribute("data-open", open ? "false" : "true");
+            folder.setAttribute("aria-expanded", open ? "false" : "true");
+          });
+        });
+        document.querySelectorAll("[data-pin]").forEach(function (pin) {
+          pin.addEventListener("click", function () {
+            var stage = pin.closest(".version-stage");
+            var card = stage.querySelector("[data-pin-card]");
+            card.querySelector("[data-pin-name]").textContent = pin.getAttribute("data-name");
+            card.querySelector("[data-pin-meta]").textContent = pin.getAttribute("data-meta");
+            card.querySelector("[data-pin-addr]").textContent = pin.getAttribute("data-addr");
+            card.hidden = false;
+          });
+        });
+
+        /* Carousels versions */
+        document.querySelectorAll("[data-cycle]").forEach(function (stage) {
+          var track = stage.querySelector(".cycle-track");
+          var labelEl = stage.querySelector("[data-cycle-label]");
+          var subEl = stage.querySelector("[data-cycle-sub]");
+          var labels = Array.prototype.map.call(stage.querySelectorAll(".dvd-labels span"), function (s) { return s.textContent; });
+          var count = track ? track.children.length : Math.max(labels.length, 1);
+          var index = 0;
+          var dotsEl = stage.querySelector("[data-cycle-dots]");
+          function render() {
+            if (track) {
+              var slideW = track.children[0] ? track.children[0].offsetWidth + (stage.querySelector(".film-track") ? 10 : 0) : 0;
+              track.style.transform = "translateX(" + (-index * slideW) + "px)";
+            }
+            if (labelEl && labels[index]) {
+              var parts = labels[index].split("|");
+              labelEl.textContent = parts[0];
+              if (subEl && parts[1]) subEl.textContent = parts[1];
+            }
+            if (dotsEl) {
+              dotsEl.innerHTML = "";
+              for (var i = 0; i < count; i++) {
+                var d = document.createElement("span");
+                if (i === index) d.className = "is-active";
+                dotsEl.appendChild(d);
+              }
+            }
+          }
+          var prev = stage.querySelector("[data-cycle-prev]");
+          var next = stage.querySelector("[data-cycle-next]");
+          if (prev) prev.addEventListener("click", function () { index = (index - 1 + count) % count; render(); });
+          if (next) next.addEventListener("click", function () { index = (index + 1) % count; render(); });
+          render();
+        });
+        document.querySelectorAll("[data-swap]").forEach(function (stack) {
+          stack.addEventListener("click", function () {
+            var cards = stack.querySelectorAll(".swap-card");
+            var front = cards[cards.length - 1];
+            stack.insertBefore(front, cards[0]);
+          });
+        });
+
+        /* Background animations: stir with the cursor */
+        document.querySelectorAll("[data-bg-stir]").forEach(function (stage) {
+          stage.addEventListener("pointermove", function (e) {
+            var r = stage.getBoundingClientRect();
+            stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+            stage.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+          });
+        });
+
+        /* Text animations */
+        function playText(stage) {
+          stage.classList.remove("is-playing");
+          void stage.offsetWidth;
+          stage.classList.add("is-playing");
+        }
+        document.querySelectorAll("[data-text-replay]").forEach(function (stage) {
+          stage.addEventListener("click", function () { playText(stage); });
+          if ("IntersectionObserver" in window && !reduceMotion) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { playText(stage); io.disconnect(); } });
+            }, { threshold: 0.4 });
+            io.observe(stage);
+          } else playText(stage);
+        });
+        document.querySelectorAll("[data-typing]").forEach(function (stage) {
+          var out = stage.querySelector("[data-typing-text]");
+          var text = "I love web development";
+          var timer = null;
+          function type() {
+            if (reduceMotion) { out.textContent = text; return; }
+            var i = 0; out.textContent = "";
+            window.clearInterval(timer);
+            timer = window.setInterval(function () {
+              if (document.hidden) return;
+              i++; out.textContent = text.slice(0, i);
+              if (i >= text.length) window.clearInterval(timer);
+            }, 65);
+          }
+          stage.addEventListener("click", type);
+          if ("IntersectionObserver" in window) {
+            var io2 = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { type(); io2.disconnect(); } });
+            }, { threshold: 0.4 });
+            io2.observe(stage);
+          } else type();
+        });
+        document.querySelectorAll("[data-count-up]").forEach(function (stage) {
+          var num = stage.querySelector("[data-count-num]");
+          var raf = null;
+          function count() {
+            if (reduceMotion) { num.textContent = "407"; return; }
+            var start = null;
+            window.cancelAnimationFrame(raf);
+            function step(ts) {
+              if (!start) start = ts;
+              var p = Math.min(1, (ts - start) / 1600);
+              num.textContent = Math.round(407 * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) raf = window.requestAnimationFrame(step);
+            }
+            raf = window.requestAnimationFrame(step);
+          }
+          stage.addEventListener("click", count);
+          stage.addEventListener("mouseenter", count);
+          if ("IntersectionObserver" in window) {
+            var io3 = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { count(); io3.disconnect(); } });
+            }, { threshold: 0.4 });
+            io3.observe(stage);
+          }
+        });
+
+        /* Slider types */
+        document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
+          var range = wrap.querySelector(".weather-scrub-range");
+          var tempEl = wrap.querySelector("[data-scrub-temp]");
+          var timeEl = wrap.querySelector("[data-scrub-time]");
+          var temps = [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17];
+          function sync() {
+            var h = Number(range.value);
+            tempEl.textContent = temps[h] + "°";
+            timeEl.textContent = (h % 12 === 0 ? 12 : h % 12) + " " + (h < 12 ? "AM" : "PM");
+          }
+          range.addEventListener("input", sync); sync();
+        });
+        document.querySelectorAll("[data-compare]").forEach(function (wrap) {
+          var range = wrap.querySelector(".compare-range");
+          var before = wrap.querySelector("[data-compare-before]");
+          var line = wrap.querySelector("[data-compare-line]");
+          function sync() {
+            before.style.clipPath = "inset(0 " + (100 - Number(range.value)) + "% 0 0)";
+            line.style.left = range.value + "%";
+          }
+          range.addEventListener("input", sync); sync();
+        });
+        document.querySelectorAll(".day-slider-demo .day-slider-input").forEach(function (range) {
+          var label = range.closest(".day-slider-demo").querySelector("[data-day-label]");
+          range.addEventListener("input", function () { label.textContent = "Day " + range.value; });
+        });
+
+        /* Dashboard specimens */
+        document.querySelectorAll("[data-mood-row] .mood-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var was = btn.getAttribute("aria-pressed") === "true";
+            btn.parentElement.querySelectorAll(".mood-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", was ? "false" : "true");
+          });
+        });
+        document.querySelectorAll("[data-journal-save]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var saved = btn.parentElement.querySelector("[data-journal-saved]");
+            if (saved) saved.hidden = false;
+          });
+        });
+        document.querySelectorAll("[data-train-tiles] .train-tile-head").forEach(function (head) {
+          head.addEventListener("click", function () {
+            var body = head.parentElement.querySelector(".train-tile-body");
+            var open = head.getAttribute("aria-expanded") === "true";
+            head.setAttribute("aria-expanded", open ? "false" : "true");
+            if (body) body.hidden = open;
+          });
+        });
+        document.querySelectorAll("[data-note-list] .note-tick").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var on = btn.getAttribute("aria-pressed") === "true";
+            btn.setAttribute("aria-pressed", on ? "false" : "true");
+            var circle = btn.querySelector(".note-circle");
+            var item = btn.querySelector(".note-item");
+            circle.classList.toggle("is-ticked", !on);
+            circle.textContent = on ? "" : "✓";
+            item.classList.toggle("is-ticked", !on);
+          });
+        });
+
+        /* Travel specimens */
+        document.querySelectorAll("[data-globe-chip]").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var hint = chip.parentElement.querySelector("[data-globe-hint]");
+            if (hint) hint.textContent = chip.textContent;
+          });
+        });
+        document.querySelectorAll("[data-stamp-book-toggle] button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var wrap = btn.closest(".stamp-book-demo");
+            wrap.querySelectorAll("[data-book-mode]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            wrap.querySelector("[data-stamp-grid]").classList.toggle("is-year", btn.getAttribute("data-book-mode") === "year");
+          });
+        });
+        document.querySelectorAll("[data-flight-flip]").forEach(function (card) {
+          card.addEventListener("click", function () {
+            var flipped = card.getAttribute("aria-pressed") === "true";
+            card.setAttribute("aria-pressed", flipped ? "false" : "true");
+            card.querySelector(".flight-front-demo").hidden = !flipped;
+            card.querySelector(".flight-back-demo").hidden = flipped;
+          });
+        });
+        document.querySelectorAll("[data-rating]").forEach(function (group) {
+          var stars = Array.prototype.slice.call(group.querySelectorAll("button"));
+          var note = group.parentElement.querySelector("[data-rating-note]");
+          var value = 4;
+          function render() {
+            stars.forEach(function (s, i) { s.setAttribute("aria-checked", i < value ? "true" : "false"); });
+            if (note) note.textContent = value ? value + " / 5" : "No rating";
+          }
+          stars.forEach(function (s, i) {
+            s.addEventListener("click", function () { value = value === i + 1 ? 0 : i + 1; render(); });
+          });
+          render();
+        });
+      })();
+
       /* ---------- Spaces dropdowns: each space expands on its own ---------- */
       document.querySelectorAll(".space-toggle").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1052,7 +1575,7 @@ export function runSpaceScript() {
         setupTimePicker(document.getElementById("dial-time-picker"), "dial");
       })();
       /* Material components: Bottom Sheet, Switch, Checkbox,
-         Slider, Snackbar, Text Field (31 Dec 2026) */
+         Slider, Text Field (31 Dec 2026) */
       (function () {
         /* Switch + Checkbox toggles */
         document.querySelectorAll(".m3-switch").forEach(function (el) {
@@ -1071,32 +1594,6 @@ export function runSpaceScript() {
           });
         });
 
-        /* Snackbar */
-        var snackbar = document.getElementById("snackbar");
-        var snackTimer = null;
-        function hideSnackbar() {
-          if (!snackbar) return;
-          snackbar.classList.remove("is-open");
-          if (snackTimer) { clearTimeout(snackTimer); snackTimer = null; }
-          setTimeout(function () {
-            if (!snackbar.classList.contains("is-open")) snackbar.hidden = true;
-          }, 300);
-        }
-        function showSnackbar() {
-          if (!snackbar) return;
-          snackbar.hidden = false;
-          requestAnimationFrame(function () {
-            snackbar.classList.add("is-open");
-          });
-          if (snackTimer) clearTimeout(snackTimer);
-          snackTimer = setTimeout(hideSnackbar, 6000);
-        }
-        var snackShow = document.getElementById("snackbar-show");
-        if (snackShow) snackShow.addEventListener("click", showSnackbar);
-        ["snackbar-action", "snackbar-close"].forEach(function (id) {
-          var b = document.getElementById(id);
-          if (b) b.addEventListener("click", hideSnackbar);
-        });
 
         /* Bottom sheet */
         var sheet = document.getElementById("bottom-sheet");

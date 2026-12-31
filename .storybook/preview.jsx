@@ -39,7 +39,7 @@ const preview = {
     docs: { theme: lightTheme },
     a11y: { test: 'todo' },
     darkMode: { current: 'light', light: lightTheme, dark: darkTheme, stylePreview: true },
-    options: { storySort: { order: ['Colours','Gradients','Backgrounds','Typography','Patterns','Buttons','Search','Tags','Components','Animations','Spaces'] } },
+    options: { storySort: { order: ['Colours','Gradients','Backgrounds','Typography','Patterns','Buttons','Search','Tags','Components','Cards','Menus','Animations','Spaces'] } },
   },
 };
 export default preview;

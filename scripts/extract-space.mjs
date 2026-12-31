@@ -26,7 +26,7 @@ function extractElement(html, start) {
   }
   throw new Error('unbalanced at ' + start);
 }
-const sectionIds = ['colours','gradients','backgrounds','typography','patterns','buttons','search','tags','components','animations','spaces'];
+const sectionIds = ['colours','gradients','backgrounds','typography','patterns','buttons','search','tags','components','cards','menus','animations','spaces'];
 const sections = {};
 sectionIds.forEach((id, i) => {
   const start = markup.indexOf(`<section id="${id}"`);
