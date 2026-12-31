@@ -1522,18 +1522,27 @@
         display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
       }
       .tag-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.5; }
+      /* Sale tag, Wishlist OnSaleBadge exact: pill · red-dark
+         #E06565 · white Geist SemiBold 600 · tag icon, 6px gap ·
+         shadow 0 2px 8px rgba(0,22,102,0.18). Small 11px,
+         padding 2px 8px, 12px icon; medium 12px, padding
+         4px 10px, 14px icon. Same in light and dark. */
       .sale-tag {
-        display: inline-flex; align-items: center;
+        display: inline-flex; align-items: center; gap: 6px;
         background: #E06565; color: #ffffff;
         border-radius: 999px;
-        padding: 6px 14px;
-        font-size: 13.5px; font-weight: 600; line-height: 1.3;
-        letter-spacing: 0.02em;
+        font-weight: 600; line-height: 1.3;
+        box-shadow: 0 2px 8px rgba(0,22,102,0.18);
         white-space: nowrap;
       }
-      /* Train service status tag, from Dashboard Train service tiles.
-         Pill · Geist Bold 700 · 12px · Text #1C1F24 · Padding 4px × 12px.
-         Colour is the status: green = good, yellow = delays, pink = buses, orange = major delays. */
+      .sale-tag svg { display: block; flex: none; }
+      .sale-tag--sm { padding: 2px 8px; font-size: 11px; }
+      .sale-tag--md { padding: 4px 10px; font-size: 12px; }
+      /* Status tag, Dashboard train/subscription status exact.
+         Pill · Geist Bold 700 · 12px · Text #1C1F24 · Padding
+         4px × 12px. Colour is the status: green = good, yellow
+         = delays, pink = buses, orange = major delays, red =
+         cancelled. Same colours in light and dark. */
       .status-tag {
         display: inline-flex; align-items: center;
         color: #1C1F24;
@@ -1546,6 +1555,77 @@
       .status-tag--delays { background: #FDD982; }
       .status-tag--disruption { background: #F1A9C1; }
       .status-tag--major { background: #FD9E65; }
+      .status-tag--cancelled { background: #F28B8B; }
+      /* Info tag, Recipes tag-pill exact (rating / time /
+         difficulty / Made it / price): rounded-full · Geist
+         SemiBold 600 · 13px · padding 4px 10px · #1C1F24 text
+         on soft colour fills. Dark: rgba(23,26,43,.55), white
+         text, every fill. */
+      .info-tag {
+        display: inline-flex; align-items: center;
+        color: #1C1F24;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 13px; font-weight: 600; line-height: 1.3;
+        white-space: nowrap;
+      }
+      .info-tag--rating { background: #FDD982; }
+      .info-tag--time { background: #FEF3C8; }
+      .info-tag--difficulty { background: #FBD9C2; }
+      .info-tag--made { background: #FFFFFF; }
+      .info-tag--price { background: #EFF6D2; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info-tag { background: rgba(23,26,43,.55); color: #FFFFFF; } }
+      :root[data-theme="dark"] .info-tag { background: rgba(23,26,43,.55); color: #FFFFFF; }
+      /* Filter tag, Recipes/Restaurants/GeoGuessr selectable
+         filter pills exact: rounded-full · Geist SemiBold 600
+         · 14px · padding 6px 14px. Selected solid accent
+         #A9B73C (Recipes) or colour gradient (Restaurants);
+         unselected soft tint #EFF6D2 or white, #1C1F24 text.
+         Dark unselected: rgba(23,26,43,.55), white text. */
+      .filter-tag {
+        display: inline-flex; align-items: center;
+        background: #EFF6D2; color: #1C1F24;
+        border: none; border-radius: 999px;
+        padding: 6px 14px;
+        font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3;
+        white-space: nowrap; cursor: pointer;
+      }
+      .filter-tag--white { background: #FFFFFF; }
+      .filter-tag.is-selected { background: #A9B73C; color: #FFFFFF; }
+      .filter-tag--gradient.is-selected {
+        background: linear-gradient(165deg, #A9B73C 0%, #D5DA6D 55%, #E6EBAC 100%);
+        color: #1C1F24;
+      }
+      .filter-tag:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .filter-tag:not(.is-selected) { background: rgba(23,26,43,.55); color: #FFFFFF; }
+        :root:not([data-theme="light"]) .filter-tag:focus-visible { outline-color: var(--main-dark-focus); }
+      }
+      :root[data-theme="dark"] .filter-tag:not(.is-selected) { background: rgba(23,26,43,.55); color: #FFFFFF; }
+      :root[data-theme="dark"] .filter-tag:focus-visible { outline-color: var(--main-dark-focus); }
+      /* Widget tag, Dashboard widget-kit Tag exact: an eyebrow
+         in a chip. Pill · uppercase 11px/13px · weight 500 ·
+         letter spacing 0.04em · padding 3px 8px · background
+         the tone at 16% (color-mix), text the tone. Tones
+         accent/ok/warn/alert/neutral keep their widget-kit
+         light/dark values; accent follows the theme. */
+      .widget-tag {
+        display: inline-flex; align-items: center;
+        border-radius: 999px;
+        padding: 3px 8px;
+        background: color-mix(in srgb, var(--tag-tone) 16%, transparent);
+        color: var(--tag-tone);
+        font-size: 11px; line-height: 13px; font-weight: 500;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .widget-tag--accent { --tag-tone: var(--main-search-icon); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .widget-tag--accent { --tag-tone: var(--main-dark-accent); } }
+      :root[data-theme="dark"] .widget-tag--accent { --tag-tone: var(--main-dark-accent); }
+      .widget-tag--ok { --tag-tone: light-dark(oklch(59.6% 0.145 163.225), oklch(76.5% 0.177 163.223)); }
+      .widget-tag--warn { --tag-tone: light-dark(oklch(66.6% 0.179 58.318), oklch(82.8% 0.189 84.429)); }
+      .widget-tag--alert { --tag-tone: light-dark(oklch(57.7% 0.245 27.325), oklch(70.4% 0.191 22.216)); }
+      .widget-tag--neutral { --tag-tone: light-dark(oklch(70.4% 0.04 256.788), oklch(55.4% 0.046 257.417)); }
 
       /* ---------- Search ---------- */
       .search-grid {
@@ -1575,13 +1655,10 @@
         padding: 18px 16px;
       }
       .search-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.5; }
-      /* Search bar, style copied from the Restaurants
-         MAP VIEW floating bar (SearchBar floating + .map-grad-border in
-         Restaurants), revealed by the Melbourne tap-the-icon interaction.
-         Trial: the gradient's middle stop is the new main Purple
-         #D3CEE8; Restaurants itself still uses #BCB9E0 there.
-         Restaurants itself is the exception: there the bar is always
-         visible overlaid on the map, never hidden behind an icon.
+      /* Search bar: the one generic style for any space or
+         website, revealed by tapping its icon or always visible
+         floating over the content. The gradient's middle stop is
+         the main Purple #D3CEE8.
          Bar: 60px high (4px border + 16px padding + 20px content +
          16px padding + 4px border) · full width · padding 16px all round ·
          gap 10px · 16px corners · white #FFFFFF fill clipped to the
@@ -1596,7 +1673,7 @@
       .search-card--standard { grid-column: 1 / -1; }
       .reveal-demo-head { position: relative; text-align: center; min-height: 36px; display: flex; align-items: center; justify-content: center; }
       .reveal-demo-title { font-size: 20px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; }
-      /* Melbourne reveal toggle: 20px icon, 8px padding (36px tap target),
+      /* Reveal toggle: 20px icon, 8px padding (36px tap target),
          round, no fill or border, colour #1C1F24, top right. */
       .std-search-toggle {
         position: absolute; right: 0; top: 50%; transform: translateY(-50%);
@@ -1654,13 +1731,13 @@
       .std-search-clear:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
       .search-demo-label { display: block; font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: 0.02em; margin: 0 0 8px; }
       .search-demo-label span { font-weight: 400; color: var(--muted); }
-      .map-demo {
+      .floating-demo {
         border-radius: 16px;
         padding: 12px;
         min-height: 108px;
         background: linear-gradient(135deg, color-mix(in srgb, var(--main-light) 70%, transparent), color-mix(in srgb, var(--main-medium) 55%, transparent) 45%, color-mix(in srgb, var(--main-dark) 45%, transparent));
       }
-      :root[data-main-theme="white"] .map-demo { background: linear-gradient(135deg, #F6F6F8, #E6E8F5 55%, #F6F6F8); }
+      :root[data-main-theme="white"] .floating-demo { background: linear-gradient(135deg, #F6F6F8, #E6E8F5 55%, #F6F6F8); }
       /* Deep spec groups under the standard specimen, tucked into a
          collapsible dropdown so the demos stay in view */
       .search-details { margin-top: 16px; }
@@ -2450,7 +2527,7 @@
          and selected fills color-mix(accent 60%, #171A2B), see anchor nav / filter tabs / Tabs / Rubber. Cards use
          the Recipes card gradient via --card-surface. */
       @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) .map-demo {
+        :root:not([data-theme="light"]) .floating-demo {
           background:
             radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%),
             radial-gradient(60% 80% at 96% 10%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
@@ -2466,7 +2543,7 @@
           background: var(--selected-fill); border-color: var(--selected-fill); color: var(--selected-text);
         }
       }
-      :root[data-theme="dark"] .map-demo {
+      :root[data-theme="dark"] .floating-demo {
         background:
           radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%),
           radial-gradient(60% 80% at 96% 10%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),

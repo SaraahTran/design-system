@@ -357,6 +357,15 @@ export function runSpaceScript() {
         });
       });
 
+      /* Filter tag samples toggle selected on tap, like the
+         Recipes/Restaurants/GeoGuessr filter pills. */
+      document.querySelectorAll("#tags .filter-tag").forEach(function (tag) {
+        tag.addEventListener("click", function () {
+          var selected = tag.classList.toggle("is-selected");
+          tag.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+      });
+
       document.querySelectorAll("[data-btn-demo]").forEach(function (btn) {
         btn.addEventListener("click", function () { showToast(btn.getAttribute("data-btn-demo")); });
       });
@@ -366,10 +375,9 @@ export function runSpaceScript() {
       });
 
       /* ---------- Search demos ---------- */
-      /* Search: Melbourne reveal, the icon toggles the bar,
-         closing clears the text, exactly as in the Melbourne space.
-         The clear x inside each bar (Restaurants) empties the text
-         and the bar stays open. */
+      /* Search: the icon toggles the bar, closing clears the
+         text. The clear x inside each bar empties the text and
+         the bar stays open. */
       var stdToggle = document.getElementById("std-search-toggle");
       var stdWrap = document.getElementById("std-search-wrap");
       var stdField = document.getElementById("std-search-field");
@@ -383,7 +391,7 @@ export function runSpaceScript() {
             stdField.dispatchEvent(new Event("input", { bubbles: true }));
           }
           stdToggle.setAttribute("aria-expanded", open ? "false" : "true");
-          stdToggle.setAttribute("aria-label", open ? "Search events" : "Close search");
+          stdToggle.setAttribute("aria-label", open ? "Open search" : "Close search");
           stdWrap.hidden = open;
           if (stdIconSearch) stdIconSearch.toggleAttribute("hidden", !open);
           if (stdIconClose) stdIconClose.toggleAttribute("hidden", open);

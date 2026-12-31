@@ -20,11 +20,16 @@ Test/showcase only, `noindex`, not linked from the portfolio yet.
 3. **Storybook is the showcase**: sidebar mirrors the space's 11
    sections in order (Colours, Gradients, Backgrounds, Typography,
    Patterns, Buttons, Search, Tags, Components, Animations, Spaces).
-   No Light/Dark story entries: light/dark is the dark-mode toolbar
+   Flat list, no folders and no All entry: each section is one
+   clickable page with all its types on it (Buttons page has every
+   button type, Tags page every tag type). Components is the only
+   exception, with nested component pages under it. Tap the section
+   name itself to open its page. No Light/Dark story entries:
+   light/dark is the dark-mode toolbar
    toggle (storybook-dark-mode), colour theme is the addon-themes
    toolbar (9 themes: Purple, Green, Pink, Orange, Yellow, Blue, Red,
    Beige, White and black). Every theme works in both modes.
-4. **Copyable code per component**: every Buttons type and Components
+4. **Copyable code per component**: every Buttons and Tags type on their pages and every Components
    story has copyable plain HTML/CSS (exact space markup, token
    variables) plus when-to-use / do / don't, ready to drop into
    Sarah's HTML spaces. Websites (React, e.g. portfolio) can share

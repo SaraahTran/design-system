@@ -108,6 +108,10 @@ export const componentTokens = [
   ['pill-menu', 'container r16, padding 4, gap 4, blur 8; item Geist 600 14px, padding 8x22, min-height 40, r12'],
   ['pill-menu-thumb', 'theme fill, motion-rubber'],
   ['search-bar', 'white, r16, height 60, padding 16, Poppins 400 13px'],
-  ['tag-sale', '#E06565 pill, sale only'],
+  ['tag-sale', '#E06565 pill, white text, sale only'],
+  ['tag-status', 'pill, Geist Bold 12px, padding 4px 12px, colour is the status'],
+  ['tag-info', 'pill, Geist SemiBold 13px, padding 10px 4px, soft colour fill'],
+  ['tag-filter', 'selectable pill, Geist SemiBold 14px, padding 14px 6px, selected solid/gradient'],
+  ['tag-widget', 'widget eyebrow chip, pill, tone-tinted background'],
   ['dropdown', 'panel only, dividers, no chevron'],
 ];
