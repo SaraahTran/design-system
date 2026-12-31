@@ -1,0 +1,82 @@
+/* GENERATED from src/tokens.js by scripts/generate-tokens-css.mjs. Do not edit. */
+:root[data-main-theme='purple'] .ds-root {
+  --main-light:#EAE2EF; --main-medium:#D3CEE8; --main-dark:#BCB9E0; --main-deep:#494B76;
+  --dark-heading:#EAE2EF; --dark-accent:#C6A0F6; --dark-accent-text:#C6A0F6; --dark-accent-2:#F5BDE6;
+  --light-gradient:linear-gradient(180deg,#EAE2EF 0%,#F6F6FB 45%,#FFFFFF 100%);
+  --primary-light:#BCB9E0; --secondary-light:#D3CEE8;
+  --inner-light:#F6F6FB;
+  --raised-light:#F1F0F6;
+  --frame-light:#D9D6EC;
+}
+:root[data-main-theme='green'] .ds-root {
+  --main-light:#E8EBAF; --main-medium:#D5DA6D; --main-dark:#A9B73C; --main-deep:#5C6B24;
+  --dark-heading:#E8EBAF; --dark-accent:#A9B73C; --dark-accent-text:#E8EBAF; --dark-accent-2:#E8EBAF;
+  --light-gradient:linear-gradient(180deg,#E8EBAF 0%,#F6F7E1 45%,#FFFFFF 100%);
+  --primary-light:#D5DA6D; --secondary-light:#E8EBAF;
+  --inner-light:color-mix(in srgb,#E8EBAF 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#E8EBAF 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#D5DA6D 55%,#FFFFFF);
+}
+:root[data-main-theme='pink'] .ds-root {
+  --main-light:#F7CBD9; --main-medium:#F1A9C1; --main-dark:#D96A94; --main-deep:#7A3A56;
+  --dark-heading:#F7CBD9; --dark-accent:#D96A94; --dark-accent-text:#F7CBD9; --dark-accent-2:#F7CBD9;
+  --light-gradient:linear-gradient(180deg,#F7CBD9 0%,#FCEBF1 45%,#FFFFFF 100%);
+  --primary-light:#F1A9C1; --secondary-light:#F7CBD9;
+  --inner-light:color-mix(in srgb,#F7CBD9 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#F7CBD9 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#F1A9C1 55%,#FFFFFF);
+}
+:root[data-main-theme='orange'] .ds-root {
+  --main-light:#FECAAA; --main-medium:#FD9E65; --main-dark:#E07B39; --main-deep:#8A4A22;
+  --dark-heading:#FECAAA; --dark-accent:#E07B39; --dark-accent-text:#FECAAA; --dark-accent-2:#FECAAA;
+  --light-gradient:linear-gradient(180deg,#FECAAA 0%,#FFEBDF 45%,#FFFFFF 100%);
+  --primary-light:#FD9E65; --secondary-light:#FECAAA;
+  --inner-light:color-mix(in srgb,#FECAAA 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#FECAAA 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#FD9E65 55%,#FFFFFF);
+}
+:root[data-main-theme='yellow'] .ds-root {
+  --main-light:#FEEABA; --main-medium:#FDD982; --main-dark:#E0AC3A; --main-deep:#7A5E1E;
+  --dark-heading:#FEEABA; --dark-accent:#E0AC3A; --dark-accent-text:#FEEABA; --dark-accent-2:#FEEABA;
+  --light-gradient:linear-gradient(180deg,#FEEABA 0%,#FFF7E5 45%,#FFFFFF 100%);
+  --primary-light:#FDD982; --secondary-light:#FEEABA;
+  --inner-light:color-mix(in srgb,#FEEABA 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#FEEABA 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#FDD982 55%,#FFFFFF);
+}
+:root[data-main-theme='blue'] .ds-root {
+  --main-light:#DAE1FD; --main-medium:#BBC8FC; --main-dark:#7E93E0; --main-deep:#35497E;
+  --dark-heading:#E6E8F5; --dark-accent:#7E93E0; --dark-accent-text:#E6E8F5; --dark-accent-2:#E6E8F5;
+  --light-gradient:linear-gradient(180deg,#DAE1FD 0%,#F1F4FE 45%,#FFFFFF 100%);
+  --primary-light:#BBC8FC; --secondary-light:#DAE1FD;
+  --inner-light:color-mix(in srgb,#DAE1FD 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#DAE1FD 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#BBC8FC 55%,#FFFFFF);
+}
+:root[data-main-theme='red'] .ds-root {
+  --main-light:#FAD1D1; --main-medium:#F28B8B; --main-dark:#E06565; --main-deep:#7A3538;
+  --dark-heading:#FAD1D1; --dark-accent:#E06565; --dark-accent-text:#FAD1D1; --dark-accent-2:#FAD1D1;
+  --light-gradient:linear-gradient(180deg,#FAD1D1 0%,#FDEEEE 45%,#FFFFFF 100%);
+  --primary-light:#F28B8B; --secondary-light:#FAD1D1;
+  --inner-light:color-mix(in srgb,#FAD1D1 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#FAD1D1 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#F28B8B 55%,#FFFFFF);
+}
+:root[data-main-theme='beige'] .ds-root {
+  --main-light:#EFE0CB; --main-medium:#D8BFA0; --main-dark:#B08D67; --main-deep:#6B563E;
+  --dark-heading:#EFE0CB; --dark-accent:#B08D67; --dark-accent-text:#EFE0CB; --dark-accent-2:#EFE0CB;
+  --light-gradient:linear-gradient(180deg,#EFE0CB 0%,#F9F3EB 45%,#FFFFFF 100%);
+  --primary-light:#D8BFA0; --secondary-light:#EFE0CB;
+  --inner-light:color-mix(in srgb,#EFE0CB 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#EFE0CB 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#D8BFA0 55%,#FFFFFF);
+}
+:root[data-main-theme='white'] .ds-root {
+  --main-light:#FFFFFF; --main-medium:#FFFFFF; --main-dark:#1C1F24; --main-deep:#1C1F24;
+  --dark-heading:#FFFFFF; --dark-accent:#FFFFFF; --dark-accent-text:#FFFFFF; --dark-accent-2:#FFFFFF;
+  --light-gradient:linear-gradient(180deg,#F6F6F8 0%,#FAFAFB 45%,#FFFFFF 100%);
+  --primary-light:#1C1F24; --secondary-light:#FFFFFF;
+  --inner-light:#F6F6F8;
+  --raised-light:#F6F6F8;
+  --frame-light:color-mix(in srgb,#5F6566 32%,#FFFFFF);
+}

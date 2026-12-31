@@ -1,0 +1,3564 @@
+/* Sarah's Design System styles, transplanted byte-for-byte from the
+   static space snapshot (~/workspace/design-system-rebuild-source,
+   index.html lines 144-3031) for the server-backed rebuild
+   (31 Dec 2026). The only changes are font loading (the same 8
+   woff2 files in client/src/assets/fonts/, loaded via fonts.ts
+   instead of @font-face below) and the swipe-back destination.
+   No rule, colour or specimen style
+   was redesigned. Tailwind is deliberately not imported: its
+   preflight would alter the exact specimens. */
+
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      /* Fonts (Geist Sans 400-800 with "Geist" alias, Poppins
+         400/600/700, same woff2 files) load via the FontFace API
+         in fonts.ts, not @font-face here: the bundler
+         base64-inlines CSS-referenced fonts, which put 497KB of
+         duplicated font data in this render-blocking stylesheet
+         (performance pass, 31 Dec 2026). */
+      /* Colour scheme: Sarah system-first, Johnny dark default,
+         toggle saved per person persists. The script in <head>
+         sets data-theme="dark" or "light" on <html> before first
+         paint for a saved choice or Johnny's dark default, and
+         leaves it unset for Sarah's system default. Every dark
+         rule below is written twice for that, once under the
+         system media query (unless data-theme="light") and once
+         under :root[data-theme="dark"]. Edit dark colours in both
+         copies, or the override and the system dark mode will
+         drift apart. */
+      :root { color-scheme: light; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+      :root[data-theme="dark"] { color-scheme: dark; }
+      :root {
+        /* Main Purple, trial: #D3CEE8, midway between the original
+           #BCB9E0 and the outer lavender #EAE2EF (too light on its own),
+           Design System only until Sarah decides on other spaces. */
+        --purple: #D3CEE8;
+        /* Lavender, kept as its own palette colour (the Obsidian
+           outer lavender); main Purple above is the in-between shade. */
+        --lavender: #EAE2EF;
+        --green: #D5DA6D;
+        --pink: #F1A9C1;
+        --orange: #FD9E65;
+        --yellow: #FDD982;
+        --blue: #BBC8FC;
+        --red: #F28B8B;
+        --beige: #D8BFA0;
+        /* Main colours in light / medium / dark, three in one row
+           under Colours, and the same three colours are the stops
+           in each colour's gradient (see Gradients). Medium tones
+           are the standard unless Sarah says otherwise. Medium is the
+           main colour above; light/dark reuse existing palette
+           colours where there are any (Lavender = light purple,
+           Olive green = dark green, Light pink); dark purple is
+           Sarah's original main purple #BCB9E0. Beige replaced
+           brown 17 Dec 2026, softer beige, dark beige for
+           text/headings. */
+        --purple-light: #EAE2EF; --purple-dark: #BCB9E0;
+        --green-light: #E8EBAF; --green-dark: #A9B73C;
+        --pink-light: #F7CBD9; --pink-dark: #D96A94;
+        --orange-light: #FECAAA; --orange-dark: #E07B39;
+        --yellow-light: #FEEABA; --yellow-dark: #E0AC3A;
+        --blue-light: #DAE1FD; --blue-dark: #7E93E0;
+        --red-light: #FAD1D1; --red-dark: #E06565;
+        --beige-light: #EFE0CB; --beige-dark: #B08D67;
+        --ink: #1C1F24;
+        --grey: #5F6566;
+        /* Light mode page background: the Light gradient wash
+           tinted by the theme colour (lavender #EAE2EF ->
+           #F6F6FB -> white in purple; light green -> white in
+           green, and so on), with white, no-border squares/cards
+           on it. Inner demo areas inside the white cards stay
+           pale lavender-white #F6F6FB in purple, a pale tint of
+           the theme colour in the other themes. */
+        --bg: var(--main-light);
+        --inner: #f6f6fb;
+        --card: #FFFFFF;
+        --heading: #1C1F24;
+        --body-text: #1C1F24;
+        --pf-ink: #1C1F24;
+        --pf-body: #1C1F24;
+        --pf-purple: #BCB9E0;
+        --muted: #1C1F24;
+        --text-strong: #1C1F24;
+        --raised: #F1F0F6;
+        --frame: #D9D6EC;
+        --divider: rgba(0,22,102,.1);
+        --accent-pink: #F1A9C1;
+        --accent-purple: #BCB9E0;
+        --wash: linear-gradient(135deg, color-mix(in srgb, var(--main-light) 55%, transparent), color-mix(in srgb, var(--main-medium) 40%, transparent) 45%, color-mix(in srgb, var(--main-dark) 32%, transparent));
+        /* Page background actually painted on <body>: flat theme
+           colour by default; the Backgrounds picker swaps in a
+           gradient (see the data-bg-choice rules below the dark
+           blocks). --bg stays the flat theme colour for
+           overscroll and demo areas. */
+        --page-bg: var(--bg);
+        --gradient-border: 8px;
+        /* Main-colour theme (header squares, Sarah 24 Dec 2026):
+           clicking a square sets data-main-theme on <html> and the
+           whole page re-themes to that colour's light / medium /
+           dark trio from Colours above, page background tint
+           (light), primary button and selected nav/Tabs, hover /
+           filter / Rubber fill (medium), secondary button
+           (light), gradient borders and the search border.
+           Purple here is the default and keeps its exact current
+           values: primary #BCB9E0, secondary / fill #D3CEE8.
+           For the other colours primary and fill are the medium
+           tone (the square colour) and secondary is the light
+           tone, all with #1C1F24 text. White is the white-and-
+           black theme (like Courts): white background/cards,
+           near-black #1C1F24 primary / selected with white text.
+           Theme gradients copy the exact family gradient from
+           Gradients, light -> medium -> dark of the same colour
+           (--main-gradient), never across to another colour
+           (no green-to-blue). Documented mixed gradient
+           specimens in Gradients keep their own stops.
+           Every colour also has a dark mode version (the
+           --main-dark-* values, documented under Gradients ·
+           Dark mode gradients): a deep tinted frame for the page
+           background, light-tint headings, a medium-tone accent
+           for subheadings/links, primary/fill in the medium
+           tone and a deep-tint secondary with light text, over
+           the retained Obsidian panels #24273A / inner #1E2030 /
+           raised #2F3148, no grey outlines. Purple dark is the
+           standard Obsidian dark mode exactly as before. Blue
+           is a fill/gradient colour only, never text: the blue
+           theme's dark headings/accent stay lavender/light grey
+           and its search icon near-black.
+           The choice is remembered in localStorage
+           (design-system-main-theme) and restored in <head>. */
+        --main-light: #EAE2EF; --main-medium: #D3CEE8; --main-dark: #BCB9E0;
+        --main-gradient: linear-gradient(135deg, var(--main-light), var(--main-medium), var(--main-dark));
+        /* Light gradient, per theme colour: light tint at the
+           top, through a pale tint of the same colour, to white
+           at the bottom. Purple keeps lavender #EAE2EF ->
+           #F6F6FB -> white exactly; each other theme overrides
+           this with its own light tint (see theme blocks). */
+        --light-gradient: linear-gradient(180deg, #EAE2EF 0%, #F6F6FB 45%, #FFFFFF 100%);
+        --main-primary: #BCB9E0; --main-primary-text: #1C1F24;
+        --main-primary-dark: #BCB9E0; --main-primary-dark-text: #1C1F24;
+        --main-secondary: #D3CEE8; --main-secondary-text: #1C1F24;
+        --main-secondary-border: #D3CEE8;
+        --main-secondary-dark: #D3CEE8; --main-secondary-dark-text: #1C1F24;
+        --main-secondary-dark-border: #D3CEE8;
+        --main-fill: #D3CEE8; --main-fill-text: #1C1F24;
+        --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #7E6FD0;
+        /* Recipes dark reference, per theme: deep darkTop tone
+           (--main-dark-frame), accent = the dark tone, headings
+           lavender #EAE2EF, panels #24273A. Dark page background
+           linear-gradient(180deg, darkTop, color-mix(darkTop
+           55%, #24273A) 55%, #171A2B); cards gradient darkTop ->
+           rgba(23,26,43,.78); pills rgba(23,26,43,.55) with
+           white text; selected tab color-mix(accent 60%,
+           #171A2B) with white text. Green is the reference:
+           darkTop #5C6B24, accent #A9B73C. */
+        --main-dark-frame: #494B76;
+        --main-dark-heading: #EAE2EF;
+        --main-dark-accent: #C6A0F6;
+        --main-dark-accent-text: #C6A0F6;
+        --main-dark-accent-2: #F5BDE6;
+        --main-dark-focus: #F5BDE6;
+        --main-dark-muted: #FFFFFF;
+        --main-dark-deep: #171A2B;
+        --main-dark-pill: rgba(23,26,43,.55);
+        --main-dark-card-end: rgba(23,26,43,.78);
+        --card-surface: linear-gradient(var(--card), var(--card));
+        --selected-fill: var(--primary-fill); --selected-text: var(--primary-text);
+        --primary-fill: var(--main-primary); --primary-text: var(--main-primary-text);
+        --secondary-fill: var(--main-secondary); --secondary-text: var(--main-secondary-text);
+        --secondary-border: var(--main-secondary-border);
+        --fill: var(--main-fill); --fill-text: var(--main-fill-text);
+        --shadow: 0 1px 3px rgba(28,31,36,.04), 0 6px 20px rgba(28,31,36,.05);
+        --shadow-sm: 0 1px 2px rgba(28,31,36,.04), 0 3px 10px rgba(28,31,36,.04);
+      }
+
+      /* Main-colour themes: exact light / medium / dark trios from
+         Colours. Inner / raised / frame are tints of the trio
+         (color-mix with white), not new palette colours. Each
+         theme's dark mode version is its --main-dark-* values:
+         tinted frame, light-tint heading, medium accent, deep
+         secondary, over the retained Obsidian panels. */
+      :root[data-main-theme="green"] {
+        --main-light: #E8EBAF; --main-medium: #D5DA6D; --main-dark: #A9B73C;
+        --light-gradient: linear-gradient(180deg, #E8EBAF 0%, #F6F7E1 45%, #FFFFFF 100%);
+        --main-primary: #D5DA6D; --main-primary-dark: #D5DA6D;
+        --main-secondary: #E8EBAF; --main-secondary-border: #E8EBAF;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #E8EBAF;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #D5DA6D; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #A9B73C;
+        --main-dark-frame: #5C6B24;
+        --main-dark-heading: #E8EBAF;
+        --main-dark-accent: #A9B73C;
+        --main-dark-accent-text: #E8EBAF;
+        --main-dark-accent-2: #E8EBAF;
+        --main-dark-focus: #E8EBAF;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #E8EBAF 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #E8EBAF 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #D5DA6D 55%, #FFFFFF);
+      }
+      :root[data-main-theme="pink"] {
+        --main-light: #F7CBD9; --main-medium: #F1A9C1; --main-dark: #D96A94;
+        --light-gradient: linear-gradient(180deg, #F7CBD9 0%, #FCEBF1 45%, #FFFFFF 100%);
+        --main-primary: #F1A9C1; --main-primary-dark: #F1A9C1;
+        --main-secondary: #F7CBD9; --main-secondary-border: #F7CBD9;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #F7CBD9;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #F1A9C1; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #D96A94;
+        --main-dark-frame: #7A3A56;
+        --main-dark-heading: #F7CBD9;
+        --main-dark-accent: #D96A94;
+        --main-dark-accent-text: #F7CBD9;
+        --main-dark-accent-2: #F7CBD9;
+        --main-dark-focus: #F7CBD9;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #F7CBD9 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #F7CBD9 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #F1A9C1 55%, #FFFFFF);
+      }
+      :root[data-main-theme="orange"] {
+        --main-light: #FECAAA; --main-medium: #FD9E65; --main-dark: #E07B39;
+        --light-gradient: linear-gradient(180deg, #FECAAA 0%, #FFEBDF 45%, #FFFFFF 100%);
+        --main-primary: #FD9E65; --main-primary-dark: #FD9E65;
+        --main-secondary: #FECAAA; --main-secondary-border: #FECAAA;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #FECAAA;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #FD9E65; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #E07B39;
+        --main-dark-frame: #8A4A22;
+        --main-dark-heading: #FECAAA;
+        --main-dark-accent: #E07B39;
+        --main-dark-accent-text: #FECAAA;
+        --main-dark-accent-2: #FECAAA;
+        --main-dark-focus: #FECAAA;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #FECAAA 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #FECAAA 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #FD9E65 55%, #FFFFFF);
+      }
+      :root[data-main-theme="yellow"] {
+        --main-light: #FEEABA; --main-medium: #FDD982; --main-dark: #E0AC3A;
+        --light-gradient: linear-gradient(180deg, #FEEABA 0%, #FFF7E5 45%, #FFFFFF 100%);
+        --main-primary: #FDD982; --main-primary-dark: #FDD982;
+        --main-secondary: #FEEABA; --main-secondary-border: #FEEABA;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #FEEABA;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #FDD982; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #E0AC3A;
+        --main-dark-frame: #7A5E1E;
+        --main-dark-heading: #FEEABA;
+        --main-dark-accent: #E0AC3A;
+        --main-dark-accent-text: #FEEABA;
+        --main-dark-accent-2: #FEEABA;
+        --main-dark-focus: #FEEABA;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #FEEABA 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #FEEABA 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #FDD982 55%, #FFFFFF);
+      }
+      :root[data-main-theme="blue"] {
+        --main-light: #DAE1FD; --main-medium: #BBC8FC; --main-dark: #7E93E0;
+        --light-gradient: linear-gradient(180deg, #DAE1FD 0%, #F1F4FE 45%, #FFFFFF 100%);
+        --main-primary: #BBC8FC; --main-primary-dark: #BBC8FC;
+        --main-secondary: #DAE1FD; --main-secondary-border: #DAE1FD;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #E6E8F5;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #BBC8FC; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        /* Blue is never a text/icon colour: search icon and dark
+           headings/accent stay near-black / lavender / light grey */
+        --main-search-icon: #1C1F24;
+        --main-dark-frame: #35497E;
+        --main-dark-heading: #E6E8F5;
+        --main-dark-accent: #7E93E0;
+        --main-dark-accent-text: #E6E8F5;
+        --main-dark-accent-2: #E6E8F5;
+        --main-dark-focus: #E6E8F5;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #DAE1FD 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #DAE1FD 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #BBC8FC 55%, #FFFFFF);
+      }
+      :root[data-main-theme="red"] {
+        --main-light: #FAD1D1; --main-medium: #F28B8B; --main-dark: #E06565;
+        --light-gradient: linear-gradient(180deg, #FAD1D1 0%, #FDEEEE 45%, #FFFFFF 100%);
+        --main-primary: #F28B8B; --main-primary-dark: #F28B8B;
+        --main-secondary: #FAD1D1; --main-secondary-border: #FAD1D1;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #FAD1D1;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #F28B8B; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #E06565;
+        --main-dark-frame: #7A3538;
+        --main-dark-heading: #FAD1D1;
+        --main-dark-accent: #E06565;
+        --main-dark-accent-text: #FAD1D1;
+        --main-dark-accent-2: #FAD1D1;
+        --main-dark-focus: #FAD1D1;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #FAD1D1 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #FAD1D1 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #F28B8B 55%, #FFFFFF);
+      }
+      :root[data-main-theme="beige"] {
+        --main-light: #EFE0CB; --main-medium: #D8BFA0; --main-dark: #B08D67;
+        --light-gradient: linear-gradient(180deg, #EFE0CB 0%, #F9F3EB 45%, #FFFFFF 100%);
+        --main-primary: #D8BFA0; --main-primary-dark: #D8BFA0;
+        --main-secondary: #EFE0CB; --main-secondary-border: #EFE0CB;
+        --main-secondary-dark: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A); --main-secondary-dark-text: #EFE0CB;
+        --main-secondary-dark-border: color-mix(in srgb, var(--main-dark-frame) 55%, #24273A);
+        --main-fill: #D8BFA0; --main-fill-dark: color-mix(in srgb, var(--main-dark-accent) 60%, #171A2B); --main-fill-dark-text: #FFFFFF;
+        --main-search-icon: #B08D67;
+        --main-dark-frame: #6B563E;
+        --main-dark-heading: #EFE0CB;
+        --main-dark-accent: #B08D67;
+        --main-dark-accent-text: #EFE0CB;
+        --main-dark-accent-2: #EFE0CB;
+        --main-dark-focus: #EFE0CB;
+        --main-dark-muted: #FFFFFF;
+        --inner: color-mix(in srgb, #EFE0CB 38%, #FFFFFF);
+        --raised: color-mix(in srgb, #EFE0CB 62%, #FFFFFF);
+        --frame: color-mix(in srgb, #D8BFA0 55%, #FFFFFF);
+      }
+      /* White theme, white and black, like Courts: white page and
+         cards (stronger shadow so cards read on white), near-black
+         #1C1F24 primary / selected tabs / nav with white text,
+         white secondary, grey #5F6566 only where a gradient needs
+         a second stop. No colour accents. In dark mode it flips:
+         near-black background, white primary / selected. */
+      :root[data-main-theme="white"] {
+        --main-light: #FFFFFF; --main-medium: #FFFFFF; --main-dark: #1C1F24;
+        /* White/black family gradient: white -> grey -> near-black */
+        --main-gradient: linear-gradient(135deg, #FFFFFF, #5F6566, #1C1F24);
+        --light-gradient: linear-gradient(180deg, #F6F6F8 0%, #FAFAFB 45%, #FFFFFF 100%);
+        --main-primary: #1C1F24; --main-primary-text: #FFFFFF;
+        --main-primary-dark: #FFFFFF; --main-primary-dark-text: #1C1F24;
+        --main-secondary: #FFFFFF; --main-secondary-text: #1C1F24;
+        --main-secondary-border: rgba(0,22,102,.16);
+        --main-secondary-dark: #2F3148; --main-secondary-dark-text: #FFFFFF;
+        --main-secondary-dark-border: #2F3148;
+        --main-fill: #1C1F24; --main-fill-text: #FFFFFF;
+        --main-fill-dark: #FFFFFF; --main-fill-dark-text: #1C1F24;
+        --main-search-icon: #1C1F24;
+        --main-dark-frame: #1C1F24;
+        --main-dark-heading: #FFFFFF;
+        --main-dark-accent: #FFFFFF;
+        --main-dark-accent-text: #FFFFFF;
+        --main-dark-accent-2: #FFFFFF;
+        --main-dark-focus: #FFFFFF;
+        --main-dark-muted: #FFFFFF;
+        --main-dark-deep: #101216;
+        --main-dark-pill: rgba(16,18,22,.55);
+        --main-dark-card-end: rgba(16,18,22,.78);
+        --inner: #F6F6F8; --raised: #F6F6F8;
+        --frame: color-mix(in srgb, #5F6566 32%, #FFFFFF);
+        --shadow: 0 1px 3px rgba(28,31,36,.07), 0 8px 24px rgba(28,31,36,.09);
+        --shadow-sm: 0 1px 2px rgba(28,31,36,.06), 0 4px 12px rgba(28,31,36,.07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          /* Dark mode, every colour: Obsidian base retained, panels/boxes #24273A · darker inner boxes #1E2030 ·
+             raised/Home card #2F3148 · no grey outline · body
+             text white/light grey, with the chosen theme's dark
+             version on top: tinted frame background, light-tint
+             headings (lavender #EAE2EF in purple, white only in
+             white/black), theme accent subheadings/links.
+             Gradient washes are dark family versions, never
+             pale tints or another colour. */
+          --bg: var(--main-dark-frame);
+          --card: #24273A;
+          --inner: #1E2030;
+          --heading: var(--main-dark-heading);
+          --body-text: #FFFFFF;
+          --pf-ink: var(--main-dark-heading);
+          --pf-body: #FFFFFF;
+          --pf-purple: var(--main-dark-accent);
+          --muted: #FFFFFF;
+          --text-strong: #FFFFFF;
+          --raised: #2F3148;
+          --frame: var(--main-dark-frame);
+          --divider: color-mix(in srgb, var(--main-dark-heading) 14%, transparent);
+          --accent-pink: var(--main-dark-accent-2);
+          --accent-purple: var(--main-dark-accent);
+          --wash: linear-gradient(135deg, color-mix(in srgb, var(--main-dark-accent) 22%, transparent), rgba(47,49,72,.96) 48%, color-mix(in srgb, var(--main-dark-accent-2) 15%, transparent));
+          --shadow: 0 1px 3px rgba(0,0,0,.18), 0 6px 20px rgba(0,0,0,.22);
+          --shadow-sm: 0 1px 2px rgba(0,0,0,.16), 0 3px 10px rgba(0,0,0,.16);
+          --primary-fill: var(--main-primary-dark); --primary-text: var(--main-primary-dark-text);
+          --secondary-fill: var(--main-secondary-dark); --secondary-text: var(--main-secondary-dark-text);
+          --secondary-border: var(--main-secondary-dark-border);
+          --fill: var(--main-fill-dark); --fill-text: var(--main-fill-dark-text);
+          --selected-fill: var(--main-fill-dark); --selected-text: var(--main-fill-dark-text);
+          --card-surface: linear-gradient(180deg, var(--main-dark-frame) 0%, var(--main-dark-card-end) 72%);
+          --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+        }
+      }
+      :root[data-theme="dark"] {
+        /* Dark mode, every colour: Obsidian base retained, panels/boxes #24273A · darker inner boxes #1E2030 ·
+           raised/Home card #2F3148 · no grey outline · body
+           text white/light grey, with the chosen theme's dark
+           version on top: tinted frame background, light-tint
+           headings (lavender #EAE2EF in purple, white only in
+           white/black), theme accent subheadings/links.
+           Gradient washes are dark family versions, never
+           pale tints or another colour. */
+        --bg: var(--main-dark-frame);
+        --card: #24273A;
+        --inner: #1E2030;
+        --heading: var(--main-dark-heading);
+        --body-text: #FFFFFF;
+        --pf-ink: var(--main-dark-heading);
+        --pf-body: #FFFFFF;
+        --pf-purple: var(--main-dark-accent);
+        --muted: #FFFFFF;
+        --text-strong: #FFFFFF;
+        --raised: #2F3148;
+        --frame: var(--main-dark-frame);
+        --divider: color-mix(in srgb, var(--main-dark-heading) 14%, transparent);
+        --accent-pink: var(--main-dark-accent-2);
+        --accent-purple: var(--main-dark-accent);
+        --wash: linear-gradient(135deg, color-mix(in srgb, var(--main-dark-accent) 22%, transparent), rgba(47,49,72,.96) 48%, color-mix(in srgb, var(--main-dark-accent-2) 15%, transparent));
+        --shadow: 0 1px 3px rgba(0,0,0,.18), 0 6px 20px rgba(0,0,0,.22);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.16), 0 3px 10px rgba(0,0,0,.16);
+        --primary-fill: var(--main-primary-dark); --primary-text: var(--main-primary-dark-text);
+        --secondary-fill: var(--main-secondary-dark); --secondary-text: var(--main-secondary-dark-text);
+        --secondary-border: var(--main-secondary-dark-border);
+        --fill: var(--main-fill-dark); --fill-text: var(--main-fill-dark-text);
+        --selected-fill: var(--main-fill-dark); --selected-text: var(--main-fill-dark-text);
+        --card-surface: linear-gradient(180deg, var(--main-dark-frame) 0%, var(--main-dark-card-end) 72%);
+        --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+      }
+      /* White/black dark needs no special block: its dark values
+         above give the near-black frame, white headings/selected
+         and white text through the generic dark rules. */
+      /* ---------- Page background picker (header) ----------
+         data-bg-choice on <html>, remembered in localStorage
+         (design-system-background) and restored in <head>.
+         Options are mode-specific, exactly: Flat (flat theme
+         tint in light mode, flat Deep in dark mode), Theme
+         gradient (the family light -> medium -> dark gradient;
+         a dark family version over the Recipes base in dark
+         mode), Light gradient in light mode only (light tint
+         of the theme colour -> white) replaced by Dark
+         gradient in dark mode only (the Recipes deep formula
+         Deep -> color-mix(Deep 55%, #24273A) -> #171A2B), and
+         Palette wash (the mixed-colour Melbourne wash, with
+         its own dark version, the same for every theme). A
+         remembered Light gradient choice maps to Dark gradient
+         in dark mode and back (script at page end), so no light
+         background leaks into dark mode. */
+      :root[data-bg-choice="flat"] { --page-bg: var(--bg); }
+      :root[data-bg-choice="theme-gradient"] {
+        --page-bg: linear-gradient(165deg, var(--main-light) 0%, var(--main-medium) 52%, var(--main-dark) 100%);
+      }
+      :root[data-main-theme="white"][data-bg-choice="theme-gradient"] {
+        --page-bg:
+          radial-gradient(70% 42% at 6% 0%, rgba(95,101,102,.20), transparent 100%),
+          radial-gradient(62% 38% at 98% 12%, rgba(28,31,36,.16), transparent 100%),
+          linear-gradient(165deg, #FFFFFF 0%, #F6F6F8 52%, #E9E9EC 100%);
+      }
+      :root[data-bg-choice="light-gradient"] {
+        --page-bg: var(--light-gradient);
+      }
+      /* Palette wash light: Melbourne's exact background
+         gradient, mixed pastel purple/blue/pink/yellow/green
+         glows over its base fade, copied value for value.
+         Dark version (below, same for every theme): the same
+         five colours as equal-strength deep glows over a
+         neutral charcoal base, no Deep purple base, so
+         purple is one colour of five, not the whole page. */
+      :root[data-bg-choice="palette-wash"] {
+        --page-bg:
+          radial-gradient(60% 34% at 8% 0%, rgba(188,185,224,0.55) 0%, rgba(188,185,224,0) 100%),
+          radial-gradient(55% 30% at 96% 6%, rgba(187,200,252,0.6) 0%, rgba(187,200,252,0) 100%),
+          radial-gradient(50% 28% at 88% 58%, rgba(241,169,193,0.38) 0%, rgba(241,169,193,0) 100%),
+          radial-gradient(46% 26% at 4% 68%, rgba(253,217,130,0.4) 0%, rgba(253,217,130,0) 100%),
+          radial-gradient(44% 24% at 55% 100%, rgba(213,218,109,0.32) 0%, rgba(213,218,109,0) 100%),
+          linear-gradient(180deg, #dbdbd3 0%, #f4f4f1 45%, #ffffff 100%);
+      }
+      :root[data-bg-choice="dark-gradient"] {
+        --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+      }
+      /* Dark gradient in light mode is still the dark Recipes
+         background, so the text that sits directly on the page
+         background (section headings, subheadings, footer and
+         the anchor-nav bar) flips light; cards stay white. */
+      :root[data-bg-choice="dark-gradient"] h2,
+      :root[data-bg-choice="dark-gradient"] h3.mini-h3 { color: var(--main-dark-heading); }
+      :root[data-bg-choice="dark-gradient"] .section-sub,
+      :root[data-bg-choice="dark-gradient"] footer { color: #FFFFFF; }
+      :root[data-bg-choice="dark-gradient"] .bg-body h3,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+      :root[data-bg-choice="dark-gradient"] .bg-body .used,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail,
+      :root[data-bg-choice="dark-gradient"] .bg-stops { color: #FFFFFF; }
+      :root[data-bg-choice="dark-gradient"] .bg-details summary { color: var(--main-dark-heading); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"])[data-bg-choice="flat"] {
+          --page-bg: var(--main-dark-frame);
+        }
+        :root:not([data-theme="light"])[data-bg-choice="theme-gradient"] {
+          --page-bg:
+            radial-gradient(70% 42% at 6% 0%, color-mix(in srgb, var(--main-dark-accent) 30%, transparent), transparent 100%),
+            radial-gradient(62% 38% at 98% 12%, color-mix(in srgb, var(--main-dark-heading) 16%, transparent), transparent 100%),
+            radial-gradient(58% 36% at 90% 96%, color-mix(in srgb, var(--main-medium) 20%, transparent), transparent 100%),
+            linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+        }
+        :root:not([data-theme="light"])[data-bg-choice="light-gradient"] {
+          --page-bg:
+            radial-gradient(70% 42% at 8% 0%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
+            linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+        }
+        :root:not([data-theme="light"])[data-bg-choice="palette-wash"] {
+          --page-bg:
+            radial-gradient(60% 34% at 8% 0%, rgba(166,136,209,.32), transparent 100%),
+            radial-gradient(55% 30% at 96% 6%, rgba(126,147,224,.32), transparent 100%),
+            radial-gradient(50% 28% at 88% 58%, rgba(241,169,193,.32), transparent 100%),
+            radial-gradient(46% 26% at 4% 68%, rgba(253,217,130,.32), transparent 100%),
+            radial-gradient(44% 24% at 55% 100%, rgba(213,218,109,.32), transparent 100%),
+            linear-gradient(180deg, #252833 0%, #1D2029 55%, #14161D 100%);
+        }
+        :root:not([data-theme="light"])[data-bg-choice="dark-gradient"] {
+          --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+        }
+      }
+      :root[data-theme="dark"][data-bg-choice="flat"] {
+        --page-bg: var(--main-dark-frame);
+      }
+      :root[data-theme="dark"][data-bg-choice="theme-gradient"] {
+        --page-bg:
+          radial-gradient(70% 42% at 6% 0%, color-mix(in srgb, var(--main-dark-accent) 30%, transparent), transparent 100%),
+          radial-gradient(62% 38% at 98% 12%, color-mix(in srgb, var(--main-dark-heading) 16%, transparent), transparent 100%),
+          radial-gradient(58% 36% at 90% 96%, color-mix(in srgb, var(--main-medium) 20%, transparent), transparent 100%),
+          linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+      }
+      :root[data-theme="dark"][data-bg-choice="light-gradient"] {
+        --page-bg:
+          radial-gradient(70% 42% at 8% 0%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
+          linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+      }
+      :root[data-theme="dark"][data-bg-choice="palette-wash"] {
+        --page-bg:
+          radial-gradient(60% 34% at 8% 0%, rgba(166,136,209,.32), transparent 100%),
+          radial-gradient(55% 30% at 96% 6%, rgba(126,147,224,.32), transparent 100%),
+          radial-gradient(50% 28% at 88% 58%, rgba(241,169,193,.32), transparent 100%),
+          radial-gradient(46% 26% at 4% 68%, rgba(253,217,130,.32), transparent 100%),
+          radial-gradient(44% 24% at 55% 100%, rgba(213,218,109,.32), transparent 100%),
+          linear-gradient(180deg, #252833 0%, #1D2029 55%, #14161D 100%);
+      }
+      :root[data-theme="dark"][data-bg-choice="dark-gradient"] {
+        --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+      }
+      /* Picker control (in Backgrounds, above the specimens) */
+      .bg-picker {
+        background: var(--card-surface); border: none; border-radius: 20px;
+        padding: 18px 20px 16px; box-shadow: var(--shadow); margin-bottom: 18px;
+      }
+      .bg-picker h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .bg-picker .used { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+      .bg-picker-options { display: flex; flex-wrap: wrap; gap: 12px; }
+      .bg-choice {
+        flex: 1 1 96px; max-width: 150px; min-height: 44px;
+        display: flex; flex-direction: column; gap: 7px;
+        background: transparent; border: 0; padding: 0; cursor: pointer;
+        font: inherit; text-align: left; color: var(--heading);
+      }
+      .bg-choice-preview {
+        display: block; width: 100%; height: 52px; border-radius: 14px;
+        box-shadow: inset 0 0 0 1px rgba(28,31,36,.10), var(--shadow-sm);
+        transition: box-shadow .18s ease, transform .12s ease;
+      }
+      .bg-choice:active .bg-choice-preview { transform: scale(.97); }
+      .bg-choice[aria-pressed="true"] .bg-choice-preview {
+        box-shadow: inset 0 0 0 1px rgba(28,31,36,.10),
+                    0 0 0 2px var(--card), 0 0 0 5px var(--heading);
+      }
+      .bg-choice-name { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+      .bg-choice:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 14px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bg-choice:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .bg-choice:focus-visible { outline-color: var(--main-dark-focus); }
+      @media (prefers-reduced-motion: reduce) { .bg-choice-preview { transition: none; } .bg-choice:active .bg-choice-preview { transform: none; } }
+      /* Mode-specific options: Light gradient shows in light
+         mode only; Dark gradient replaces it in dark mode. */
+      .bg-choice[data-bg-choice-option="dark-gradient"] { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .bg-choice[data-bg-choice-option="light-gradient"] { display: none; }
+        :root:not([data-theme="light"]) .bg-choice[data-bg-choice-option="dark-gradient"] { display: flex; }
+      }
+      :root[data-theme="dark"] .bg-choice[data-bg-choice-option="light-gradient"] { display: none; }
+      :root[data-theme="dark"] .bg-choice[data-bg-choice-option="dark-gradient"] { display: flex; }
+      /* No picker choice yet: every theme defaults to its own
+         Light gradient in light mode (lavender in purple, light
+         green in green, and so on), not flat. Picking Flat in
+         the picker is explicit and remembered. Dark defaults to
+         the Dark gradient Recipes formula for the theme, the
+         dark overrides below stop the light gradient leaking
+         into dark mode for any theme. */
+      :root[data-bg-choice="default"] {
+        --page-bg: var(--light-gradient);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"])[data-bg-choice="default"] {
+          --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+        }
+      }
+      :root[data-theme="dark"][data-bg-choice="default"] {
+        --page-bg: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%);
+      }
+      .bg-choice-preview--flat { background: var(--bg); }
+      .bg-choice-preview--theme { background: var(--main-gradient); }
+      .bg-choice-preview--light { background: var(--light-gradient); }
+      /* Palette wash preview: Melbourne's exact gradient values */
+      .bg-choice-preview--palette {
+        background:
+          radial-gradient(60% 34% at 8% 0%, rgba(188,185,224,0.55) 0%, rgba(188,185,224,0) 100%),
+          radial-gradient(55% 30% at 96% 6%, rgba(187,200,252,0.6) 0%, rgba(187,200,252,0) 100%),
+          radial-gradient(50% 28% at 88% 58%, rgba(241,169,193,0.38) 0%, rgba(241,169,193,0) 100%),
+          radial-gradient(46% 26% at 4% 68%, rgba(253,217,130,0.4) 0%, rgba(253,217,130,0) 100%),
+          radial-gradient(44% 24% at 55% 100%, rgba(213,218,109,0.32) 0%, rgba(213,218,109,0) 100%),
+          linear-gradient(180deg, #dbdbd3 0%, #f4f4f1 45%, #ffffff 100%);
+      }
+      .bg-choice-preview--dark {
+        background: linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .bg-choice-preview--theme {
+          background:
+            radial-gradient(70% 80% at 6% 0%, color-mix(in srgb, var(--main-dark-accent) 45%, transparent), transparent 100%),
+            linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+        }
+        :root:not([data-theme="light"]) .bg-choice-preview--light {
+          background:
+            radial-gradient(70% 80% at 8% 0%, color-mix(in srgb, var(--main-dark-heading) 26%, transparent), transparent 100%),
+            linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+        }
+        :root:not([data-theme="light"]) .bg-choice-preview--palette {
+          background:
+            radial-gradient(45% 60% at 8% 0%, rgba(166,136,209,.55), transparent 100%),
+            radial-gradient(42% 55% at 96% 6%, rgba(126,147,224,.55), transparent 100%),
+            radial-gradient(38% 50% at 92% 58%, rgba(241,169,193,.55), transparent 100%),
+            radial-gradient(36% 50% at 2% 68%, rgba(253,217,130,.55), transparent 100%),
+            radial-gradient(36% 45% at 55% 100%, rgba(213,218,109,.55), transparent 100%),
+            linear-gradient(180deg, #252833, #1D2029 55%, #14161D);
+        }
+        :root:not([data-theme="light"]) .bg-choice-preview--dark {
+          background: linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+        }
+      }
+      :root[data-theme="dark"] .bg-choice-preview--theme {
+        background:
+          radial-gradient(70% 80% at 6% 0%, color-mix(in srgb, var(--main-dark-accent) 45%, transparent), transparent 100%),
+          linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+      }
+      :root[data-theme="dark"] .bg-choice-preview--light {
+        background:
+          radial-gradient(70% 80% at 8% 0%, color-mix(in srgb, var(--main-dark-heading) 26%, transparent), transparent 100%),
+          linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+      }
+      :root[data-theme="dark"] .bg-choice-preview--palette {
+        background:
+          radial-gradient(45% 60% at 8% 0%, rgba(166,136,209,.55), transparent 100%),
+          radial-gradient(42% 55% at 96% 6%, rgba(126,147,224,.55), transparent 100%),
+          radial-gradient(38% 50% at 92% 58%, rgba(241,169,193,.55), transparent 100%),
+          radial-gradient(36% 50% at 2% 68%, rgba(253,217,130,.55), transparent 100%),
+          radial-gradient(36% 45% at 55% 100%, rgba(213,218,109,.55), transparent 100%),
+          linear-gradient(180deg, #252833, #1D2029 55%, #14161D);
+      }
+      :root[data-theme="dark"] .bg-choice-preview--dark {
+        background: linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+      }
+      /* Dark mode gradients documentation grid (Gradients, dark only) */
+      .dark-theme-note { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); line-height: 1.55; max-width: 68ch; }
+      .dark-theme-note b { color: var(--heading); font-weight: 600; }
+      .dark-theme-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+      }
+      .dark-theme-card {
+        background: var(--card-surface); border: none; border-radius: 20px;
+        padding: 10px 10px 12px; box-shadow: var(--shadow);
+      }
+      .dark-theme-strip { display: block; height: 44px; border-radius: 12px; margin-bottom: 10px; }
+      .dark-theme-card h4 { margin: 0 4px 6px; }
+      .dark-theme-row {
+        display: flex; align-items: center; gap: 8px; width: 100%;
+        background: transparent; border: 0; cursor: pointer; font: inherit;
+        font-size: 13px; color: var(--muted); padding: 5px 4px; min-height: 36px; text-align: left;
+      }
+      .dark-theme-row i {
+        flex: none; width: 22px; height: 22px; border-radius: 7px; display: block;
+        box-shadow: inset 0 0 0 1px rgba(28,31,36,.10);
+      }
+      .dark-theme-row .dark-theme-role { flex: 1; min-width: 0; font-weight: 600; color: var(--heading); }
+      .dark-theme-row .dark-theme-hex { letter-spacing: .04em; }
+      .dark-theme-row:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dark-theme-row:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .dark-theme-row:focus-visible { outline-color: var(--main-dark-focus); }
+      @media (max-width: 560px) {
+        .dark-theme-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .dark-theme-card { padding: 8px 8px 10px; border-radius: 16px; }
+        .dark-theme-row { font-size: 12px; gap: 6px; padding: 4px 2px; }
+        .dark-theme-row i { width: 18px; height: 18px; }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      /* Animation only while Sarah is on this space (25 Dec 2026,
+         after Travel Log's globe drained her battery): the script
+         at the end of the page adds .page-away the moment the page
+         is hidden, leaving the space, switching app, locking the
+         phone, and every animation freezes where it is, transitions
+         stop, smooth scrolling stops and will-change layers are
+         dropped, so nothing keeps rendering off-screen. Removing
+         the class on return resumes from the same frame; no
+         property values change, so the return itself animates
+         nothing. There are no idle or infinite loops on this page
+         to begin with: all motion is a short entrance, tab/rubber
+         slide or press started by a tap or by scrolling into view. */
+      html.page-away { scroll-behavior: auto !important; }
+      html.page-away *,
+      html.page-away *::before,
+      html.page-away *::after {
+        animation-play-state: paused !important;
+        transition: none !important;
+        will-change: auto !important;
+      }
+      section { scroll-margin-top: 84px; }
+      html { background: var(--bg); }
+      body {
+        margin: 0;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        /* Transparent so the fixed page-background layer below
+           (body::before) shows through and repaints live */
+        background: transparent;
+        color: var(--body-text);
+        font-size: 17px;
+        line-height: 1.65;
+        letter-spacing: -0.1px;
+      }
+      /* Page background layer: a fixed layer behind the content
+         paints --page-bg across the viewport (Recipes dark
+         gradient top -> deep bottom on every screen, not the
+         whole document height). Not background-attachment:
+         fixed on body, that does not repaint reliably in the
+         iPhone webview when the picker changes --page-bg, so
+         taps looked like they did nothing. This layer repaints
+         live on every picker tap, in light and dark mode. */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: var(--page-bg);
+        pointer-events: none;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      /* ---------- Dark mode toggle ----------
+         Fixed top right (aligned to the content column on wide
+         screens) so dark mode can be previewed, and switched back, from anywhere on the page while editing its colours. It sits
+         over the hero's top-right corner, then over the right end of
+         the sticky anchor nav once scrolled; the nav's right padding
+         lets the last tab scroll clear of it. Moon in light mode,
+         sun in dark mode, swapped by CSS so the right icon shows
+         even before the script runs. */
+      .theme-toggle {
+        position: fixed; z-index: 60;
+        top: 14px;
+        right: max(18px, calc((100vw - 1060px) / 2 + 18px));
+        width: 44px; height: 44px; min-height: 44px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 999px;
+        border: 3px solid transparent;
+        background: var(--card-surface) padding-box,
+                    var(--main-gradient) border-box;
+        color: var(--heading);
+        box-shadow: var(--shadow-sm);
+        cursor: pointer; padding: 0;
+      }
+      .theme-toggle svg { flex: none; display: block; }
+      .theme-toggle .icon-sun { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+        :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+      }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      .theme-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-toggle:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .theme-toggle:focus-visible { outline-color: var(--main-dark-focus); }
+
+      /* ---------- Swipe back ----------
+         A rightward drag starting in a wide zone at the left
+         of the screen goes back the way she came (history
+         back to Library since Sarah deleted her Home space
+         on 31 Dec 2026), and the whole page
+         follows the finger while dragging, no pill. Released
+         early it springs back; past the threshold, or flicked,
+         it slides off and goes back, springing back into
+         place if there is no history. The gesture logic is at
+         the end of the script. Transform only: the page column
+         and the fixed dark mode toggle are translated together
+         (the toggle sits outside the column, so it needs the
+         same offset to move with the page), over the page
+         background left behind. The column picks up the page
+         background and a left-edge shadow while it moves, so
+         it reads as one sheet sliding away. */
+      body { overflow-x: clip; }
+      /* Battery (26 Dec 2026): vertical scrolling stays on the
+         compositor. touch-action pan-y on everything except the
+         anchor nav tells the browser up front that vertical pans
+         (and pinch zoom) are its job, so the swipe-back
+         touchmove listener below can be passive, a non-passive
+         document touchmove forces the main thread to wake and
+         approve every scroll movement before the page moves.
+         The anchor nav keeps horizontal panning for its tabs;
+         it is excluded here because touch-action intersects up
+         the ancestor chain, so a pan-y ancestor would cancel
+         the nav's pan-x. Horizontal drags elsewhere still reach
+         the swipe-back handler untouched. */
+      .wrap > :not(.anchor-nav-wrap) { touch-action: pan-y pinch-zoom; }
+      .anchor-nav { touch-action: pan-x pan-y pinch-zoom; }
+      html.swipe-back-active .wrap {
+        background: var(--page-bg);
+        box-shadow: -16px 0 40px rgba(28, 31, 36, .18);
+        will-change: transform;
+      }
+      html.swipe-back-active .theme-toggle { will-change: transform; }
+      html.swipe-back-settling .wrap,
+      html.swipe-back-settling .theme-toggle {
+        transition: transform .34s cubic-bezier(.22, 1.18, .36, 1);
+      }
+      html.swipe-back-leaving .wrap,
+      html.swipe-back-leaving .theme-toggle {
+        transition: transform .26s ease-in;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.swipe-back-settling .wrap,
+        html.swipe-back-settling .theme-toggle,
+        html.swipe-back-leaving .wrap,
+        html.swipe-back-leaving .theme-toggle { transition: none !important; }
+      }
+
+      /* ---------- Header ----------
+         Light mode: flat white, no gradient, near-black heading
+         and grey text.
+         Dark mode: theme family glows (accent / light tint /
+         heading tint) over the Recipes card gradient
+         darkTop -> rgba(23,26,43,.78), heading lavender
+         #EAE2EF (white in white/black), text white/light grey. */
+      header.hero {
+        background: #FFFFFF;
+        border-radius: 24px;
+        padding: 34px 26px 30px;
+        margin-bottom: 22px;
+      }
+      header.hero h1 {
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 33px;
+        font-weight: 700;
+        color: #1C1F24;
+        margin: 0 0 8px;
+        line-height: 48px;
+        letter-spacing: -2px;
+      }
+      header.hero p { margin: 0; max-width: 56ch; font-size: 16px; color: var(--heading); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) header.hero {
+          background:
+            radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%),
+            radial-gradient(60% 80% at 96% 8%, color-mix(in srgb, var(--main-dark-accent-2) 22%, transparent), transparent 100%),
+            radial-gradient(55% 70% at 88% 92%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
+            linear-gradient(160deg, var(--main-dark-frame) 0%, var(--main-dark-card-end) 62%);
+          background-color: #24273A;
+        }
+        :root:not([data-theme="light"]) header.hero h1 { color: var(--main-dark-heading); }
+        :root:not([data-theme="light"]) header.hero p { color: #E6E8F5; }
+      }
+      :root[data-theme="dark"] header.hero {
+        background:
+          radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%),
+          radial-gradient(60% 80% at 96% 8%, color-mix(in srgb, var(--main-dark-accent-2) 22%, transparent), transparent 100%),
+          radial-gradient(55% 70% at 88% 92%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
+          linear-gradient(160deg, var(--main-dark-frame) 0%, var(--main-dark-card-end) 62%);
+        background-color: #24273A;
+      }
+      :root[data-theme="dark"] header.hero h1 { color: var(--main-dark-heading); }
+      :root[data-theme="dark"] header.hero p { color: #E6E8F5; }
+      /* Header squares are the main-colour theme switcher: tap a
+         square to re-theme the page to that colour (white last).
+         The selected square gets a near-black ring (white ring on
+         the dark hero) and aria-pressed. */
+      .hero-swatches { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+      .hero-swatch {
+        width: 34px; height: 34px; min-height: 34px; flex: none;
+        border: 0; border-radius: 10px; padding: 0; cursor: pointer;
+        box-shadow: inset 0 0 0 1px rgba(28,31,36,.10), var(--shadow-sm);
+        transition: transform .12s ease, box-shadow .18s ease;
+      }
+      /* White square needs a visible edge on the white header card */
+      .hero-swatch[data-main-theme-choice="white"] {
+        box-shadow: inset 0 0 0 2px rgba(28,31,36,.30), var(--shadow-sm);
+      }
+      .hero-swatch:active { transform: scale(.94); }
+      .hero-swatch[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 1px rgba(28,31,36,.10),
+                    0 0 0 2px #FFFFFF, 0 0 0 5px #1C1F24;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .hero-swatch[aria-pressed="true"] {
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.18),
+                      0 0 0 2px #24273A, 0 0 0 5px #FFFFFF;
+        }
+      }
+      :root[data-theme="dark"] .hero-swatch[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.18),
+                    0 0 0 2px #24273A, 0 0 0 5px #FFFFFF;
+      }
+      .hero-swatch:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-swatch:focus-visible { outline-color: #FFFFFF; } }
+      :root[data-theme="dark"] .hero-swatch:focus-visible { outline-color: #FFFFFF; }
+      .hero-theme-name { margin: 12px 0 0; font-size: 15px; font-weight: 600; color: var(--heading); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-theme-name { color: #E6E8F5; } }
+      :root[data-theme="dark"] .hero-theme-name { color: #E6E8F5; }
+      @media (prefers-reduced-motion: reduce) { .hero-swatch { transition: none; } .hero-swatch:active { transform: none; } }
+      /* Smooth colour change when the theme switches (backgrounds
+         and text only, gradient borders swap instantly, layout
+         never moves). */
+      body, header.hero, .anchor-nav, .anchor-nav a, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast {
+        transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body, header.hero, .anchor-nav, .anchor-nav a, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; }
+      }
+
+      /* ---------- Anchor nav ---------- */
+      .anchor-nav-wrap { position: sticky; top: 0; z-index: 40; margin-bottom: 40px; }
+      /* Tabs bar is fully transparent (Sarah 24 Dec 2026): no
+         tint or blur, so whatever page background is picked, flat, gradients, palette wash, light or dark, shows
+         straight through and the bar never reads as a different
+         colour strip. The pills keep their own fills. The
+         right-edge scroll hint is a mask fading the pills
+         themselves out, not a coloured overlay; it lifts once
+         scrolled to the end or when nothing overflows. */
+      .anchor-nav {
+        position: relative;
+        display: flex; flex-wrap: nowrap; gap: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: transparent;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+        margin: 0 -18px;
+        /* Right padding clears the fixed dark mode toggle */
+        padding: 10px 76px 10px 18px;
+      }
+      .anchor-nav-wrap.at-end .anchor-nav,
+      .anchor-nav-wrap.no-overflow .anchor-nav {
+        -webkit-mask-image: none; mask-image: none;
+      }
+      .anchor-nav::-webkit-scrollbar { display: none; }
+      .anchor-nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        display: inline-flex; align-items: center;
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-size: 14.5px; font-weight: 600;
+        color: var(--heading);
+        text-decoration: none;
+        background: var(--card-surface) padding-box,
+                    var(--main-gradient) border-box;
+        border: 3px solid transparent;
+        min-height: 40px;
+      }
+      .anchor-nav a:hover { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .anchor-nav a {
+          background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box,
+                      var(--main-gradient) border-box;
+          color: #FFFFFF;
+        }
+        :root:not([data-theme="light"]) .theme-toggle {
+          background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box,
+                      var(--main-gradient) border-box;
+          color: #FFFFFF;
+        }
+      }
+      :root[data-theme="dark"] .anchor-nav a {
+        background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box,
+                    var(--main-gradient) border-box;
+        color: #FFFFFF;
+      }
+      :root[data-theme="dark"] .theme-toggle {
+        background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box,
+                    var(--main-gradient) border-box;
+        color: #FFFFFF;
+      }
+      /* Selected top tab: theme primary in light mode; in dark
+         mode the Recipes selected colour
+         color-mix(accent 60%, #171A2B) with white text (white
+         selected in the white/black theme). Unselected dark
+         pills are rgba(23,26,43,.55) with white text. */
+      .anchor-nav a.active, .anchor-nav a[aria-current="true"] { background: var(--selected-fill); border-color: var(--selected-fill); color: var(--selected-text); }
+      .anchor-nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { margin-bottom: 48px; }
+      h2 {
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 25px; font-weight: 700; color: #1C1F24;
+        margin: 0 0 6px; letter-spacing: -1.5px; line-height: 1.2;
+      }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h2 { color: var(--main-dark-heading); } }
+      :root[data-theme="dark"] h2 { color: var(--main-dark-heading); }
+      /* Section subheadings under the H2s are near-black in light mode, theme light tint in dark mode. No grey text. */
+      .section-sub { font-family: "Geist Sans", "Geist", system-ui, sans-serif; letter-spacing: -0.2px; margin: 0 0 20px; color: var(--heading); font-size: 19px; font-weight: 500; line-height: 1.45; max-width: 48ch; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section-sub { color: var(--main-dark-heading); } }
+      :root[data-theme="dark"] .section-sub { color: var(--main-dark-heading); }
+      h3 { letter-spacing: -0.01em; }
+      h3.mini-h3 {
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 20px; font-weight: 600; color: var(--heading);
+        margin: 28px 0 14px; letter-spacing: -0.01em; line-height: 1.3;
+      }
+      h3.mini-h3:first-of-type { margin-top: 4px; }
+
+      /* ---------- Colour swatches ---------- */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+      }
+      /* Main colours: light, medium, dark, deep (darkTop), four
+         in one row, one row per colour, at every width. The deep
+         tone is the dark mode version's darkTop. Chips are wider
+         than the square text-colour chips so a row of three does
+         not tower on desktop; on phones they go back towards
+         square (see the 560px rules below). */
+      .swatch-grid--main { grid-template-columns: repeat(4, 1fr); }
+      .swatch-grid--text { grid-template-columns: repeat(3, 1fr); }
+      .swatch-grid--main .swatch .chip, .swatch-grid--text .swatch .chip { aspect-ratio: 16 / 10; }
+      /* Text colours: three in one row too, at every width, same row treatment as Main colours above. */
+      .swatch {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 10px 10px 12px;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        width: 100%;
+      }
+      .swatch .chip {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        border: none;
+      }
+      /* Heading 4, the colour names are the Heading 4 example */
+      .swatch .name { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-weight: 600; font-size: 15px; color: var(--heading); line-height: 1.3; letter-spacing: normal; display: block; }
+      .swatch .hex { font-size: 13.5px; color: var(--muted); letter-spacing: 0.04em; display: block; }
+      .swatch .use { font-size: 12.5px; color: var(--muted); display: block; margin-top: 3px; line-height: 1.4; }
+      .swatch:active .chip { transform: scale(0.985); }
+      .chip { transition: transform .12s ease; }
+      @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+
+      /* ---------- Gradients ----------
+         Smaller tiles: denser grid and shorter (4 / 3) fill/border
+         squares instead of full squares, two cards across on
+         phones (see the 560px rules). */
+      .grad-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .grad-card {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 10px 10px 12px;
+      }
+      .grad-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .grad-square { min-width: 0; }
+      .grad-fill, .grad-border-sq {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 12px;
+      }
+      .grad-fill { border: none; }
+      .grad-border-sq { border: var(--gradient-border) solid transparent; }
+      .grad-body { padding: 12px 6px 4px; }
+      .grad-body h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .stops { display: flex; flex-wrap: wrap; gap: 8px; }
+      .stop {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: none;
+        background: var(--inner);
+        border-radius: 999px;
+        padding: 5px 12px 5px 6px;
+        font: inherit; font-size: 13px; color: inherit; cursor: pointer;
+        min-height: 36px;
+      }
+      .stop i { width: 20px; height: 20px; border-radius: 50%; display: block; border: none; flex: none; }
+      .stop b { font-weight: 500; letter-spacing: 0.03em; }
+
+      /* ---------- Backgrounds ---------- */
+      .bg-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      /* Flat single-level specimens: the background colour or
+         gradient itself, with label and hex under it. No outer
+         card, no inner boxes or cards inside the sample. */
+      .bg-card {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .bg-sample {
+        display: block;
+        width: 100%;
+        height: 150px;
+        border-radius: 20px;
+        border: none;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px rgba(127,127,127,.18);
+      }
+      .bg-sample--types {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: none;
+      }
+      .bg-type-fill { display: block; min-width: 0; }
+      /* Light gradient, a background specimen (Sarah, 21 Dec
+         2026, first used in Ideas), tinted by the theme colour:
+         the theme's light tint at the top (lavender #EAE2EF in
+         purple, light green #E8EBAF in green, light pink in
+         pink, and so on), through a pale tint of the same
+         colour, to white at the bottom, with white, no-border
+         squares/cards on it. The light mode default for new
+         spaces and edits, in the space's own colour; spaces
+         with their own named background keep theirs. The
+         squares carry the card shadow so they still read where
+         the wash reaches white. The stop buttons under the
+         specimen update with the theme (script at page end). */
+      .bg-sample--light-gradient { background: var(--light-gradient); }
+      /* Lavender background #EAE2EF, this page's background in
+         light mode. This background specifically requires
+         white, no-border squares/cards on it. */
+      .bg-sample--lavender { background: #EAE2EF; }
+      /* Dark gradient specimen, the Recipes deep formula for
+         the theme colour: Deep at the top, through
+         color-mix(Deep 55%, #24273A), to #171A2B, with panels
+         #24273A, darker box #1E2030, raised chip #2F3148,
+         light-tint heading and white text. Follows the theme
+         (tidy pass overrides below), never fixed purple. */
+      .bg-sample--dark-flat { background: var(--main-dark-frame); }
+      /* Palette wash dark specimen, identical values to the
+         applied dark page background and picker preview. */
+      .bg-sample--palette-dark {
+        background:
+          radial-gradient(60% 34% at 8% 0%, rgba(166,136,209,.32), transparent 100%),
+          radial-gradient(55% 30% at 96% 6%, rgba(126,147,224,.32), transparent 100%),
+          radial-gradient(50% 28% at 88% 58%, rgba(241,169,193,.32), transparent 100%),
+          radial-gradient(46% 26% at 4% 68%, rgba(253,217,130,.32), transparent 100%),
+          radial-gradient(44% 24% at 55% 100%, rgba(213,218,109,.32), transparent 100%),
+          linear-gradient(180deg, #252833 0%, #1D2029 55%, #14161D 100%);
+      }
+      .bg-body { padding: 10px 2px 0; }
+      .bg-body h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .bg-body .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+      .bg-body .detail { margin: 0; font-size: 13px; color: var(--muted); }
+      .bg-body .detail b { color: var(--heading); font-weight: 600; }
+      /* Mode-specific content switches with the mode: .only-light
+         shows in light mode only, .only-dark in dark mode only, system dark or the moon/sun preview, with a light preview
+         on a dark system showing the light content again. Used by
+         Text colours (lavender heading #EAE2EF and the other dark
+         text colours are dark mode only, never in light mode),
+         the dark Backgrounds specimens. Backgrounds light
+         specimens hide in dark mode the
+         same way. */
+      .only-dark { display: none; }
+      .bg-sub-dark { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .only-light,
+        :root:not([data-theme="light"]) .bg-card--light,
+        :root:not([data-theme="light"]) .bg-sub-light { display: none; }
+        :root:not([data-theme="light"]) .only-dark { display: block; }
+        :root:not([data-theme="light"]) .swatch-grid.only-dark { display: grid; }
+        :root:not([data-theme="light"]) .bg-sub-dark { display: inline; }
+      }
+      :root[data-theme="dark"] .only-light,
+      :root[data-theme="dark"] .bg-card--light,
+      :root[data-theme="dark"] .bg-sub-light { display: none; }
+      :root[data-theme="dark"] .only-dark { display: block; }
+      :root[data-theme="dark"] .swatch-grid.only-dark { display: grid; }
+      :root[data-theme="dark"] .bg-sub-dark { display: inline; }
+
+      /* ---------- Rules-style spec list ----------
+         The format the old top Rules list used, now applied inside each
+         section: white card, label left, spec right (max 62%, right-aligned).
+         A deep spec stacks full width (.rules-search) so it stays readable. */
+      .rules-card { background: var(--card-surface); border: none; border-radius: 20px; padding: 8px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+      .rules-card .token-list li { padding: 9px 0; }
+      .rules-card .token-list span { max-width: 62%; }
+      .rules-card .token-list li.rules-search { flex-direction: column; gap: 4px; }
+      .rules-card .token-list li.rules-search span { max-width: none; text-align: left; }
+      /* The Link text label keeps its specimen colour over the list label colour */
+      .rules-card .token-list b.spec-link { color: #1C1F24; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rules-card .token-list b.spec-link { color: var(--main-dark-accent-text); } }
+      :root[data-theme="dark"] .rules-card .token-list b.spec-link { color: var(--main-dark-accent-text); }
+
+      /* ---------- Typography ---------- */
+      /* Text colours, headings, subheading and body near-black
+         #1C1F24 in light mode, white body and theme light tint
+         headings in dark mode. Grey values are specimens only,
+         never UI text. Blue is never a text colour; blue
+         #BBC8FC is a fill/gradient colour only. */
+      /* Heading 1, Geist Bold 700, 33px, near-black #1C1F24,
+         line height 48px, letter spacing -2px. Always simple
+         (just the space/page name) and always centred. */
+      .spec-h1 { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 33px; font-weight: 700; color: var(--pf-ink); line-height: 48px; letter-spacing: -2px; text-align: center; flex: 1; }
+      .spec-h2 { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 25px; font-weight: 700; color: #1C1F24; line-height: 1.2; letter-spacing: -1.5px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-h2 { color: var(--main-dark-heading); } }
+      :root[data-theme="dark"] .spec-h2 { color: var(--main-dark-heading); }
+      /* Heading 3, Geist SemiBold 600, 16px, near-black #1C1F24,
+         line height 1.25 (20px at 16px), letter spacing -0.01em.
+         Lavender #EAE2EF in dark mode, like Heading 2. */
+      .spec-h3 { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #1C1F24; line-height: 1.25; letter-spacing: -0.01em; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-h3 { color: var(--main-dark-heading); } }
+      :root[data-theme="dark"] .spec-h3 { color: var(--main-dark-heading); }
+      h4 { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--heading); line-height: 1.3; letter-spacing: normal; }
+      /* Heading 4 specimen matches the colour names under Colours exactly, same Geist SemiBold 600, 15px, heading colour and spacing as .swatch .name */
+      .spec-h4 { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--heading); line-height: 1.3; letter-spacing: normal; }
+      /* Card title, the main name on a card or receipt, its own named
+         style rather than a heading level: Geist ExtraBold 800, 20px,
+         near-black #1C1F24, line height 1.25, letter spacing normal.
+         Lavender #EAE2EF in dark mode, like Heading 2 and Heading 3. */
+      .spec-card-title { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 20px; font-weight: 800; color: #1C1F24; line-height: 1.25; letter-spacing: normal; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-card-title { color: var(--main-dark-heading); } }
+      :root[data-theme="dark"] .spec-card-title { color: var(--main-dark-heading); }
+      .spec-sub { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 19px; font-weight: 500; color: #1C1F24; line-height: 1.45; letter-spacing: -0.2px; max-width: 58ch; }
+      .spec-colour-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+      .spec-body { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 17px; font-weight: 400; color: var(--pf-body); line-height: 1.65; letter-spacing: -0.1px; max-width: 58ch; }
+      /* Stat numbers, from Dashboard (.stat-number): Geist Bold 700 ·
+         36px Health Steps/Audio and Countdown numbers · 24px Upcoming
+         day numbers · Audio "dB" unit 20px · colour #1C1F24 (white in
+         dark mode, white/light grey) · line height 1 · letter spacing -0.1px */
+      .spec-stat { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 36px; font-weight: 700; color: #1C1F24; line-height: 1; letter-spacing: -0.1px; }
+      .spec-stat--small { font-size: 24px; }
+      .spec-stat-unit { font-size: 20px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-stat { color: #E6E8F5; } }
+      :root[data-theme="dark"] .spec-stat { color: #E6E8F5; }
+      .spec-stat-label { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 17px; font-weight: 400; color: var(--pf-body); line-height: 1.65; letter-spacing: -0.1px; }
+      /* Link text, from Dashboard Journal: the Notion entry link under
+         Save to journal. Geist SemiBold 600 · 14px · near-black #1C1F24 ·
+         no underline · sits under its button · always followed by a
+         16px right arrow icon, every link text uses this style. */
+      .spec-link { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 14px; font-weight: 600; color: #1C1F24; line-height: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+      .spec-link svg { flex: none; display: block; }
+      .spec-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-sub { color: var(--main-dark-accent-text); } }
+      :root[data-theme="dark"] .spec-sub { color: var(--main-dark-accent-text); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-link { color: var(--main-dark-accent-text); } }
+      :root[data-theme="dark"] .spec-link { color: var(--main-dark-accent-text); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-link:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .spec-link:focus-visible { outline-color: var(--main-dark-focus); }
+      .type-note { font-size: 14.5px; color: var(--muted); margin: 14px 2px 0; line-height: 1.55; max-width: 62ch; }
+      /* Rendered specimens above the spec list, so sizes can be seen, not just read */
+      .type-specimens { background: var(--card-surface); border: none; border-radius: 20px; padding: 10px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+      .type-specimen { display: flex; align-items: baseline; gap: 18px; padding: 12px 0; }
+      .type-specimen + .type-specimen { border-top: 1px solid var(--inner); }
+      .type-specimen-label { flex: 0 0 108px; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+      .type-specimen > :last-child { min-width: 0; }
+      @media (max-width: 560px) {
+        .type-specimen { flex-direction: column; gap: 2px; }
+        .type-specimen-label { flex: none; }
+      }
+      /* Exact background stops, tucked away like the search details */
+      .bg-details { margin-top: 10px; }
+      .bg-details summary {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        list-style: none; cursor: pointer;
+        background: transparent; border-radius: 0; padding: 6px 2px;
+        font-size: 13.5px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em;
+        min-height: 40px; box-sizing: border-box;
+      }
+      .bg-details summary::-webkit-details-marker { display: none; }
+      .bg-details summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bg-details summary:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .bg-details summary:focus-visible { outline-color: var(--main-dark-focus); }
+      .bg-details .search-details-chevron { width: 26px; height: 26px; }
+      .bg-details[open] .search-details-chevron { transform: rotate(180deg); }
+      .bg-stops { margin: 10px 0 2px; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+      .bg-stops li { margin-bottom: 5px; }
+      .bg-stops b { color: var(--heading); font-weight: 600; }
+
+      /* ---------- Patterns ---------- */
+      .pattern-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .pattern-card {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .pattern-card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .pattern-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+      .g-tile {
+        border-radius: 16px;
+        padding: 16px;
+        background: var(--card-surface) padding-box,
+                    var(--main-gradient) border-box;
+        border: var(--gradient-border) solid transparent;
+        font-weight: 600; color: var(--heading); font-size: 15px;
+      }
+      .g-tile small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+      .g-tile + .g-tile { margin-top: 12px; }
+      /* Thinner gradient tile border option, the Melbourne style:
+         Melbourne tabs/tiles use a 3px gradient border, thinner than
+         the standard 8px box border. Same gradient, corners and fill;
+         only the border thickness changes. (The 4px floating-chrome
+         border for the search bar / gradient button is separate.) */
+      .g-tile--thin { border-width: 3px; }
+      /* Filter tabs, two versions, shown in a generic purple example
+         (not the solid filter tabs):
+         1. Gradient outline: pill, 3px family gradient outline
+            (light -> medium -> dark of the theme colour, copied
+            from Gradients; purple #EAE2EF -> #D3CEE8 -> #BCB9E0)
+            on white, min-height 40px; selected fills solid
+            (dark: Recipes pill/selected colours).
+         2. Solid outline, the solid filter tabs' before version: pill
+            border-radius 9999px, 3px solid border in the tab colour
+            (same thickness as the gradient outline),
+            padding 8px 12px (sm+ 8px 14px), Poppins SemiBold 600
+            14px, line height 1.25, letter spacing normal, min-height
+            32px; active = tab colour fill, #1C1F24 text; inactive =
+            white #FFFFFF fill, near-black #1C1F24 text. Example colour:
+            purple #D3CEE8. */
+      .tab-example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .tab-gradient {
+        display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+        border-radius: 999px; border: 3px solid transparent; padding: 8px 18px;
+        background: var(--card-surface) padding-box,
+                    var(--main-gradient) border-box;
+        color: var(--heading);
+        font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.25;
+        min-height: 40px; box-sizing: border-box; cursor: pointer;
+      }
+      .tab-gradient[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
+      .tab {
+        --tab-colour: var(--fill);
+        display: flex; flex-shrink: 0; align-items: center; justify-content: center; white-space: nowrap;
+        border-radius: 9999px; border: 3px solid var(--tab-colour); padding: 8px 12px;
+        font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.25;
+        letter-spacing: normal; min-height: 32px; box-sizing: border-box; cursor: pointer;
+      }
+      @media (min-width: 640px) { .tab { padding: 8px 14px; } }
+      .tab[aria-pressed="true"] { background: var(--tab-colour); color: var(--fill-text); }
+      .tab[aria-pressed="false"] { background: var(--card); color: var(--heading); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .tab-gradient {
+          background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box,
+                      var(--main-gradient) border-box;
+          color: #FFFFFF;
+        }
+        :root:not([data-theme="light"]) .tab[aria-pressed="false"] { background: var(--main-dark-pill); color: #FFFFFF; }
+      }
+      :root[data-theme="dark"] .tab-gradient {
+        background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box,
+                var(--main-gradient) border-box;
+        color: #FFFFFF;
+      }
+      :root[data-theme="dark"] .tab[aria-pressed="false"] { background: var(--main-dark-pill); color: #FFFFFF; }
+      .tab:focus-visible, .tab-gradient:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab:focus-visible, :root:not([data-theme="light"]) .tab-gradient:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .tab:focus-visible, :root[data-theme="dark"] .tab-gradient:focus-visible { outline-color: var(--main-dark-focus); }
+      .radius-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+      .radius-demo { text-align: center; font-size: 12.5px; color: var(--muted); }
+      .radius-demo div { background: var(--fill); width: 74px; height: 56px; margin-bottom: 6px; }
+      .token-list { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+      .token-list li { padding: 7px 0; border-bottom: none; display: flex; justify-content: space-between; gap: 12px; }
+      .token-list li:last-child { border-bottom: none; }
+      .token-list b { font-weight: 600; color: var(--heading); }
+      .token-list span { color: var(--muted); text-align: right; }
+
+      /* ---------- Buttons ---------- */
+      .btn-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .btn-card {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .btn-card h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .btn-card .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+      .btn-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+      .btn-card .detail b { color: var(--heading); font-weight: 600; }
+      .btn-demo {
+        background: var(--inner);
+        border: none;
+        border-radius: 16px;
+        padding: 18px 16px;
+        display: flex; flex-direction: column; gap: 12px; align-items: stretch;
+      }
+      .btn-demo--center { align-items: center; }
+      .btn-variant { display: flex; flex-direction: column; gap: 6px; }
+      .btn-variant-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--heading); letter-spacing: 0.02em; }
+      .btn-variant-label span { font-weight: 400; color: var(--muted); }
+      .btn-wrap { width: auto; align-self: flex-start; }
+      .btn-long { width: 100%; align-self: stretch; }
+      .btn-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.5; }
+      /* General buttons, solid, never gradient: medium purple
+         #BCB9E0 is the primary button, light purple #D3CEE8 the
+         secondary. Both #1C1F24 text, 8px corners, min-height
+         48px, Wrap and Long variants. No black button. */
+      .btn-purple {
+        background: var(--primary-fill); color: var(--primary-text);
+        border: 1px solid var(--primary-fill);
+        border-radius: 8px;
+        padding: 12px 28px;
+        font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+        min-height: 48px; white-space: nowrap; width: auto;
+      }
+      .btn-purple:focus-visible, .btn-light-purple:focus-visible, .btn-map:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-purple:focus-visible, :root:not([data-theme="light"]) .btn-light-purple:focus-visible, :root:not([data-theme="light"]) .btn-map:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .btn-purple:focus-visible, :root[data-theme="dark"] .btn-light-purple:focus-visible, :root[data-theme="dark"] .btn-map:focus-visible { outline-color: var(--main-dark-focus); }
+      .btn-light-purple {
+        background: var(--secondary-fill); color: var(--secondary-text);
+        border: 1px solid var(--secondary-border);
+        border-radius: 8px;
+        padding: 12px 28px;
+        font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+        min-height: 48px; white-space: nowrap; width: auto;
+      }
+      .btn-demo--row { flex-direction: row; flex-wrap: wrap; align-items: center; }
+      /* Small grey outline button, from Restaurants, as on the restaurant list
+         (Pull / Push, Show filters, Expand all / Collapse all):
+         2px border rgba(0,22,102,0.1) · white fill · 8px corners · 6px × 12px padding */
+      .btn-grey-outline {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        background: var(--card-surface); color: var(--heading);
+        border: 2px solid rgba(0,22,102,.1);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+        min-height: 32px; white-space: nowrap; width: auto;
+      }
+      .btn-grey-outline svg { flex: none; display: block; }
+      .btn-grey-outline:disabled { opacity: .4; cursor: default; }
+      .btn-grey-outline:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-grey-outline { border-color: transparent; } }
+      :root[data-theme="dark"] .btn-grey-outline { border-color: transparent; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-grey-outline:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .btn-grey-outline:focus-visible { outline-color: var(--main-dark-focus); }
+      .btn-map-row { display: flex; gap: 10px; }
+      .btn-map {
+        flex: 1; min-width: 0;
+        height: 60px; min-height: 60px;
+        border-radius: 16px;
+        padding: 0 16px;
+        font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+        color: var(--heading);
+        background: var(--card-surface) padding-box,
+                    var(--main-gradient) border-box;
+        border: 4px solid transparent;
+        white-space: nowrap;
+      }
+
+      /* ---------- Tags ---------- */
+      .tag-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .tag-card {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .tag-card h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .tag-card .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+      .tag-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+      .tag-card .detail b { color: var(--heading); font-weight: 600; }
+      .tag-demo {
+        background: var(--inner);
+        border: none;
+        border-radius: 16px;
+        padding: 18px 16px;
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      }
+      .tag-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.5; }
+      .sale-tag {
+        display: inline-flex; align-items: center;
+        background: #E06565; color: #ffffff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 13.5px; font-weight: 600; line-height: 1.3;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      /* Train service status tag, from Dashboard Train service tiles.
+         Pill · Geist Bold 700 · 12px · Text #1C1F24 · Padding 4px × 12px.
+         Colour is the status: green = good, yellow = delays, pink = buses, orange = major delays. */
+      .status-tag {
+        display: inline-flex; align-items: center;
+        color: #1C1F24;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 12px; font-weight: 700; line-height: 16px;
+        white-space: nowrap;
+      }
+      .status-tag--good { background: #D5DA6D; }
+      .status-tag--delays { background: #FDD982; }
+      .status-tag--disruption { background: #F1A9C1; }
+      .status-tag--major { background: #FD9E65; }
+
+      /* ---------- Search ---------- */
+      .search-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .search-card {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 20px;
+        /* Let the card shrink to the phone column: the search
+           input's intrinsic width in Poppins is wider than a
+           phone, and without this the grid column (and page)
+           stretches past the screen instead of the bar flexing. */
+        min-width: 0;
+      }
+      .search-card h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .search-card .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+      .search-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+      .search-card .detail b { color: var(--heading); font-weight: 600; }
+      .search-demo {
+        background: var(--inner);
+        border: none;
+        border-radius: 16px;
+        padding: 18px 16px;
+      }
+      .search-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.5; }
+      /* Search bar, style copied from the Restaurants
+         MAP VIEW floating bar (SearchBar floating + .map-grad-border in
+         Restaurants), revealed by the Melbourne tap-the-icon interaction.
+         Trial: the gradient's middle stop is the new main Purple
+         #D3CEE8; Restaurants itself still uses #BCB9E0 there.
+         Restaurants itself is the exception: there the bar is always
+         visible overlaid on the map, never hidden behind an icon.
+         Bar: 60px high (4px border + 16px padding + 20px content +
+         16px padding + 4px border) · full width · padding 16px all round ·
+         gap 10px · 16px corners · white #FFFFFF fill clipped to the
+         padding box · 4px transparent border showing the purple gradient
+         linear-gradient(135deg, light, medium, dark), the exact family gradient from Gradients
+         in the border box · shadow-lg
+         0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1).
+         Text: Poppins Regular 400 · 13px · line height 18px ·
+         letter spacing normal · #1C1F24 · placeholder #1C1F24.
+         Search icon: Lucide, 20px, #7E6FD0, left. Clear ×: 16px icon
+         #1C1F24 in a 20px round button, right, only while there is text. */
+      .search-card--standard { grid-column: 1 / -1; }
+      .reveal-demo-head { position: relative; text-align: center; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+      .reveal-demo-title { font-size: 20px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; }
+      /* Melbourne reveal toggle: 20px icon, 8px padding (36px tap target),
+         round, no fill or border, colour #1C1F24, top right. */
+      .std-search-toggle {
+        position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 36px; height: 36px; min-height: 36px;
+        border: 0; border-radius: 999px; background: transparent;
+        color: #1C1F24; cursor: pointer; padding: 8px;
+      }
+      .std-search-toggle svg { flex: none; display: block; }
+      .std-search-toggle svg[hidden] { display: none; }
+      .std-search-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .std-search-toggle { color: var(--main-dark-accent-text); } }
+      :root[data-theme="dark"] .std-search-toggle { color: var(--main-dark-accent-text); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .std-search-toggle:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .std-search-toggle:focus-visible { outline-color: var(--main-dark-focus); }
+      .std-search-wrap { margin-top: 8px; }
+      .std-search-wrap[hidden] { display: none; }
+      .std-search-bar {
+        display: flex; align-items: center; gap: 10px;
+        width: 100%; height: 60px;
+        padding: 16px;
+        border-radius: 16px;
+        border: 4px solid transparent;
+        background: linear-gradient(#ffffff, #ffffff) padding-box,
+                    var(--main-gradient) border-box;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        color: #1C1F24;
+        font-family: "Poppins", ui-sans-system, system-ui, sans-serif;
+      }
+      .std-search-bar > svg { flex: none; display: block; color: var(--main-search-icon); }
+      .std-search-bar input {
+        flex: 1; min-width: 0;
+        border: 0; background: transparent;
+        font-family: "Poppins", ui-sans-system, system-ui, sans-serif;
+        font-size: 13px; font-weight: 400; line-height: 18px; letter-spacing: normal;
+        color: #1C1F24;
+        outline: none;
+        min-height: 0;
+        padding: 0;
+        -webkit-appearance: none; appearance: none;
+      }
+      .std-search-bar input:focus,
+      .std-search-bar input:focus-visible { outline: none; }
+      .std-search-bar input::placeholder { color: #1C1F24; opacity: 1; }
+      .std-search-bar input::-webkit-search-cancel-button,
+      .std-search-bar input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+      .std-search-clear {
+        flex: none;
+        width: 20px; height: 20px; min-height: 20px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 999px; background: transparent;
+        color: #1C1F24; cursor: pointer; padding: 0;
+      }
+      .std-search-clear[hidden] { display: none; }
+      .std-search-clear:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .search-demo-label { display: block; font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: 0.02em; margin: 0 0 8px; }
+      .search-demo-label span { font-weight: 400; color: var(--muted); }
+      .map-demo {
+        border-radius: 16px;
+        padding: 12px;
+        min-height: 108px;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--main-light) 70%, transparent), color-mix(in srgb, var(--main-medium) 55%, transparent) 45%, color-mix(in srgb, var(--main-dark) 45%, transparent));
+      }
+      :root[data-main-theme="white"] .map-demo { background: linear-gradient(135deg, #F6F6F8, #E6E8F5 55%, #F6F6F8); }
+      /* Deep spec groups under the standard specimen, tucked into a
+         collapsible dropdown so the demos stay in view */
+      .search-details { margin-top: 16px; }
+      .search-details summary {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        list-style: none; cursor: pointer;
+        background: var(--inner); border-radius: 16px; padding: 14px 16px;
+        font-size: 15px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em;
+        min-height: 48px; box-sizing: border-box;
+      }
+      .search-details summary::-webkit-details-marker { display: none; }
+      .search-details summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .search-details summary:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .search-details summary:focus-visible { outline-color: var(--main-dark-focus); }
+      .search-details-chevron {
+        flex: none; width: 32px; height: 32px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--card-surface); color: var(--heading);
+        transition: transform .18s ease;
+      }
+      .search-details-chevron svg { display: block; }
+      .search-details[open] .search-details-chevron { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .search-details-chevron { transition: none; } }
+      .search-spec-groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px 28px;
+        margin-top: 18px;
+      }
+      .search-spec-group h4 { margin: 0 0 8px; }
+      .search-spec-group ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+      .search-spec-group li { margin-bottom: 5px; }
+      .search-spec-group li:last-child { margin-bottom: 0; }
+      .search-spec-group li::marker { color: var(--muted); }
+      .search-spec-group b { color: var(--heading); font-weight: 600; }
+
+      /* Long specs live in a dropdown, same look as Search bar
+         details / Exact stops, so specimens and short labels stay
+         in view and the full spec is one tap away. The --card
+         variant is for section-level spec lists sitting on the
+         page background (Typography, Patterns). */
+      .spec-details { margin-top: 16px; }
+      .spec-details summary {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        list-style: none; cursor: pointer;
+        background: var(--inner); border-radius: 16px; padding: 12px 16px;
+        font-size: 14.5px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em;
+        min-height: 48px; box-sizing: border-box;
+      }
+      .spec-details summary::-webkit-details-marker { display: none; }
+      .spec-details summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-details summary:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .spec-details summary:focus-visible { outline-color: var(--main-dark-focus); }
+      .spec-details[open] .search-details-chevron { transform: rotate(180deg); }
+      .spec-details--card { margin-top: 0; margin-bottom: 18px; }
+      .spec-details--card summary {
+        background: var(--card-surface); border-radius: 20px; padding: 14px 22px;
+        font-size: 15px; box-shadow: var(--shadow);
+      }
+      .spec-details--card .search-details-chevron { background: var(--inner); }
+      .spec-details-body .rules-card { margin: 12px 0 0; }
+      .spec-details-body > p { margin: 14px 2px 0; }
+      .spec-details-body > p:first-child { margin-top: 14px; }
+      .event-card .spec-details-body > p.detail { margin-bottom: 0; }
+      .pattern-card .spec-details-body > p { margin-bottom: 0; }
+      /* Component demos sit straight under their heading now the
+         long explanation is in the specs dropdown below them */
+      .event-demo, .dropdown-demo, .tabs-demo { margin-top: 14px; }
+      .pattern-card h3 + .g-tile { margin-top: 14px; }
+
+      /* ---------- Event list ----------
+         Selected-day event list, after its Design System typography
+         match: white #FFFFFF surface · list margin-top 12px · rows
+         divided by 1px #D9D6EC (between rows only, never above the
+         first or below the last) · each row is a full-width button,
+         flex, items-start, gap 12px, padding 12px top/bottom, 0 sides,
+         text left · colour bar 6px wide × 36px high, margin-top 4px,
+         fully rounded (999px), never shrinks · title Geist SemiBold
+         600, 15px, line height 1.375, letter spacing -0.01em,
+         near-black #1C1F24, one line, truncates · subtext Geist Regular 400, 14px,
+         line height 20px, letter spacing -0.1px, near-black #1C1F24.
+         Bar colours: Holidays yellow #FDD982 · Personal blue #BBC8FC ·
+         Family green #D5DA6D, other categories cycle purple #BCB9E0,
+         pink #F1A9C1, blue, green, yellow. */
+      .event-card {
+        background: var(--card-surface);
+        border: none;
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .event-card h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+      .event-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+      .event-card .detail b { color: var(--heading); font-weight: 600; }
+      .event-demo {
+        background: #ffffff;
+        border: none;
+        border-radius: 16px;
+        padding: 12px 16px 0;
+      }
+      .event-list { list-style: none; margin: 0; padding: 0; }
+      .event-row {
+        display: flex; align-items: flex-start; gap: 12px;
+        width: 100%; padding: 12px 0; text-align: left;
+      }
+      .event-list li + li { border-top: 1px solid var(--frame); }
+      .event-bar {
+        flex: none; width: 6px; height: 36px; margin-top: 4px;
+        border-radius: 999px; display: block;
+      }
+      .event-text { flex: 1; min-width: 0; }
+      .event-title {
+        display: block;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 600; line-height: 1.375; letter-spacing: -0.01em;
+        color: #1C1F24;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .event-sub {
+        display: block;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.1px;
+        color: #1C1F24;
+      }
+
+      /* ---------- Dropdown ----------
+         The standard style whenever a dropdown is used, if there is
+         a dropdown, use this dropdown style. It does not mean adding
+         dropdowns everywhere.
+         SCOPE: this style covers ONLY what is inside the opened
+         dropdown (the panel and its rows). It does NOT set the
+         collapsed (non-dropdown) style, the collapsed card keeps
+         its own details, layout and styling exactly as they are.
+         Do not restyle the collapsed version or strip its details
+         to match this specimen; the specimen's card surface and
+         "Item name" face are just a demo shell / tap target, not a
+         collapsed-state spec. No arrow or chevron, tapping the
+         card face expands/collapses the panel.
+         Panel: margin-top 12px, 1px top divider rgba(0,22,102,0.1)
+         (rgba(234,226,239,0.14) in dark mode); rows divided by the
+         same 1px light divider between rows. Colon-free label/value
+         rows, 12px padding top and bottom, no side padding.
+         Label (small mini heading): Geist SemiBold 600, 15px, line
+         height 1.375, letter spacing -0.1px, near-black #1C1F24
+         (light tint in dark mode), never shrinks.
+         Short value (dates and the like): right-aligned on the same
+         baseline row, 16px gap from the label, Geist Medium 500,
+         15px, line height 1.375, letter spacing -0.1px, near-black.
+         Longer value (How to cancel and the like): underneath its
+         label, margin-top 4px, Geist Regular 400, 15px, line height
+         1.625, letter spacing -0.1px, near-black. Notes values use
+         the same size/spacing in near-black #1C1F24. */
+      .dropdown-card { margin-top: 18px; }
+      .dropdown-demo {
+        background: var(--inner);
+        border: none;
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .dropdown-specimen {
+        max-width: 640px;
+        margin: 0 auto;
+        background: var(--card-surface) padding-box,
+                    var(--main-gradient) border-box;
+        border: var(--gradient-border) solid transparent;
+        border-radius: 20px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .dropdown-toggle {
+        display: flex; align-items: flex-start; gap: 12px;
+        width: 100%; padding: 0; text-align: left;
+        background: transparent; border: 0; cursor: pointer;
+        font: inherit; color: var(--heading);
+      }
+      .dropdown-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dropdown-toggle:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .dropdown-toggle:focus-visible { outline-color: var(--main-dark-focus); }
+      .dropdown-name {
+        flex: 1; min-width: 0; display: block;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em;
+        color: var(--heading);
+      }
+      .dropdown-panel {
+        margin-top: 12px;
+        border-top: 1px solid rgba(0,22,102,0.1);
+      }
+      .dropdown-panel[hidden] { display: none; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dropdown-panel { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); } }
+      :root[data-theme="dark"] .dropdown-panel { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); }
+      .dropdown-row { padding: 12px 0; }
+      .dropdown-row + .dropdown-row { border-top: 1px solid rgba(0,22,102,0.1); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dropdown-row + .dropdown-row { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); } }
+      :root[data-theme="dark"] .dropdown-row + .dropdown-row { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); }
+      .dropdown-row--short {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      }
+      .dropdown-label {
+        flex: none; display: block;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 600; line-height: 1.375; letter-spacing: -0.1px;
+        color: var(--heading);
+      }
+      .dropdown-value {
+        display: block; text-align: right;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 500; line-height: 1.375; letter-spacing: -0.1px;
+        color: var(--text-strong);
+      }
+      .dropdown-value--long {
+        text-align: left; font-weight: 400; line-height: 1.625;
+        margin: 4px 0 0;
+      }
+      .dropdown-value--notes { color: var(--muted); }
+
+      /* ---------- Tabs ----------
+         The reusable pill tabs, one pill container holding the tabs,
+         exactly one selected. Values copied exactly from the
+         Stickers/Book tabs (.tabs in Stickers) for light mode and
+         from Watchlist (PillTabs.tsx + theme.css, read 14 Dec 2026)
+         for dark mode; Watchlist uses them to organise by
+         Year / Genre / Type and for its Watched / Want to watch
+         toggle. Different from the Filter tabs in Patterns, which
+         are separate outlined pills. Mode-specific: the light
+         version shows in light mode, the Watchlist dark version
+         in dark mode, same size and animation, colours switch.
+         Container: flex, gap 4px, padding 4px, fully rounded (999px),
+         backdrop blur 8px.
+           Light: fill rgba(255,255,255,0.92), 1px border
+             rgba(0,0,0,0.09), shadow 0 8px 24px rgba(20,20,40,0.10).
+           Dark (Watchlist / Obsidian): fill rgba(30,32,48,0.88)
+             (#1E2030 at 88%), no outline, shadow
+             0 8px 24px rgba(0,0,0,0.45).
+         Tab: transparent fill, font inherit (the space font, Geist
+         here), 14px, weight 600, fully rounded, padding 8px 22px,
+         min-height 40px (2.5rem), no border; press scales to 0.97
+         (transform 0.12s ease); text colour transitions 0.25s ease.
+           Light: unselected text #1C1F24.
+           Dark: unselected white text on pill rgba(23,26,43,.55).
+         Selected pill: one indicator pill behind the tabs, not a
+         fill on the button.
+           Light: fill medium purple #BCB9E0, text #1C1F24.
+           Dark: fill color-mix(accent 60%, #171A2B), white text (Recipes reference).
+         Animation (Watchlist Watched / Want to watch, both modes):
+         the selected pill slides smoothly across between tabs, transform only, translateX to the tab's left edge plus
+         scaleX to its width (transform-origin left centre),
+         0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease.
+         The content crossfades with a soft slide instead of
+         snapping: incoming pane 0.38s same easing, from opacity 0
+         and translateX(28px) when moving right / translateX(-28px)
+         when moving left; outgoing pane 0.34s same easing, to
+         opacity 0 and translateX(-20px) / translateX(20px).
+         Transform/opacity only, panes stacked so there is no
+         layout jump. Reduced motion: no slide or crossfade. */
+      .tabs-card { margin-top: 18px; }
+      .tabs-demo {
+        background: var(--inner);
+        border: none;
+        border-radius: 16px;
+        padding: 16px;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+      }
+      .tabs-demo-group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; width: 100%; }
+      .tabs-demo-group .search-demo-label { margin: 0; }
+      .tabs-demo .tabs-mode-label { margin: 0; }
+      /* .search-demo-label sets display:block after .only-dark's
+         display:none, so restate the mode switch for these labels */
+      .tabs-demo .tabs-mode-label.only-dark { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .tabs-demo .tabs-mode-label.only-dark { display: block; }
+        :root:not([data-theme="light"]) .tabs-demo .tabs-mode-label.only-light { display: none; }
+      }
+      :root[data-theme="dark"] .tabs-demo .tabs-mode-label.only-dark { display: block; }
+      :root[data-theme="dark"] .tabs-demo .tabs-mode-label.only-light { display: none; }
+      .pill-tabs {
+        --tabs-container: rgba(255,255,255,.92);
+        --tabs-border: rgba(0,0,0,.09);
+        --tabs-shadow: 0 8px 24px rgba(20,20,40,.10);
+        --tabs-selected: var(--primary-fill);
+        --tabs-selected-text: var(--primary-text);
+        --tabs-text: #1C1F24;
+        position: relative;
+        display: flex; gap: 4px; max-width: 100%;
+        background: var(--tabs-container);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--tabs-border); border-radius: 999px; padding: 4px;
+        box-shadow: var(--tabs-shadow);
+      }
+      /* Watchlist dark-mode (Obsidian) tab colours, exact values
+         from PillTabs.tsx. The 1px border stays but turns
+         transparent, so dark mode has no outline and switching
+         modes causes no layout jump. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .pill-tabs {
+          --tabs-container: var(--main-dark-pill);
+          --tabs-border: transparent;
+          --tabs-shadow: 0 8px 24px rgba(0,0,0,.45);
+          --tabs-selected: var(--main-fill-dark);
+          --tabs-selected-text: var(--main-fill-dark-text);
+          --tabs-text: #FFFFFF;
+        }
+      }
+      :root[data-theme="dark"] .pill-tabs {
+        --tabs-container: var(--main-dark-pill);
+        --tabs-border: transparent;
+        --tabs-shadow: 0 8px 24px rgba(0,0,0,.45);
+        --tabs-selected: var(--main-fill-dark);
+        --tabs-selected-text: var(--main-fill-dark-text);
+        --tabs-text: #FFFFFF;
+      }
+      .pill-tab-indicator {
+        position: absolute; left: 0; top: 4px; bottom: 4px;
+        width: 0; border-radius: 999px;
+        background: var(--tabs-selected);
+        opacity: 0; transform-origin: 0 50%;
+        pointer-events: none;
+      }
+      /* Transition only once placed, so the pill does not slide
+         in from the left on first load. */
+      .pill-tabs.is-ready .pill-tab-indicator {
+        transition: transform .38s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      }
+      .pill-tabs button {
+        position: relative; z-index: 1;
+        border: 0; background: transparent; color: var(--tabs-text); font: inherit;
+        font-size: 14px; font-weight: 600; border-radius: 999px;
+        padding: 8px 22px; cursor: pointer; min-height: 2.5rem;
+        white-space: nowrap; min-width: 0;
+        transition: color .25s ease, transform .12s ease;
+      }
+      .pill-tabs button[aria-selected="true"] { color: var(--tabs-selected-text); }
+      .pill-tabs button:active { transform: scale(.97); }
+      .pill-tabs button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill-tabs button:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .pill-tabs button:focus-visible { outline-color: var(--main-dark-focus); }
+      /* Tab content panes, stacked in one grid cell so the
+         crossfade never changes the layout height. */
+      .tabs-pane-stack { display: grid; width: min(420px, 100%); }
+      .tabs-pane {
+        grid-area: 1 / 1;
+        background: var(--card-surface); border: none; border-radius: 16px;
+        padding: 14px 16px;
+        opacity: 0; visibility: hidden; pointer-events: none;
+      }
+      .tabs-pane.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+      .tabs-pane.is-leaving { visibility: visible; }
+      .tabs-pane b { display: block; font-size: 15px; font-weight: 600; color: var(--heading); line-height: 1.375; }
+      .tabs-pane span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+      @keyframes tab-pane-in-right { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+      @keyframes tab-pane-in-left { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+      @keyframes tab-pane-out-left { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-20px); } }
+      @keyframes tab-pane-out-right { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(20px); } }
+      .tab-pane-in-right { animation: tab-pane-in-right .38s cubic-bezier(.22,1,.36,1) both; }
+      .tab-pane-in-left { animation: tab-pane-in-left .38s cubic-bezier(.22,1,.36,1) both; }
+      .tab-pane-out-left { animation: tab-pane-out-left .34s cubic-bezier(.22,1,.36,1) both; }
+      .tab-pane-out-right { animation: tab-pane-out-right .34s cubic-bezier(.22,1,.36,1) both; }
+      .tabs-spec { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; line-height: 1.6; }
+      .tabs-spec b { color: var(--heading); font-weight: 600; }
+      @media (prefers-reduced-motion: reduce) {
+        .pill-tabs button:active { transform: none; }
+        .pill-tabs.is-ready .pill-tab-indicator { transition: none; }
+        .tab-pane-in-right, .tab-pane-in-left,
+        .tab-pane-out-left, .tab-pane-out-right { animation: none; }
+      }
+
+      /* ---------- Rubber segment ----------
+         Segmented control from ReactBits Rubber Segment
+         (https://reactbits.dev/micro/rubber-segment), under Tabs
+         in Components: one segment selected, and the thumb
+         stretches across the gap to the new segment, squashes
+         into place with a small rebound, then settles (the
+         stretch/squash keyframes are in the script below).
+         Same container size as the Tabs above, fully rounded,
+         4px padding and gap, 8px backdrop blur; segments are
+         equal width, 14px SemiBold, padding 8px × 12px,
+         min-height 40px.
+         Light mode: purple selected thumb, #D3CEE8
+         with near-black #1C1F24 text; container
+         rgba(255,255,255,0.92), 1px border rgba(0,0,0,0.09),
+         shadow 0 8px 24px rgba(20,20,40,0.10), unselected text
+         #1C1F24.
+         Dark mode: colours copied from the Tabs above, container rgba(30,32,48,0.88), no outline, shadow
+         0 8px 24px rgba(0,0,0,0.45), selected thumb
+         color-mix(accent 60%, #171A2B) with white text,
+         unselected white text on pill rgba(23,26,43,.55). The 1px
+         border stays but turns transparent, so switching modes
+         causes no layout jump. Mode-specific spec lines show
+         only in their mode (.only-light / .only-dark), like Tabs. */
+      .rubber-segment {
+        --rubber-container: rgba(255,255,255,.92);
+        --rubber-border: rgba(0,0,0,.09);
+        --rubber-shadow: 0 8px 24px rgba(20,20,40,.10);
+        --rubber-thumb: var(--fill);
+        --rubber-selected-text: var(--fill-text);
+        --rubber-text: #1C1F24;
+        position: relative;
+        display: flex; gap: 4px; width: min(420px, 100%);
+        background: var(--rubber-container);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--rubber-border); border-radius: 999px; padding: 4px;
+        box-shadow: var(--rubber-shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .rubber-segment {
+          --rubber-container: var(--main-dark-pill);
+          --rubber-border: transparent;
+          --rubber-shadow: 0 8px 24px rgba(0,0,0,.45);
+          --rubber-thumb: var(--main-fill-dark);
+          --rubber-selected-text: var(--main-fill-dark-text);
+          --rubber-text: #FFFFFF;
+        }
+      }
+      :root[data-theme="dark"] .rubber-segment {
+        --rubber-container: var(--main-dark-pill);
+        --rubber-border: transparent;
+        --rubber-shadow: 0 8px 24px rgba(0,0,0,.45);
+        --rubber-thumb: var(--main-fill-dark);
+        --rubber-selected-text: var(--main-fill-dark-text);
+        --rubber-text: #FFFFFF;
+      }
+      .rubber-thumb {
+        position: absolute; left: 0; top: 4px; bottom: 4px;
+        width: 0; border-radius: 999px;
+        background: var(--rubber-thumb);
+        opacity: 0; transform-origin: 50% 50%;
+        pointer-events: none;
+      }
+      .rubber-segment button {
+        position: relative; z-index: 1; flex: 1 1 0;
+        border: 0; background: transparent; color: var(--rubber-text); font: inherit;
+        font-size: 14px; font-weight: 600; border-radius: 999px;
+        padding: 8px 12px; cursor: pointer; min-height: 2.5rem;
+        white-space: nowrap; min-width: 0;
+        transition: color .25s ease, transform .12s ease;
+      }
+      .rubber-segment button[aria-checked="true"] { color: var(--rubber-selected-text); }
+      .rubber-segment button:active { transform: scale(.97); }
+      .rubber-segment button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rubber-segment button:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .rubber-segment button:focus-visible { outline-color: var(--main-dark-focus); }
+      @media (prefers-reduced-motion: reduce) {
+        .rubber-segment button:active { transform: none; }
+      }
+
+      /* ---------- Pill Menu ----------
+         The Skills Library top menu (.nav-links / .nav-thumb in
+         ~/workspace/skills-library/index.html, read 30 Dec 2026),
+         copied exactly, one item selected
+         with a filled thumb behind it that stretches and squashes
+         as it moves. Squarish per Sarah's clarification 30 Dec
+         2026 (superseding the capsule radius): container and
+         selected segment are squarish rounded rectangles, not
+         fully round capsule ends. Container relative, flex, gap
+         4px, overflow-x auto with the scrollbar hidden, padding
+         4px, radius 16px, 8px backdrop blur.
+           Light: fill rgba(255,255,255,0.92), 1px border
+             rgba(0,0,0,0.09), shadow 0 8px 24px rgba(20,20,40,0.10),
+             unselected text #55565C, selected text #1C1F24.
+           Dark: fill rgba(30,32,48,0.88), 1px border
+             rgba(255,255,255,0.08), unselected text #C9C9D4,
+             selected text #1E2030.
+         Selected thumb: absolute, top 4px, left 0, height
+         calc(100% - 8px), radius 12px, purple #D3CEE8 in light
+         mode and #C6A0F6 in dark; the fill follows the current
+         theme like Tabs (--main-fill in light, the theme dark
+         accent in dark, white/black flips near-black to white).
+         Thumb transition transform/width 0.56s
+         cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.2s; on move
+         it stretches scaleX(1.18) scaleY(0.84) and settles to
+         scale 1 after 190ms (script below).
+         Item: Geist 14px weight 600, padding 8px 22px, min-height
+         40px, inline-flex centred, radius 12px, nowrap, press
+         scale 0.97. Phone (max-width 560px) uses the source short
+         labels (Components / Links) with the final source
+         override padding 8px 5px, font-size 12px. */
+      .pill-menu {
+        --pill-menu-container: rgba(255,255,255,.92);
+        --pill-menu-border: rgba(0,0,0,.09);
+        --pill-menu-shadow: 0 8px 24px rgba(20,20,40,.10);
+        --pill-menu-thumb: var(--main-fill);
+        --pill-menu-text: #55565C;
+        --pill-menu-active-text: var(--main-fill-text);
+        position: relative;
+        display: flex; gap: 4px; max-width: 100%;
+        overflow-x: auto; scrollbar-width: none;
+        padding: 4px; border-radius: 16px;
+        background: var(--pill-menu-container);
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--pill-menu-border);
+        box-shadow: var(--pill-menu-shadow);
+      }
+      .pill-menu::-webkit-scrollbar { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .pill-menu {
+          --pill-menu-container: rgba(30,32,48,.88);
+          --pill-menu-border: rgba(255,255,255,.08);
+          --pill-menu-thumb: var(--main-dark-accent);
+          --pill-menu-text: #C9C9D4;
+          --pill-menu-active-text: #1E2030;
+        }
+      }
+      :root[data-theme="dark"] .pill-menu {
+        --pill-menu-container: rgba(30,32,48,.88);
+        --pill-menu-border: rgba(255,255,255,.08);
+        --pill-menu-thumb: var(--main-dark-accent);
+        --pill-menu-text: #C9C9D4;
+        --pill-menu-active-text: #1E2030;
+      }
+      .pill-menu-thumb {
+        position: absolute; top: 4px; left: 0;
+        height: calc(100% - 8px); border-radius: 12px;
+        background: var(--pill-menu-thumb);
+        pointer-events: none; opacity: 0; transform-origin: center;
+        transition: transform .56s cubic-bezier(.34,1.4,.64,1),
+                    width .56s cubic-bezier(.34,1.4,.64,1), opacity .2s;
+      }
+      .pill-menu button {
+        position: relative; z-index: 1;
+        border: 0; background: transparent; color: var(--pill-menu-text);
+        font: inherit; font-size: 14px; font-weight: 600;
+        white-space: nowrap; padding: 8px 22px; min-height: 40px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 12px; cursor: pointer;
+        transition: background .2s, color .2s, transform .15s;
+      }
+      .pill-menu button[aria-pressed="true"] { color: var(--pill-menu-active-text); }
+      .pill-menu button:active { transform: scale(.97); }
+      .pill-menu button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill-menu button:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .pill-menu button:focus-visible { outline-color: var(--main-dark-focus); }
+      .pill-menu .nav-short { display: none; }
+      @media (max-width: 560px) {
+        /* Tighter demo inset on phones so all five items show
+           inside the card at their exact source size */
+        .pill-menu-card .tabs-demo { padding: 16px 6px; }
+        .pill-menu button { padding: 8px 5px; font-size: 12px; letter-spacing: -.01em; }
+        .pill-menu .nav-full { display: none; }
+        .pill-menu .nav-short { display: inline; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pill-menu-thumb { transition: none; }
+        .pill-menu button:active { transform: none; }
+      }
+
+      /* ---------- Our Journey cinematic box ----------
+         The cinematic section boxes from Memories Our Journey
+         step 1 (.story-card / .timeline-stage in Memories,
+         read 17 Dec 2026): glass/editorial instead of a plain
+         white card, translucent lavender wash with soft
+         radial glows (purple top-left, pink bottom-right),
+         a 1px Design System gradient border (purple #BCB9E0
+         → pink #F1A9C1 → blue #BBC8FC at 135deg), 14px
+         backdrop blur, and a softer, deeper shadow. No top
+         line, there is no gradient hairline across the top;
+         the gradient lives only in the border.
+         Section rhythm: Heading 2 (25px Bold, -1.5px), box
+         18px below it, 38px between sections. Box padding
+         28px × 26px, corners 24px. Inside: date line 15px
+         SemiBold #1C1F24 (dark #EAE2EF), 14px above the body;
+         body 17px / 1.65, #1C1F24 (dark #FFFFFF), paragraphs
+         12px apart.
+         The demo sits on the page background (flat lavender
+         #EAE2EF in light mode, the #494B76 frame in dark) so the glass
+         translucency reads as it does in Memories; the column
+         is capped at 640px like the Dropdown specimen. Dark
+         values are written twice, like every dark rule here. */
+      .journey-card { margin-top: 18px; }
+      .journey-demo {
+        --journey-body: #1C1F24;
+        --journey-dim: #1C1F24;
+        background: var(--page-bg);
+        border: none;
+        border-radius: 16px;
+        padding: 24px 20px 30px;
+        margin-top: 14px;
+      }
+      .journey-demo-column { max-width: 640px; margin: 0 auto; }
+      .journey-example + .journey-example { margin-top: 38px; }
+      .journey-box-heading {
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 25px; font-weight: 700; letter-spacing: -1.5px;
+        line-height: 1.2; color: var(--heading); margin: 0;
+      }
+      .journey-box {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid transparent;
+        margin-top: 18px;
+        padding: 28px 26px;
+        background:
+          radial-gradient(120% 90% at 0% 0%, rgba(188,185,224,.38), transparent 55%) padding-box,
+          radial-gradient(110% 90% at 100% 100%, rgba(241,169,193,.30), transparent 55%) padding-box,
+          linear-gradient(160deg, rgba(255,255,255,.88), rgba(234,226,239,.62)) padding-box,
+          linear-gradient(135deg, rgba(188,185,224,.95), rgba(241,169,193,.90), rgba(187,200,252,.95)) border-box;
+        box-shadow:
+          0 24px 48px rgba(80,60,140,.16),
+          0 4px 14px rgba(80,60,140,.10),
+          inset 0 1px 0 rgba(255,255,255,.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .journey-demo {
+          --journey-body: #FFFFFF;
+          --journey-dim: #EAE2EF;
+        }
+        :root:not([data-theme="light"]) .journey-box {
+          background:
+            radial-gradient(120% 90% at 0% 0%, rgba(188,185,224,.28), transparent 55%) padding-box,
+            radial-gradient(110% 90% at 100% 100%, rgba(241,169,193,.18), transparent 55%) padding-box,
+            linear-gradient(160deg, rgba(47,49,72,.90), rgba(36,39,58,.74)) padding-box,
+            linear-gradient(135deg, rgba(188,185,224,.65), rgba(241,169,193,.55), rgba(187,200,252,.65)) border-box;
+          box-shadow:
+            0 24px 48px rgba(8,8,24,.45),
+            0 4px 14px rgba(8,8,24,.35),
+            inset 0 1px 0 rgba(234,226,239,.16);
+        }
+      }
+      :root[data-theme="dark"] .journey-demo {
+        --journey-body: #FFFFFF;
+        --journey-dim: #EAE2EF;
+      }
+      :root[data-theme="dark"] .journey-box {
+        background:
+          radial-gradient(120% 90% at 0% 0%, rgba(188,185,224,.28), transparent 55%) padding-box,
+          radial-gradient(110% 90% at 100% 100%, rgba(241,169,193,.18), transparent 55%) padding-box,
+          linear-gradient(160deg, rgba(47,49,72,.90), rgba(36,39,58,.74)) padding-box,
+          linear-gradient(135deg, rgba(188,185,224,.65), rgba(241,169,193,.55), rgba(187,200,252,.65)) border-box;
+        box-shadow:
+          0 24px 48px rgba(8,8,24,.45),
+          0 4px 14px rgba(8,8,24,.35),
+          inset 0 1px 0 rgba(234,226,239,.16);
+      }
+      .journey-box-date {
+        font-size: 15px; font-weight: 600; line-height: 1.4;
+        color: var(--journey-dim); margin: 0;
+      }
+      .journey-box-body {
+        font-size: 17px; font-weight: 400; line-height: 1.65;
+        letter-spacing: -0.1px; color: var(--journey-body); margin: 0;
+      }
+      .journey-box-date + .journey-box-body { margin-top: 14px; }
+      .journey-box-body + .journey-box-body { margin-top: 12px; }
+
+      /* ---------- Animations ----------
+         Sarah's rule (21 Dec 2026): animations in all spaces by
+         default, new spaces and edits; existing spaces are not
+         retrofitted. The specimen below is the entrance + tick
+         default live: items fade and rise, staggered ~55ms apart
+         with the Tabs/Rubber springy ease-out, under ~600ms total;
+         tapping ticks, the check draws, the strikethrough sweeps,
+         the item dims. Press scale 0.97, transform/opacity only,
+         reduced motion turns it off, no sounds. Items are visible
+         before the entrance class lands, so content is never left
+         hidden if the animation is interrupted. */
+      .anim-demo {
+        background: var(--inner);
+        border: none;
+        border-radius: 16px;
+        padding: 18px 16px;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .anim-demo .search-demo-label { margin: 0; }
+      .anim-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+      .anim-item {
+        display: flex; align-items: center; gap: 12px;
+        width: 100%; min-height: 52px;
+        background: var(--card-surface); color: var(--heading);
+        border: none; border-radius: 16px;
+        padding: 14px 16px;
+        font: inherit; font-size: 15px; font-weight: 600; text-align: left;
+        cursor: pointer;
+        transition: transform .15s ease, opacity .3s ease;
+      }
+      .anim-item:active { transform: scale(0.97); }
+      .anim-item:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .anim-item:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .anim-item:focus-visible { outline-color: var(--main-dark-focus); }
+      .anim-list.play .anim-item {
+        animation: anim-rise .42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(var(--i) * 55ms);
+      }
+      @keyframes anim-rise {
+        from { opacity: 0; transform: translateY(14px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .anim-tick {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        border: 3px solid var(--dot);
+        display: inline-flex; align-items: center; justify-content: center;
+        transition: background .25s ease;
+      }
+      .anim-tick svg { display: block; }
+      .anim-tick polyline {
+        stroke-dasharray: 24; stroke-dashoffset: 24;
+        transition: stroke-dashoffset .3s ease .05s;
+      }
+      .anim-label { position: relative; }
+      .anim-strike {
+        position: absolute; left: 0; right: 0; top: 55%; height: 2px;
+        background: currentColor; border-radius: 999px;
+        transform: scaleX(0); transform-origin: left center;
+        transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .anim-item[aria-pressed="true"] { opacity: .55; }
+      .anim-item[aria-pressed="true"] .anim-tick { background: var(--dot); }
+      .anim-item[aria-pressed="true"] .anim-tick polyline { stroke-dashoffset: 0; }
+      .anim-item[aria-pressed="true"] .anim-strike { transform: scaleX(1); }
+      .anim-replay { align-self: flex-start; transition: transform .15s ease; }
+      .anim-replay:active { transform: scale(0.97); }
+      .anim-rules { margin-top: 18px; }
+      .anim-rules .token-list b { flex: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-list.play .anim-item { animation: none; }
+        .anim-item, .anim-tick, .anim-tick polyline, .anim-strike, .anim-replay { transition: none; }
+      }
+
+      /* ---------- Spaces ---------- */
+      .space-list { display: flex; flex-direction: column; gap: 14px; }
+      .space-item {
+        border-radius: 20px;
+        background: var(--card-surface) padding-box,
+                    var(--space-frame, var(--main-gradient)) border-box;
+        border: var(--gradient-border) solid transparent;
+        overflow: hidden;
+      }
+      .space-toggle {
+        width: 100%;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        background: transparent; border: 0; cursor: pointer;
+        padding: 18px 20px;
+        font: inherit; text-align: left;
+        color: var(--heading);
+        min-height: 60px;
+      }
+      .space-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .space-toggle:focus-visible { outline-color: var(--main-dark-focus); } }
+      :root[data-theme="dark"] .space-toggle:focus-visible { outline-color: var(--main-dark-focus); }
+      .space-toggle-label { font-family: "Geist Sans", "Geist", system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+      .space-chevron {
+        flex: none; width: 32px; height: 32px; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--inner); border: none;
+        color: var(--heading);
+        transition: transform .18s ease;
+      }
+      .space-chevron svg { display: block; }
+      .space-toggle[aria-expanded="true"] .space-chevron { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { .space-chevron { transition: none; } }
+      .space-panel { padding: 2px 20px 20px; }
+      .space-panel[hidden] { display: none; }
+      .space-panel ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55; }
+      .space-panel li { margin-bottom: 5px; }
+      .space-panel li:last-child { margin-bottom: 0; }
+      .space-panel li::marker { color: var(--muted); }
+
+      /* Light subtle shadow, replaces outlines for definition */
+      header.hero,
+      .swatch,
+      .grad-card,
+      .rules-card,
+      .pattern-card,
+      .btn-card,
+      .tag-card,
+      .search-card,
+      .event-card,
+      .space-item {
+        box-shadow: var(--shadow);
+      }
+      .anchor-nav a,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop {
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Dark mode chrome, every theme: gradient borders are the
+         exact family gradient in both modes (base rules above);
+         unselected pills are rgba(23,26,43,.55) with white text
+         and selected fills color-mix(accent 60%, #171A2B), see anchor nav / filter tabs / Tabs / Rubber. Cards use
+         the Recipes card gradient via --card-surface. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .map-demo {
+          background:
+            radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%),
+            radial-gradient(60% 80% at 96% 10%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
+            linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+        }
+        :root:not([data-theme="light"]) #toast { background: var(--selected-fill); color: var(--selected-text); border: none; }
+        :root:not([data-theme="light"]) .anchor-nav a:hover,
+        :root:not([data-theme="light"]) .tab-gradient[aria-pressed="true"] {
+          background: var(--fill); border-color: var(--fill); color: var(--fill-text);
+        }
+        :root:not([data-theme="light"]) .anchor-nav a.active,
+        :root:not([data-theme="light"]) .anchor-nav a[aria-current="true"] {
+          background: var(--selected-fill); border-color: var(--selected-fill); color: var(--selected-text);
+        }
+      }
+      :root[data-theme="dark"] .map-demo {
+        background:
+          radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%),
+          radial-gradient(60% 80% at 96% 10%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%),
+          linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep));
+      }
+      :root[data-theme="dark"] #toast { background: var(--selected-fill); color: var(--selected-text); border: none; }
+      :root[data-theme="dark"] .anchor-nav a:hover,
+      :root[data-theme="dark"] .tab-gradient[aria-pressed="true"] {
+        background: var(--fill); border-color: var(--fill); color: var(--fill-text);
+      }
+      :root[data-theme="dark"] .anchor-nav a.active,
+      :root[data-theme="dark"] .anchor-nav a[aria-current="true"] {
+        background: var(--selected-fill); border-color: var(--selected-fill); color: var(--selected-text);
+      }
+
+      footer { color: var(--muted); font-size: 13px; text-align: center; padding-top: 8px; }
+
+      /* ---------- Toast ---------- */
+      #toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(16px);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        background: var(--primary-fill); color: var(--primary-text); border: 1px solid transparent;
+        padding: 10px 18px; border-radius: 999px;
+        font-size: 14px; font-weight: 500;
+        opacity: 0; pointer-events: none;
+        transition: opacity .18s ease, transform .18s ease;
+        z-index: 50; white-space: nowrap;
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+      @media (max-width: 560px) {
+        section { scroll-margin-top: 76px; }
+        .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+        /* Main colours stay four in one row on phones; text three */
+        .swatch-grid--main { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .swatch-grid--text { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .swatch-grid--main .swatch .name { font-size: 12px; }
+        .swatch-grid--main .swatch .hex { font-size: 10.5px; }
+        .swatch-grid--main .swatch, .swatch-grid--text .swatch { padding: 8px 8px 10px; border-radius: 16px; }
+        .swatch-grid--main .swatch .chip, .swatch-grid--text .swatch .chip { aspect-ratio: 4 / 3; border-radius: 10px; margin-bottom: 8px; }
+        .swatch-grid--text .swatch .name { font-size: 13.5px; }
+        .swatch-grid--text .swatch .hex { font-size: 12px; }
+        .swatch-grid--main .swatch .use, .swatch-grid--text .swatch .use { font-size: 11.5px; }
+        .bg-grid, .pattern-grid, .btn-grid, .tag-grid, .search-grid { grid-template-columns: 1fr; }
+        /* Gradient tiles smaller on phones: two cards across */
+        .grad-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .grad-card { padding: 8px 8px 10px; border-radius: 16px; }
+        .grad-pair { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grad-square-label { font-size: 11.5px; margin-top: 5px; }
+        .grad-body { padding: 10px 2px 2px; }
+        .grad-body h3 { font-size: 14.5px; line-height: 1.3; }
+        .stops { gap: 6px; }
+        .stop { font-size: 12px; padding: 4px 9px 4px 5px; min-height: 32px; }
+        .stop i { width: 16px; height: 16px; }
+      }
+
+      /* ---------- Tidy pass (24 Dec 2026) ----------
+         One spacing rhythm across every section: same section gap,
+         subheading gap, grid gap, card padding and demo padding.
+         Swatch name/hex/use all use the heading colour so the Deep
+         swatches read like the others in light and dark mode (the
+         grey hex/use made Deep look washed out). Dark background
+         sample follows the theme Deep/light tint, not purple. */
+      .wrap { padding: 24px 18px 56px; }
+      header.hero { padding: 28px 24px 24px; margin-bottom: 18px; }
+      header.hero h1 { margin-bottom: 6px; }
+      header.hero p { color: var(--heading); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) header.hero p { color: #FFFFFF; } }
+      :root[data-theme="dark"] header.hero p { color: #FFFFFF; }
+      .hero-swatches { margin-top: 18px; }
+      .hero-theme-name { margin-top: 10px; color: #1C1F24; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-theme-name { color: #FFFFFF; } }
+      :root[data-theme="dark"] .hero-theme-name { color: #FFFFFF; }
+      .anchor-nav-wrap { margin-bottom: 36px; }
+      section { margin-bottom: 52px; }
+      section:last-of-type { margin-bottom: 8px; }
+      h2 { margin-bottom: 4px; }
+      .section-sub { margin-bottom: 18px; max-width: none; }
+      h3.mini-h3 { margin: 26px 0 12px; }
+      h3.mini-h3:first-of-type { margin-top: 0; }
+      .swatch-grid, .grad-grid, .bg-grid, .pattern-grid, .btn-grid,
+      .tag-grid, .search-grid, .dark-theme-grid { gap: 14px; }
+      .grad-grid { margin-top: 0; }
+      .swatch .name, .swatch .hex, .swatch .use { color: var(--heading); }
+      .swatch .hex { font-weight: 500; margin-top: 1px; }
+      .swatch .use { margin-top: 2px; }
+      .dark-theme-note { margin-bottom: 14px; font-size: 14px; }
+      .dark-theme-row { color: var(--heading); }
+      .dark-theme-card h4 { margin: 0 4px 4px; }
+      .grad-body, .bg-body { padding: 12px 4px 2px; }
+      .grad-body h3 { margin-bottom: 8px; }
+      .bg-body h3 { margin-bottom: 4px; }
+      .bg-body .used { margin-bottom: 8px; line-height: 1.5; }
+      .stop { color: var(--heading); }
+      .bg-picker { padding: 18px 20px; margin-bottom: 14px; }
+      .bg-picker .used { margin-bottom: 12px; }
+      .bg-sample { height: 140px; }
+      .bg-sample--dark-flat { background: linear-gradient(180deg, var(--main-dark-frame) 0%, color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep) 100%); }
+      .pattern-card, .btn-card, .tag-card, .search-card, .event-card { padding: 20px; }
+      .pattern-card h3, .btn-card h3, .tag-card h3, .search-card h3, .event-card h3 { margin: 0 0 12px; }
+      .btn-card .detail, .search-card .detail, .event-card .detail { margin-bottom: 12px; }
+      .btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+      .event-demo { padding: 4px 16px 4px; }
+      .btn-spec, .tag-spec { margin-top: 12px; }
+      .spec-details, .search-details { margin-top: 14px; }
+      .spec-details--card { margin-top: 0; margin-bottom: 14px; }
+      .type-specimens { padding: 6px 20px; margin-bottom: 14px; }
+      .type-specimen { padding: 10px 0; gap: 16px; }
+      .type-specimen-label { flex-basis: 96px; color: var(--heading); }
+      .rules-card { padding: 6px 20px; margin-bottom: 14px; }
+      .anim-rules { margin-top: 14px; margin-bottom: 0; }
+      .dropdown-card, .tabs-card, .journey-card { margin-top: 14px; }
+      .journey-demo { margin-top: 0; padding: 20px; }
+      .search-demo-label--spaced { margin-top: 16px; }
+      .space-list { gap: 12px; }
+      .space-toggle { padding: 16px 20px; }
+      .space-panel { padding: 0 20px 18px; }
+      /* Event list adapts to dark mode instead of staying a white
+         light-mode block */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .event-demo { background: var(--inner); }
+        :root:not([data-theme="light"]) .event-title { color: var(--main-dark-heading); }
+        :root:not([data-theme="light"]) .event-sub { color: #FFFFFF; }
+        :root:not([data-theme="light"]) .event-list li + li { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); }
+      }
+      :root[data-theme="dark"] .event-demo { background: var(--inner); }
+      :root[data-theme="dark"] .event-title { color: var(--main-dark-heading); }
+      :root[data-theme="dark"] .event-sub { color: #FFFFFF; }
+      :root[data-theme="dark"] .event-list li + li { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); }
+      @media (max-width: 560px) {
+        .wrap { padding: 20px 16px 48px; }
+        header.hero { padding: 24px 20px 20px; }
+        .anchor-nav { margin: 0 -16px; padding-left: 16px; padding-right: 72px; }
+        .anchor-nav-wrap { margin-bottom: 32px; }
+        section { margin-bottom: 44px; }
+        h3.mini-h3 { margin: 22px 0 10px; }
+        .bg-picker { padding: 16px; }
+        .pattern-card, .btn-card, .tag-card, .search-card, .event-card { padding: 16px; }
+        .type-specimens, .rules-card { padding-left: 16px; padding-right: 16px; }
+        .space-toggle { padding: 14px 16px; }
+        .space-panel { padding: 0 16px 16px; }
+        .journey-demo { padding: 16px 12px 20px; }
+        .bg-sample { height: 128px; }
+      }
+
+      /* Our Journey glass: purple keeps the exact Memories
+         original lavender version above, light and dark, purple/pink glows, lavender wash, purple -> pink ->
+         blue border, body #1C1F24 / dark #FFFFFF, date
+         #1C1F24 / dark #EAE2EF. Only the other themes are
+         recoloured, with the same recipe in their own colour:
+         family glows/border and theme light base in light
+         mode; Deep-tinted glass, accent glows, white body and
+         light tint date in dark mode. No lavender outside the
+         purple theme. */
+      :root:not([data-main-theme="purple"]) .journey-box {
+        background:
+          radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--main-dark) 38%, transparent), transparent 55%) padding-box,
+          radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--main-medium) 30%, transparent), transparent 55%) padding-box,
+          linear-gradient(160deg, rgba(255,255,255,.88), color-mix(in srgb, var(--main-light) 62%, transparent)) padding-box,
+          linear-gradient(135deg, color-mix(in srgb, var(--main-dark) 95%, transparent), color-mix(in srgb, var(--main-medium) 90%, transparent), color-mix(in srgb, var(--main-light) 95%, transparent)) border-box;
+        box-shadow:
+          0 24px 48px color-mix(in srgb, var(--main-dark) 16%, transparent),
+          0 4px 14px color-mix(in srgb, var(--main-dark) 10%, transparent),
+          inset 0 1px 0 rgba(255,255,255,.85);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]):not([data-main-theme="purple"]) .journey-demo { --journey-body: #FFFFFF; --journey-dim: var(--main-dark-accent-text); }
+        :root:not([data-theme="light"]):not([data-main-theme="purple"]) .journey-box {
+          background:
+            radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--main-dark-accent) 28%, transparent), transparent 55%) padding-box,
+            radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--main-dark-accent-2) 18%, transparent), transparent 55%) padding-box,
+            linear-gradient(160deg, color-mix(in srgb, var(--main-dark-frame) 58%, rgba(36,39,58,.92)), rgba(23,26,43,.82)) padding-box,
+            linear-gradient(135deg, color-mix(in srgb, var(--main-dark-accent) 65%, transparent), color-mix(in srgb, var(--main-dark-accent-2) 55%, transparent), color-mix(in srgb, var(--main-dark-heading) 65%, transparent)) border-box;
+          box-shadow:
+            0 24px 48px rgba(0,0,0,.45),
+            0 4px 14px rgba(0,0,0,.35),
+            inset 0 1px 0 color-mix(in srgb, var(--main-dark-heading) 16%, transparent);
+        }
+      }
+      :root[data-theme="dark"]:not([data-main-theme="purple"]) .journey-demo { --journey-body: #FFFFFF; --journey-dim: var(--main-dark-accent-text); }
+      :root[data-theme="dark"]:not([data-main-theme="purple"]) .journey-box {
+        background:
+          radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--main-dark-accent) 28%, transparent), transparent 55%) padding-box,
+          radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--main-dark-accent-2) 18%, transparent), transparent 55%) padding-box,
+          linear-gradient(160deg, color-mix(in srgb, var(--main-dark-frame) 58%, rgba(36,39,58,.92)), rgba(23,26,43,.82)) padding-box,
+          linear-gradient(135deg, color-mix(in srgb, var(--main-dark-accent) 65%, transparent), color-mix(in srgb, var(--main-dark-accent-2) 55%, transparent), color-mix(in srgb, var(--main-dark-heading) 65%, transparent)) border-box;
+        box-shadow:
+          0 24px 48px rgba(0,0,0,.45),
+          0 4px 14px rgba(0,0,0,.35),
+          inset 0 1px 0 color-mix(in srgb, var(--main-dark-heading) 16%, transparent);
+      }
+
+      /* White and black light: grey glass instead of a
+         near-black glow, so the near-black body text stays readable */
+      :root[data-main-theme="white"] .journey-box {
+        background:
+          radial-gradient(120% 90% at 0% 0%, rgba(95,101,102,.28), transparent 55%) padding-box,
+          radial-gradient(110% 90% at 100% 100%, rgba(95,101,102,.16), transparent 55%) padding-box,
+          linear-gradient(160deg, rgba(255,255,255,.92), rgba(246,246,248,.72)) padding-box,
+          linear-gradient(135deg, rgba(95,101,102,.85), rgba(216,216,220,.90), rgba(255,255,255,.95)) border-box;
+        box-shadow:
+          0 24px 48px rgba(28,31,36,.14),
+          0 4px 14px rgba(28,31,36,.08),
+          inset 0 1px 0 rgba(255,255,255,.85);
+      }
+
+      /* Header pickers: Pick your theme squares, then the page
+         background picker (moved here from Backgrounds; the
+         Backgrounds specimens stay in their section). */
+      .hero-pick-row {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 12px; margin-top: 18px;
+      }
+      .hero-pick-label { font-size: 15px; font-weight: 600; color: #1C1F24; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-pick-label { color: #FFFFFF; } }
+      :root[data-theme="dark"] .hero-pick-label { color: #FFFFFF; }
+      .hero-pick-row .hero-theme-name { margin: 0; }
+      .hero-swatches { margin-top: 10px; }
+      header.hero .bg-picker {
+        background: transparent; box-shadow: none; border-radius: 0;
+        padding: 0; margin: 20px 0 0;
+      }
+      header.hero .bg-picker h3 { font-size: 15px; margin: 0 0 2px; }
+      header.hero .bg-picker .used { margin: 0 0 10px; font-size: 12.5px; }
+      header.hero .bg-picker-options { flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
+      header.hero .bg-choice { flex: 1 1 0; max-width: none; min-width: 0; }
+      header.hero .bg-choice-preview { height: 44px; border-radius: 12px; }
+      header.hero .bg-choice-name { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+      @media (max-width: 560px) {
+        header.hero .bg-picker-options { gap: 8px; }
+        header.hero .bg-choice-preview { height: 38px; }
+        header.hero .bg-choice-name { font-size: 13px; }
+      }
+
+      /* ---------- Web / desktop (30 Dec 2026) ----------
+         Sarah asked for every space optimised for web. Everything
+         in this block is min-width: 900px, so the phone layout
+         below that width is byte-for-byte the layout she already
+         checked: same column, same scrolling pill nav, same grids.
+         On desktop the column widens to 1240px, the hero becomes
+         two columns (title left, theme and background pickers
+         right, instead of a sparse full-width card), the section
+         nav wraps in full view instead of scrolling pills off the
+         right edge (Animations and Spaces were hidden), specimen
+         grids get fixed column counts so rows end evenly, the
+         component and space cards pair up two across, and single
+         demos stop stretching the full width. No colours, type
+         sizes or specimen values change, so every theme in light
+         and dark mode is the same design, just laid out for a
+         wide screen. The page background still shows through the
+         transparent nav bar. */
+      @media (min-width: 900px) {
+        .wrap { max-width: 1240px; padding: 36px 32px 72px; }
+        .theme-toggle {
+          top: 20px;
+          right: max(32px, calc((100vw - 1240px) / 2 + 32px));
+        }
+        section { margin-bottom: 64px; scroll-margin-top: 96px; }
+        section:last-of-type { margin-bottom: 8px; }
+
+        /* Hero: title left, pickers right */
+        header.hero {
+          display: grid;
+          grid-template-columns: minmax(220px, 0.8fr) 1.5fr;
+          column-gap: 56px;
+          align-items: start;
+          padding: 36px 40px 32px;
+          margin-bottom: 24px;
+        }
+        header.hero h1 { grid-column: 1; grid-row: 1 / 4; align-self: center; margin: 0; }
+        .hero-pick-row { grid-column: 2; margin-top: 4px; }
+        .hero-swatches { grid-column: 2; gap: 10px; }
+        .hero-swatch { width: 40px; height: 40px; min-height: 40px; border-radius: 12px; }
+        header.hero .bg-picker { grid-column: 2; margin-top: 24px; }
+        header.hero .bg-choice-preview { height: 48px; }
+
+        /* Section nav: every pill visible, wrapping if the window
+           is narrow, no sideways scroll and no fade mask. Right
+           padding keeps the last pill clear of the fixed dark
+           mode toggle when the bar is stuck to the top. */
+        .anchor-nav-wrap { margin-bottom: 44px; }
+        .anchor-nav {
+          flex-wrap: wrap;
+          overflow: visible;
+          margin: 0;
+          padding: 10px 64px 10px 0;
+          gap: 7px;
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+        .anchor-nav a { padding: 8px 12px; font-size: 14px; }
+
+        /* Specimen grids: fixed counts so rows end evenly at
+           desktop width instead of auto-fill orphans. Main
+           colours stay four across (one row per colour) with
+           shorter chips; text colours become one row of four. */
+        .swatch-grid--main .swatch .chip { aspect-ratio: 2 / 1; }
+        .swatch-grid--text { grid-template-columns: repeat(4, 1fr); }
+        .swatch-grid--text .swatch .chip { aspect-ratio: 16 / 10; }
+        .grad-grid { grid-template-columns: repeat(4, 1fr); }
+        .dark-theme-grid { grid-template-columns: repeat(3, 1fr); }
+        .bg-grid { grid-template-columns: repeat(3, 1fr); }
+        .btn-grid { grid-template-columns: repeat(3, 1fr); }
+        .pattern-grid, .tag-grid { grid-template-columns: repeat(2, 1fr); }
+        .bg-sample { height: 160px; }
+
+        /* Single demos keep a readable measure instead of
+           stretching across the whole column */
+        .search-demo, .anim-demo { max-width: 820px; margin-inline: auto; }
+        .type-specimen-label { flex-basis: 160px; }
+
+        /* Components pair up two across; the cinematic box
+           keeps the full width it was designed for */
+        #components {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+          align-items: start;
+        }
+        #components > h2, #components > .section-sub { grid-column: 1 / -1; }
+        #components > .section-sub { margin-bottom: 4px; }
+        #components .dropdown-card,
+        #components .tabs-card,
+        #components .journey-card { margin-top: 0; }
+        #components .journey-card { grid-column: 1 / -1; }
+        /* Pill Menu keeps the full row too, so all five items
+           show at their exact desktop padding instead of
+           scrolling inside a half-width card */
+        #components .pill-menu-card { grid-column: 1 / -1; }
+
+        /* Animations: demo left, rules right */
+        #animations {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+          align-items: start;
+        }
+        #animations > h2, #animations > .section-sub { grid-column: 1 / -1; }
+        #animations > .section-sub { margin-bottom: 4px; }
+        #animations .anim-rules { margin: 0; }
+        #animations .anim-rules .token-list span { max-width: 68%; }
+
+        /* Spaces two across; expanding one does not stretch
+           its neighbour */
+        .space-list {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: start;
+        }
+
+        /* No content-visibility lazy rendering here: it was
+           tried on 30 Dec 2026 and blanked every section below
+           Colours in full-page captures. The page is already
+           light to load: no images at all, local fonts with
+           only the first-screen Geist weights preloaded and
+           the rest on demand, the saved theme and background
+           restored before first paint, and animation that only
+           runs in view and pauses off the space. */
+      }
+
+      /* Pointer-only hover feedback for the copyable swatches
+         and theme squares; touch devices never see it */
+      @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+        .swatch { transition: transform .18s ease, background-color .35s ease, color .35s ease, border-color .35s ease; }
+        .swatch:hover { transform: translateY(-2px); }
+        .hero-swatch:hover { transform: scale(1.07); }
+        .hero-swatch:active { transform: scale(.94); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .swatch:hover, .hero-swatch:hover { transform: none; }
+      }
+
+      /* Server-backed rebuild shell fix (31 Dec 2026): the SDK
+         root is a fixed full-screen scroll layer with its own
+         background (var(--bg)); left opaque it covers the page
+         background layer (body::before, --page-bg) and the
+         header/background pickers would look broken. Transparent
+         lets the exact page background show through; the root
+         still scrolls the page and keeps its safe-area padding.
+         Combined-token label styles (31 Dec 2026) follow below. */
+      .hatch-space-root[data-hatch-space-root] { background: transparent; }
+
+      /* ---------- Tokens combined into each section
+         (31 Dec 2026): short token labels sit with their
+         specimen at readable Geist size in heading colour
+         (near-black light, light tint/white dark), never small
+         grey text; long token/spec lists live in the existing
+         collapsed spec dropdowns (no arrows). */
+      .token-label {
+        display: block;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 14.5px; font-weight: 600; color: var(--heading);
+        line-height: 1.35; letter-spacing: -0.01em;
+        margin: -8px 0 12px; overflow-wrap: anywhere;
+      }
+      .grad-body .token-label { margin: -4px 0 8px; font-size: 14px; }
+      .bg-body .token-label { margin: 0 0 8px; font-size: 14px; }
+      .dark-theme-card .token-label { margin: 0 4px 8px; font-size: 14px; }
+      .pattern-card .token-label { margin: -2px 0 12px; }
+      .search-card .token-label { margin-bottom: 4px; }
+      .token-dropdown { margin-top: 14px; margin-bottom: 0; }
+      .token-dropdown summary { min-height: 48px; }
+      .token-list li.rules-search { flex-direction: column; gap: 4px; }
+      .token-list li.rules-search span { max-width: none; text-align: left; }
+      .token-gradient-bar {
+        display: block; width: 100%; max-width: none; height: 22px;
+        border-radius: 8px; margin: 2px 0 6px;
+        box-shadow: inset 0 0 0 1px rgba(28,31,36,.10);
+      }
+      .radius-demo { font-size: 14px; font-weight: 600; color: var(--heading); line-height: 1.35; }
+      .type-specimen-label { flex-basis: 128px; overflow-wrap: anywhere; }
+      @media (max-width: 560px) {
+        .token-list li { flex-direction: column; gap: 2px; }
+        .token-list span { max-width: none; text-align: left; }
+        .swatch-grid--main .swatch .name { font-size: 13px; overflow-wrap: anywhere; }
+        .swatch-grid--text .swatch .name { overflow-wrap: anywhere; }
+        .grad-body .token-label { font-size: 13.5px; }
+      }
+
+      /* ---------- Time pickers (added 31 Dec 2026) ----------
+         Material Design 3 Expressive scroll time picker and dial
+         time picker anatomy/measurements (container padding 24,
+         selectors 96x80, input fields 96x72, period 52 wide,
+         dial 256, handle 48, centre 8, track 2, 48px minimum
+         targets), colours and type adapted to Sarah's system:
+         Geist, header theme colours via the main/selected
+         variables, dark panels #24273A inner #1E2030 raised
+         #2F3148, no black outside white/black, blue never text
+         (selected fills only, heading tint for numbers). */
+      .time-picker {
+        background: var(--inner);
+        border-radius: 20px;
+        padding: 24px;
+        margin-top: 12px;
+      }
+      .time-fields-row {
+        display: flex; align-items: center; justify-content: center;
+        gap: 8px;
+      }
+      .time-separator {
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 40px; font-weight: 700; color: var(--heading);
+        line-height: 1; flex: none;
+      }
+      .time-period { display: flex; flex-direction: column; gap: 8px; flex: none; }
+      .time-period-btn {
+        width: 52px; min-height: 48px;
+        border: none; border-radius: 999px;
+        background: var(--card-surface);
+        color: var(--heading);
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 600;
+        cursor: pointer; padding: 0;
+        transition: transform .15s ease, background-color .2s ease, color .2s ease;
+      }
+      .time-period-btn:active { transform: scale(0.97); }
+      .time-period-btn[aria-pressed="true"] {
+        background: var(--selected-fill); color: var(--selected-text);
+      }
+      .time-period-btn:focus-visible, .time-mode-toggle:focus-visible,
+      .time-selector:focus-visible, .time-scroll-field:focus-visible,
+      .time-dial:focus-visible {
+        outline: 3px solid var(--ink); outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .time-period-btn:focus-visible,
+        :root:not([data-theme="light"]) .time-mode-toggle:focus-visible,
+        :root:not([data-theme="light"]) .time-selector:focus-visible,
+        :root:not([data-theme="light"]) .time-scroll-field:focus-visible,
+        :root:not([data-theme="light"]) .time-dial:focus-visible {
+          outline-color: var(--main-dark-focus);
+        }
+      }
+      :root[data-theme="dark"] .time-period-btn:focus-visible,
+      :root[data-theme="dark"] .time-mode-toggle:focus-visible,
+      :root[data-theme="dark"] .time-selector:focus-visible,
+      :root[data-theme="dark"] .time-scroll-field:focus-visible,
+      :root[data-theme="dark"] .time-dial:focus-visible {
+        outline-color: var(--main-dark-focus);
+      }
+      .time-mode-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px; min-height: 48px;
+        margin-top: 16px; padding: 0;
+        border: none; border-radius: 999px;
+        background: transparent; color: var(--heading);
+        cursor: pointer;
+        transition: transform .15s ease;
+      }
+      .time-mode-toggle:active { transform: scale(0.97); }
+      /* Scroll fields: three rows, selected centred and larger,
+         neighbours faded, looping. Row 56px, field 96px wide. */
+      .time-scroll-field {
+        flex: 1 1 96px; max-width: 96px; min-width: 72px;
+        height: 168px;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+        background: var(--card-surface);
+        border-radius: 16px;
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
+        mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
+        touch-action: pan-y;
+        overscroll-behavior: contain;
+      }
+      .time-scroll-field::-webkit-scrollbar { display: none; }
+      .time-scroll-row {
+        height: 56px;
+        display: flex; align-items: center; justify-content: center;
+        scroll-snap-align: center;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 28px; font-weight: 500;
+        color: var(--heading); opacity: 0.45;
+        cursor: pointer; user-select: none; -webkit-user-select: none;
+        transition: opacity .15s ease, font-size .15s ease;
+      }
+      .time-scroll-row.is-selected {
+        font-size: 40px; font-weight: 700; opacity: 1;
+      }
+      /* Dial selectors 96x80, selected treatment */
+      .time-selector {
+        flex: 1 1 96px; max-width: 96px; min-width: 72px;
+        height: 80px; min-height: 80px;
+        border: none; border-radius: 16px;
+        background: var(--card-surface);
+        color: var(--heading);
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 40px; font-weight: 500;
+        cursor: pointer; padding: 0;
+        transition: transform .15s ease, background-color .2s ease, color .2s ease;
+      }
+      .time-selector:active { transform: scale(0.97); }
+      .time-selector[aria-pressed="true"] {
+        background: var(--selected-fill); color: var(--selected-text);
+        font-weight: 700;
+      }
+      /* Clock dial 256, handle 48, centre 8, track 2 */
+      .time-dial {
+        position: relative;
+        width: 256px; height: 256px;
+        max-width: 100%; aspect-ratio: 1;
+        margin: 20px auto 0;
+        border-radius: 50%;
+        background: var(--card-surface);
+        touch-action: none;
+        cursor: pointer;
+        user-select: none; -webkit-user-select: none;
+      }
+      .time-dial-number {
+        position: absolute;
+        width: 48px; height: 48px;
+        margin: -24px 0 0 -24px;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 16px; font-weight: 500;
+        color: var(--heading);
+        pointer-events: none;
+      }
+      .time-dial-track {
+        position: absolute; left: 50%; top: 50%;
+        width: 2px; height: 104px;
+        margin-left: -1px;
+        background: var(--selected-fill);
+        transform-origin: 50% 0;
+        pointer-events: none;
+      }
+      .time-dial-centre {
+        position: absolute; left: 50%; top: 50%;
+        width: 8px; height: 8px; margin: -4px 0 0 -4px;
+        border-radius: 50%;
+        background: var(--selected-fill);
+        pointer-events: none;
+      }
+      .time-dial-handle {
+        position: absolute;
+        width: 48px; height: 48px; margin: -24px 0 0 -24px;
+        border-radius: 50%;
+        background: var(--selected-fill); color: var(--selected-text);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 16px; font-weight: 700;
+        pointer-events: none;
+      }
+      /* Input mode: fields 96x72, period 52 wide */
+      .time-input-field {
+        flex: 1 1 96px; max-width: 96px; min-width: 72px;
+        display: flex; flex-direction: column; gap: 6px;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 600; color: var(--heading);
+      }
+      .time-input-field input {
+        width: 100%; height: 72px; min-height: 72px;
+        border: none; border-radius: 16px;
+        background: var(--card-surface);
+        color: var(--heading);
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 40px; font-weight: 500;
+        text-align: center; padding: 0;
+        box-sizing: border-box;
+      }
+      .time-input-field input:focus { outline: none; }
+      .time-input-field input:focus-visible {
+        outline: 3px solid var(--ink); outline-offset: 2px;
+        border-radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .time-input-field input:focus-visible {
+          outline-color: var(--main-dark-focus);
+        }
+      }
+      :root[data-theme="dark"] .time-input-field input:focus-visible {
+        outline-color: var(--main-dark-focus);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .time-period-btn, .time-mode-toggle, .time-selector,
+        .time-scroll-row { transition: none; }
+        .time-scroll-field { scroll-behavior: auto; }
+      }
+
+      /* ---------- Material components (31 Dec 2026) ----------
+         Bottom Sheet, Switch, Checkbox, Slider, Snackbar and
+         Text Field specimens from Material Design 3 specs
+         (m3.material.io), colours and typography adapted:
+         Geist, header theme colours, dark panels
+         #24273A / #1E2030 / #2F3148. */
+      .m3-demo { margin-top: 14px; }
+      .m3-snackbar[hidden], .m3-sheet[hidden], .m3-scrim[hidden] {
+        display: none;
+      }
+      .m3-btn {
+        min-height: 48px; padding: 12px 22px;
+        border: none; border-radius: 8px;
+        background: var(--selected-fill); color: var(--selected-text);
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 600; cursor: pointer;
+        transition: transform .15s ease;
+      }
+      .m3-btn:active { transform: scale(0.97); }
+      .m3-rows { display: flex; flex-direction: column; }
+      .m3-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 56px; padding: 4px 2px;
+      }
+      .m3-row + .m3-row { border-top: 1px solid var(--divider); }
+      .m3-row-label {
+        font-size: 16px; font-weight: 500; color: var(--heading);
+        letter-spacing: -0.01em;
+      }
+      /* Switch: track 52x32 outline 2 corner full, handle 24
+         with icon / 24 selected / 28 pressed, target 48 */
+      .m3-switch {
+        flex: none; width: 52px; min-height: 48px;
+        display: flex; align-items: center;
+        background: none; border: none; padding: 0; cursor: pointer;
+        border-radius: 999px;
+      }
+      .m3-switch-track {
+        position: relative; width: 52px; height: 32px;
+        border-radius: 999px; box-sizing: border-box;
+        background: var(--inner);
+        border: 2px solid var(--heading);
+        transition: background-color .2s ease, border-color .2s ease;
+      }
+      .m3-switch-handle {
+        position: absolute; top: 50%; left: 2px;
+        width: 24px; height: 24px; border-radius: 999px;
+        transform: translateY(-50%);
+        background: var(--heading); color: var(--card);
+        display: flex; align-items: center; justify-content: center;
+        transition: left .2s ease, width .15s ease, height .15s ease,
+          background-color .2s ease, color .2s ease;
+      }
+      .m3-switch-handle svg { width: 16px; height: 16px; }
+      .m3-switch[aria-checked="true"] .m3-switch-track {
+        background: var(--selected-fill); border-color: transparent;
+      }
+      .m3-switch[aria-checked="true"] .m3-switch-handle {
+        left: calc(100% - 26px);
+        background: var(--selected-text); color: var(--selected-fill);
+      }
+      .m3-switch:active .m3-switch-handle { width: 28px; height: 28px; }
+      .m3-switch[aria-checked="true"]:active .m3-switch-handle { left: calc(100% - 30px); }
+      /* Checkbox: container 18 corner 2 icon 18, target 48 */
+      .m3-check-row {
+        display: flex; align-items: center; gap: 16px;
+        min-height: 56px; padding: 4px 2px; width: 100%;
+        background: none; border: none; cursor: pointer; text-align: left;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+      }
+      .m3-check-row + .m3-check-row { border-top: 1px solid var(--divider); }
+      .m3-check-box {
+        flex: none; width: 18px; height: 18px; border-radius: 2px;
+        box-sizing: border-box;
+        border: 2px solid var(--heading);
+        display: flex; align-items: center; justify-content: center;
+        color: transparent;
+        transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+      }
+      .m3-check-box svg { width: 14px; height: 14px; }
+      .m3-check-row[aria-checked="true"] .m3-check-box,
+      .m3-check-row[aria-checked="mixed"] .m3-check-box {
+        background: var(--selected-fill); border-color: transparent;
+        color: var(--selected-text);
+      }
+      /* Slider XS: track 16 shape 8, handle 4x44,
+         value indicator 48x44 */
+      .m3-sliders { display: flex; flex-direction: column; gap: 8px; }
+      .m3-slider-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 16px; padding: 0 2px;
+      }
+      .m3-slider-value { font-size: 16px; font-weight: 600; color: var(--heading); }
+      .m3-slider {
+        position: relative; height: 64px; margin-top: 4px;
+        touch-action: none; cursor: pointer;
+      }
+      .m3-slider-track {
+        position: absolute; left: 0; right: 0; top: 50%;
+        height: 16px; transform: translateY(-50%);
+        border-radius: 8px; background: var(--inner);
+        overflow: hidden;
+      }
+      .m3-slider-active {
+        position: absolute; top: 0; bottom: 0;
+        background: var(--selected-fill);
+      }
+      .m3-slider-handle {
+        position: absolute; top: 50%;
+        width: 48px; height: 48px;
+        padding: 0;
+        transform: translate(-50%, -50%);
+        background: transparent;
+        outline: none;
+      }
+      .m3-slider-handle::before {
+        content: ""; position: absolute;
+        left: 50%; top: 50%; width: 4px; height: 44px;
+        border-radius: 999px;
+        transform: translate(-50%, -50%);
+        background: var(--primary-fill);
+      }
+      .m3-slider-bubble {
+        position: absolute; left: 50%; bottom: calc(100% + 10px);
+        width: 48px; height: 44px; border-radius: 999px;
+        transform: translateX(-50%) scale(0.6);
+        background: var(--selected-fill); color: var(--selected-text);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 15px; font-weight: 600;
+        opacity: 0; pointer-events: none;
+        transition: opacity .15s ease, transform .15s ease;
+      }
+      .m3-slider-handle:focus-visible .m3-slider-bubble,
+      .m3-slider-handle.is-dragging .m3-slider-bubble {
+        opacity: 1; transform: translateX(-50%) scale(1);
+      }
+      /* Bottom sheet: handle padding 16, max-width 640,
+         side margins 56 over 640 window */
+      .m3-scrim {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(23,26,43,.55);
+        opacity: 0; transition: opacity .25s ease;
+      }
+      .m3-scrim.is-open { opacity: 1; }
+      .m3-sheet {
+        position: fixed; left: 50%; bottom: 0; z-index: 61;
+        width: min(640px, 100%);
+        transform: translate(-50%, 105%);
+        background: var(--card);
+        border-radius: 24px 24px 0 0;
+        box-shadow: var(--shadow);
+        padding: 0 24px 40px;
+        box-sizing: border-box;
+        transition: transform .3s ease;
+        touch-action: none;
+      }
+      @media (min-width: 641px) {
+        .m3-sheet { width: min(640px, calc(100% - 112px)); }
+      }
+      @media (max-width: 640px) {
+        .m3-sheet {
+          padding-bottom: calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+      }
+      .m3-sheet.is-open { transform: translate(-50%, 0); }
+      .m3-sheet-handle-zone {
+        padding: 16px 0; display: flex; justify-content: center;
+        cursor: grab; min-height: 48px; box-sizing: border-box;
+        align-items: center;
+      }
+      .m3-sheet-handle {
+        width: 32px; height: 4px; border-radius: 999px;
+        background: var(--heading); opacity: 0.4;
+      }
+      .m3-sheet-title {
+        margin: 0 0 8px; font-size: 20px; font-weight: 700;
+        color: var(--heading); letter-spacing: -0.01em;
+      }
+      .m3-sheet-actions { display: flex; flex-direction: column; }
+      .m3-sheet-action {
+        min-height: 52px; padding: 12px 4px;
+        background: none; border: none; cursor: pointer; text-align: left;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 16px; font-weight: 500; color: var(--body-text);
+      }
+      .m3-sheet-action + .m3-sheet-action { border-top: 1px solid var(--divider); }
+      /* Snackbar: height 48, inverse surface adapted */
+      .m3-snackbar {
+        position: fixed; left: 50%; bottom: 24px; z-index: 62;
+        transform: translate(-50%, 16px);
+        width: max-content; max-width: min(640px, calc(100% - 32px));
+        min-height: 48px; box-sizing: border-box;
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px 12px 6px 16px;
+        border-radius: 12px;
+        background: #24273A; color: #FFFFFF;
+        box-shadow: var(--shadow);
+        opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+      }
+      @media (max-width: 640px) {
+        .m3-snackbar {
+          bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+      }
+      .m3-snackbar.is-open {
+        opacity: 1; transform: translate(-50%, 0); pointer-events: auto;
+      }
+      .m3-snackbar-text { font-size: 15px; font-weight: 500; padding: 8px 0; }
+      .m3-snackbar-action {
+        min-height: 48px; padding: 10px 12px;
+        background: none; border: none; cursor: pointer;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 700; color: var(--main-light);
+      }
+      .m3-snackbar-close {
+        width: 48px; min-height: 48px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: none; border: none; cursor: pointer; color: #FFFFFF;
+        padding: 0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .m3-snackbar { background: #2F3148; }
+      }
+      :root[data-theme="dark"] .m3-snackbar { background: #2F3148; }
+      /* Text field expressive: corner 16, side padding 16,
+         supporting inset 16 */
+      .m3-fields { display: flex; flex-direction: column; }
+      .m3-field {
+        position: relative; border-radius: 16px;
+        min-height: 64px; box-sizing: border-box;
+        transition: box-shadow .15s ease, border-color .15s ease;
+      }
+      .m3-field--filled { background: var(--inner); }
+      .m3-field--outlined {
+        background: var(--card);
+        border: 1.5px solid var(--frame);
+      }
+      .m3-field:focus-within { box-shadow: inset 0 0 0 2px var(--primary-fill); }
+      .m3-field--outlined:focus-within { border-color: transparent; }
+      .m3-field.is-error { box-shadow: inset 0 0 0 2px var(--red-dark, #E06565); }
+      .m3-field--outlined.is-error { border-color: transparent; }
+      .m3-field-label {
+        position: absolute; left: 16px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px; font-weight: 500; color: var(--heading);
+        pointer-events: none;
+        transition: top .15s ease, transform .15s ease, font-size .15s ease;
+      }
+      .m3-field.is-floating .m3-field-label {
+        top: 10px; transform: none; font-size: 13px; font-weight: 600;
+      }
+      .m3-field.is-error .m3-field-label { color: var(--red-dark, #E06565); }
+      .m3-field-input:focus, .m3-field-input:focus-visible {
+        outline: none;
+      }
+      .m3-field-input {
+        width: 100%; min-height: 64px; box-sizing: border-box;
+        padding: 26px 16px 8px;
+        background: none; border: none; outline: none;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 16px; font-weight: 500; color: var(--body-text);
+        caret-color: var(--heading);
+      }
+      .m3-field-support {
+        margin: 2px 0 16px; padding: 0 16px;
+        font-size: 14px; font-weight: 500; color: var(--body-text);
+        line-height: 1.4;
+      }
+      .m3-field-support.is-error { color: var(--red-dark, #E06565); font-weight: 600; }
+      .m3-field-support:last-child { margin-bottom: 0; }
+      .m3-btn:focus-visible, .m3-switch:focus-visible,
+      .m3-check-row:focus-visible, .m3-sheet-action:focus-visible,
+      .m3-snackbar-action:focus-visible, .m3-snackbar-close:focus-visible {
+        outline: 3px solid var(--ink); outline-offset: 2px;
+      }
+      .m3-slider-handle:focus-visible::before {
+        outline: 3px solid var(--ink); outline-offset: 4px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .m3-btn:focus-visible,
+        :root:not([data-theme="light"]) .m3-switch:focus-visible,
+        :root:not([data-theme="light"]) .m3-check-row:focus-visible,
+        :root:not([data-theme="light"]) .m3-sheet-action:focus-visible,
+        :root:not([data-theme="light"]) .m3-snackbar-action:focus-visible,
+        :root:not([data-theme="light"]) .m3-snackbar-close:focus-visible,
+        :root:not([data-theme="light"]) .m3-slider-handle:focus-visible {
+          outline-color: var(--main-dark-focus);
+        }
+      }
+      :root[data-theme="dark"] .m3-btn:focus-visible,
+      :root[data-theme="dark"] .m3-switch:focus-visible,
+      :root[data-theme="dark"] .m3-check-row:focus-visible,
+      :root[data-theme="dark"] .m3-sheet-action:focus-visible,
+      :root[data-theme="dark"] .m3-snackbar-action:focus-visible,
+      :root[data-theme="dark"] .m3-snackbar-close:focus-visible,
+      :root[data-theme="dark"] .m3-slider-handle:focus-visible {
+        outline-color: var(--main-dark-focus);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .m3-btn, .m3-switch-track, .m3-switch-handle, .m3-check-box,
+        .m3-slider-bubble, .m3-scrim, .m3-sheet, .m3-snackbar,
+        .m3-field, .m3-field-label { transition: none; }
+      }
+
+      /* ---------- Weather (added 31 Dec 2026) ----------
+         Close match to the gated Kobra Pro weather component
+         from what its page shows, in Sarah's colour-coded
+         families: temperature orange #E07B39/#FD9E65/#FECAAA,
+         precipitation blue fill #BBC8FC/#DAE1FD curve #7E93E0
+         (blue fill/gradient only, never text), wind green
+         #A9B73C/#D5DA6D/#E8EBAF, sun/humidity yellow
+         #E0AC3A/#FDD982/#FEEABA, cloud purple #D3CEE8/#BCB9E0.
+         Canonical phone weather box: Melbourne reuses this
+         instead of its hourly slider. Geist, heading/body text
+         only, no small grey or instructional text, dark panels
+         #24273A / inner #1E2030, selected day follows the
+         header theme secondary fill in every theme. */
+      #components .weather-card { grid-column: 1 / -1; }
+      .weather-jacket { max-width: 560px; margin: 4px auto 14px; }
+      .weather-question {
+        width: fit-content; margin: 0 0 10px auto;
+        background: var(--inner); color: var(--heading);
+        border-radius: 999px; padding: 10px 16px;
+        font-size: 15.5px; font-weight: 600; line-height: 1.35;
+      }
+      .weather-answer {
+        margin: 0; color: var(--body-text);
+        font-size: 16px; font-weight: 500; line-height: 1.45;
+      }
+      .weather-box {
+        max-width: 560px; margin: 0 auto;
+        background: var(--inner); border-radius: 20px;
+        padding: 18px 16px 14px; box-sizing: border-box;
+        box-shadow: var(--shadow-sm);
+      }
+      .weather-head {
+        display: flex; align-items: flex-start;
+        justify-content: space-between; gap: 12px;
+      }
+      .weather-now { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .weather-icon { display: flex; flex: none; width: 52px; height: 52px; }
+      .weather-icon svg { width: 100%; height: 100%; }
+      .weather-temp {
+        font-size: 46px; font-weight: 700; line-height: 1;
+        letter-spacing: -1.5px; color: var(--heading);
+      }
+      .weather-unit {
+        display: flex; margin-left: auto; padding: 3px; gap: 3px;
+        background: var(--card); border-radius: 999px;
+      }
+      .weather-unit-btn {
+        min-width: 48px; min-height: 48px; padding: 6px 10px;
+        background: none; border: none; cursor: pointer;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 16px; font-weight: 600; color: var(--body-text);
+        border-radius: 999px;
+      }
+      .weather-unit-btn.is-selected {
+        background: var(--secondary-fill); color: var(--secondary-text);
+        font-weight: 700;
+      }
+      .weather-unit-btn:active { transform: scale(.97); }
+      .weather-place {
+        display: flex; flex-direction: column; align-items: flex-end;
+        text-align: right; gap: 2px; min-width: 0;
+      }
+      .weather-city { font-size: 19px; font-weight: 700; color: var(--heading); line-height: 1.2; }
+      .weather-when, .weather-condition {
+        font-size: 14.5px; font-weight: 500; color: var(--body-text); line-height: 1.35;
+      }
+      .weather-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+      .weather-stat {
+        border-radius: 999px; padding: 8px 13px;
+        font-size: 14.5px; font-weight: 500; line-height: 1.3; color: #1C1F24;
+      }
+      .weather-stat b { font-weight: 700; }
+      .weather-stat--rain { background: var(--blue-light); }
+      .weather-stat--humidity { background: var(--yellow-light); }
+      .weather-stat--wind { background: var(--green-light); }
+      .weather-tabs {
+        display: flex; gap: 4px; margin-top: 10px;
+        border-bottom: 1px solid var(--divider);
+      }
+      .weather-tab {
+        flex: 1; min-height: 48px; padding: 10px 4px;
+        background: none; border: none; cursor: pointer;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 15px; font-weight: 600; color: var(--body-text);
+        box-shadow: inset 0 -3px 0 transparent; border-radius: 8px 8px 0 0;
+      }
+      .weather-tab.is-selected { color: var(--heading); font-weight: 700; }
+      .weather-tab[data-weather-metric="temperature"].is-selected { box-shadow: inset 0 -3px 0 var(--orange-dark); }
+      .weather-tab[data-weather-metric="precipitation"].is-selected { box-shadow: inset 0 -3px 0 var(--blue-dark); }
+      .weather-tab[data-weather-metric="wind"].is-selected { box-shadow: inset 0 -3px 0 var(--green-dark); }
+      .weather-tab:active { transform: scale(.97); }
+      .weather-chart { display: block; width: 100%; height: auto; margin-top: 6px; }
+      .weather-chart .weather-area { stroke: none; }
+      .weather-chart .weather-line { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+      .weather-chart .weather-dot { stroke: var(--inner); stroke-width: 2; }
+      .weather-chart text {
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        font-size: 13px; font-weight: 700; fill: var(--heading);
+      }
+      .weather-hours {
+        display: flex; justify-content: space-between; gap: 2px;
+        margin-top: 2px; padding-bottom: 12px;
+        border-bottom: 1px solid var(--divider);
+      }
+      .weather-hours span {
+        flex: 1; text-align: center; white-space: nowrap;
+        font-size: 13.5px; font-weight: 600; color: var(--body-text);
+      }
+      .weather-days {
+        display: grid; grid-template-columns: repeat(7, 1fr);
+        gap: 2px; margin-top: 10px;
+      }
+      .weather-day {
+        min-height: 104px; min-width: 0; padding: 8px 1px 7px;
+        background: none; border: none; cursor: pointer;
+        border-radius: 16px; box-sizing: border-box;
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        font-family: "Geist Sans", "Geist", system-ui, sans-serif;
+        color: var(--body-text);
+      }
+      .weather-day:active { transform: scale(.97); }
+      .weather-day.is-selected {
+        background: var(--secondary-fill); color: var(--secondary-text);
+      }
+      .weather-day-name { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+      .weather-day.is-selected .weather-day-name { font-weight: 700; }
+      .weather-day-icon { display: flex; width: 30px; height: 30px; }
+      .weather-day-icon svg { width: 100%; height: 100%; }
+      .weather-day-temps {
+        display: flex; flex-direction: column; align-items: center;
+        font-size: 14px; font-weight: 500; line-height: 1.3;
+      }
+      .weather-day-temps b { font-weight: 700; }
+      .weather-unit-btn:focus-visible, .weather-tab:focus-visible,
+      .weather-day:focus-visible {
+        outline: 3px solid var(--ink); outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .weather-unit-btn:focus-visible,
+        :root:not([data-theme="light"]) .weather-tab:focus-visible,
+        :root:not([data-theme="light"]) .weather-day:focus-visible {
+          outline-color: var(--main-dark-focus);
+        }
+      }
+      :root[data-theme="dark"] .weather-unit-btn:focus-visible,
+      :root[data-theme="dark"] .weather-tab:focus-visible,
+      :root[data-theme="dark"] .weather-day:focus-visible {
+        outline-color: var(--main-dark-focus);
+      }
+      @media (max-width: 560px) {
+        .weather-box { padding: 16px 12px 12px; }
+        .weather-icon { width: 44px; height: 44px; }
+        .weather-temp { font-size: 40px; }
+        .weather-city { font-size: 17px; }
+        .weather-tab { font-size: 14.5px; }
+        .weather-day { min-height: 100px; }
+        .weather-day-icon { width: 27px; height: 27px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .weather-unit-btn:active, .weather-tab:active,
+        .weather-day:active { transform: none; }
+      }
+
+/* Storybook-only: preview fills viewport, page bg follows theme/mode */
+html, body { min-height: 100%; }
+body { background: var(--page-bg); font-family: 'Geist', sans-serif; }
+.ds-root { padding: 0; background: transparent; min-height: 0; }
+.sb-space-wrap { max-width: 1060px; margin: 0 auto; padding: 28px 18px 56px; }
+@media (min-width: 900px) { .ds-root { padding: 0; background: transparent; min-height: 0; }
+.sb-space-wrap { max-width: 1240px; } }
