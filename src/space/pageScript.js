@@ -827,7 +827,10 @@ export function runSpaceScript() {
           render();
         })();
 
-        /* Weather (mine): changes every day with the day */
+        /* Weather: one specimen, Dashboard box look, Melbourne
+           header/tabs/curve/day squares, specimen week data.
+           One consistent scale across the week so clicking a
+           day square visibly moves the graph to that day. */
         (function () {
           var box = document.getElementById("my-weather-box");
           if (!box) return;
@@ -847,7 +850,12 @@ export function runSpaceScript() {
             wind: { colour: "#8F83D8", fill: "#BCB9E0", unit: "" }
           };
           var dayIndex = 0, metric = "temperature";
-          function tempColour(t) { return t >= 28 ? "#E07B39" : t >= 24 ? "#E0AC3A" : t >= 19 ? "#A9B73C" : "#7E93E0"; }
+          function tempColour(t) {
+            var stops = [[0,"#BCB9E0"],[8,"#7E93E0"],[15,"#A9B73C"],[20,"#E0AC3A"],[26,"#E07B39"],[31,"#D96A94"],[36,"#E06565"],[42,"#B08D67"]];
+            var best = stops[0];
+            stops.forEach(function (st) { if (Math.abs(st[0] - t) < Math.abs(best[0] - t)) best = st; });
+            return best[1];
+          }
           function values(day) {
             if (metric === "temperature") return day.temps;
             return day.temps.map(function (t, h) {
@@ -858,8 +866,8 @@ export function runSpaceScript() {
           function draw() {
             var day = DAYS[dayIndex];
             document.getElementById("my-weather-emoji").textContent = day.emoji;
-            document.getElementById("my-weather-temp").textContent =
-              (metric === "wind" ? day.wind + " km/h" : day.now + "°");
+            document.getElementById("my-weather-temp").innerHTML =
+              (metric === "wind" ? day.wind + ' <span class="my-weather-unit">KMPH</span>' : String(day.now));
             document.getElementById("my-weather-condition").textContent = day.condition;
             document.getElementById("my-weather-rain").textContent = day.rain + "% chance of rain";
             document.getElementById("my-weather-when").textContent = day.dow + " " + day.date;
@@ -869,10 +877,15 @@ export function runSpaceScript() {
               b.setAttribute("aria-selected", on ? "true" : "false");
             });
             var vals = values(day);
-            var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+            /* One consistent scale for every day (Melbourne rule):
+               temperature 11 to 33 (week low 13 minus 2, week high
+               31 plus 2), precipitation 0 to 100, wind 0 to 40.
+               Per-day rescaling flattened every curve to the same
+               shape; this scale keeps hot days high, cold days low. */
+            var min = 11, max = 33;
             if (metric === "precipitation") { min = 0; max = 100; }
-            if (max - min < 8) { var mid = (min + max) / 2; min = mid - 4; max = mid + 4; }
-            var W = 320, H = 148, padX = 18, top = 26, base = H - 30;
+            if (metric === "wind") { min = 0; max = 40; }
+            var W = 320, H = 168, padX = 18, top = 24, base = H - 30;
             var pts = vals.map(function (v, i) {
               return { x: padX + i * (W - padX * 2) / 23, y: base - (v - min) / (max - min) * (base - top), v: v };
             });
@@ -885,31 +898,40 @@ export function runSpaceScript() {
             }
             var cfg = METRICS[metric];
             var labels = pts.filter(function (_, i) { return i % 3 === 0; }).map(function (p) {
-              return '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) +
-                '" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">' +
+              var labelFill = metric === "temperature" ? tempColour(p.v) : cfg.colour;
+              var labelY = Math.min(base - 6, Math.max(12, p.y - 8));
+              return '<text data-weather-value="' + Math.round(p.v) + cfg.unit + '" x="' + p.x.toFixed(1) + '" y="' + labelY.toFixed(1) +
+                '" text-anchor="middle" font-size="12" font-weight="700" fill="' + labelFill + '">' +
                 Math.round(p.v) + cfg.unit + "</text>";
             }).join("");
             var hours = ["12 AM","3 AM","6 AM","9 AM","12 PM","3 PM","6 PM","9 PM"].map(function (h, i) {
               return '<text x="' + (padX + i * 3 * (W - padX * 2) / 23).toFixed(1) + '" y="' + (H - 8) +
-                '" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" opacity="0.65">' + h + "</text>";
+                '" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" opacity="0.75">' + h + "</text>";
             }).join("");
             var chart = document.getElementById("my-weather-chart");
             chart.setAttribute("aria-label", "Hourly " + metric + " curve for " + day.dow + " " + day.date);
+            chart.setAttribute("data-weather-day", day.dow + " " + day.date);
+            chart.setAttribute("data-weather-scale", min + " to " + max);
             chart.innerHTML = '<path d="' + line + " L " + pts[23].x.toFixed(1) + " " + base + " L " + pts[0].x.toFixed(1) + " " + base +
-              ' Z" fill="' + cfg.fill + '" opacity="0.45"/><path d="' + line + '" fill="none" stroke="' + cfg.colour +
-              '" stroke-width="2.5" stroke-linecap="round"/>' + labels + hours;
+              ' Z" fill="' + cfg.fill + '" opacity="' + (metric === "temperature" ? "0.65" : "0.5") + '"/><path data-weather-line d="' + line + '" fill="none" stroke="' + cfg.colour +
+              '" stroke-width="4.5" stroke-linecap="round"/>' + labels + hours;
             var daysEl = document.getElementById("my-weather-days");
             daysEl.innerHTML = "";
             DAYS.forEach(function (d, i) {
               var b = document.createElement("button");
               b.type = "button"; b.className = "my-weather-day" + (i === dayIndex ? " is-selected" : "");
               b.setAttribute("aria-pressed", i === dayIndex ? "true" : "false");
-              b.setAttribute("aria-label", d.dow + " " + d.date + " — show its weather");
+              b.setAttribute("aria-label", d.dow + " " + d.date + ", show its weather");
+              b.setAttribute("data-day-index", String(i));
               b.innerHTML = '<span class="d-date">' + d.date + '</span><span class="d-dow">' + d.dow +
                 '</span><span class="d-emoji" aria-hidden="true">' + d.emoji + '</span>' +
                 '<span class="d-temps"><span style="color:' + tempColour(d.high) + '">' + d.high + "°</span> " +
                 '<span style="color:' + tempColour(d.low) + '">' + d.low + "°</span></span>";
-              b.addEventListener("click", function () { dayIndex = i; draw(); });
+              b.addEventListener("click", function () {
+                dayIndex = i; draw();
+                var selected = daysEl.querySelector(".my-weather-day.is-selected");
+                if (selected && selected.scrollIntoView) selected.scrollIntoView({ block: "nearest", inline: "nearest" });
+              });
               daysEl.appendChild(b);
             });
             document.getElementById("my-weather-detail").innerHTML =
@@ -992,16 +1014,66 @@ export function runSpaceScript() {
           }
           var prev = stage.querySelector("[data-cycle-prev]");
           var next = stage.querySelector("[data-cycle-next]");
-          if (prev) prev.addEventListener("click", function () { index = (index - 1 + count) % count; render(); });
-          if (next) next.addEventListener("click", function () { index = (index + 1) % count; render(); });
+          function go(delta) { index = (index + delta + count) % count; render(); }
+          if (prev) prev.addEventListener("click", function () { go(-1); });
+          if (next) next.addEventListener("click", function () { go(1); });
+          /* Swipe, drag and scroll: every carousel moves by
+             finger, mouse drag, horizontal scroll and arrow keys,
+             not only its prev/next buttons. */
+          stage.setAttribute("tabindex", "0");
+          stage.setAttribute("data-cycle-index", "0");
+          var dragStartX = null, dragStartY = null, dragged = false;
+          stage.addEventListener("pointerdown", function (e) {
+            if (e.target.closest("button")) return;
+            dragStartX = e.clientX; dragStartY = e.clientY; dragged = false;
+          });
+          stage.addEventListener("pointermove", function (e) {
+            if (dragStartX === null) return;
+            if (Math.abs(e.clientX - dragStartX) > 8) dragged = true;
+          });
+          function endDrag(e) {
+            if (dragStartX === null) return;
+            var dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+            dragStartX = null; dragStartY = null;
+            if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+          }
+          stage.addEventListener("pointerup", endDrag);
+          stage.addEventListener("pointercancel", function () { dragStartX = null; dragStartY = null; });
+          var wheelLock = 0;
+          stage.addEventListener("wheel", function (e) {
+            var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+            if (!delta || Date.now() - wheelLock < 350) return;
+            wheelLock = Date.now();
+            go(delta > 0 ? 1 : -1);
+          }, { passive: true });
+          stage.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+          });
+          var baseRender = render;
+          render = function () { baseRender(); stage.setAttribute("data-cycle-index", String(index)); };
           render();
         });
         document.querySelectorAll("[data-swap]").forEach(function (stack) {
-          stack.addEventListener("click", function () {
+          var swapCount = 0;
+          function swap() {
             var cards = stack.querySelectorAll(".swap-card");
             var front = cards[cards.length - 1];
             stack.insertBefore(front, cards[0]);
+            swapCount++;
+            stack.setAttribute("data-swap-count", String(swapCount));
+          }
+          stack.setAttribute("data-swap-count", "0");
+          var swapStartX = null, swapDragged = false;
+          stack.addEventListener("pointerdown", function (e) { swapStartX = e.clientX; swapDragged = false; });
+          stack.addEventListener("pointermove", function (e) {
+            if (swapStartX !== null && Math.abs(e.clientX - swapStartX) > 8) swapDragged = true;
           });
+          stack.addEventListener("pointerup", function (e) {
+            if (swapStartX !== null && Math.abs(e.clientX - swapStartX) >= 36) swap();
+            swapStartX = null;
+          });
+          stack.addEventListener("click", function () { if (!swapDragged) swap(); swapDragged = false; });
         });
 
         /* Background animations: stir with the cursor */
@@ -1075,6 +1147,23 @@ export function runSpaceScript() {
           }
         });
 
+        /* Background/text animations only while in view */
+        if ("IntersectionObserver" in window) {
+          var animObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              en.target.classList.toggle("is-inview", en.isIntersecting && !document.hidden);
+            });
+          }, { threshold: 0.15 });
+          document.querySelectorAll(".bg-stage, .gradient-text-anim, .blinking-cursor").forEach(function (el) {
+            animObserver.observe(el);
+          });
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) document.querySelectorAll(".is-inview").forEach(function (el) { el.classList.remove("is-inview"); });
+          });
+        } else {
+          document.querySelectorAll(".bg-stage, .gradient-text-anim, .blinking-cursor").forEach(function (el) { el.classList.add("is-inview"); });
+        }
+
         /* Slider types */
         document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
           var range = wrap.querySelector(".weather-scrub-range");
@@ -1139,9 +1228,11 @@ export function runSpaceScript() {
 
         /* Travel specimens */
         document.querySelectorAll("[data-globe-chip]").forEach(function (chip) {
+          chip.setAttribute("aria-pressed", "false");
           chip.addEventListener("click", function () {
-            var hint = chip.parentElement.querySelector("[data-globe-hint]");
-            if (hint) hint.textContent = chip.textContent;
+            var on = chip.getAttribute("aria-pressed") === "true";
+            chip.parentElement.querySelectorAll("[data-globe-chip]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", on ? "false" : "true");
           });
         });
         document.querySelectorAll("[data-stamp-book-toggle] button").forEach(function (btn) {
@@ -1162,16 +1253,39 @@ export function runSpaceScript() {
           });
         });
         document.querySelectorAll("[data-rating]").forEach(function (group) {
-          var stars = Array.prototype.slice.call(group.querySelectorAll("button"));
+          var stars = Array.prototype.slice.call(group.querySelectorAll("[data-rating-star]"));
           var note = group.parentElement.querySelector("[data-rating-note]");
-          var value = 4;
+          var value = 4, peek = null;
           function render() {
-            stars.forEach(function (s, i) { s.setAttribute("aria-checked", i < value ? "true" : "false"); });
+            stars.forEach(function (s, i) {
+              var n = i + 1;
+              var filled = peek !== null ? n <= peek : n <= value;
+              var svg = s.querySelector("svg");
+              if (svg) {
+                svg.setAttribute("fill", filled ? "#f5b301" : "transparent");
+                svg.setAttribute("stroke", filled ? "#f5b301" : "#9399c2");
+              }
+              s.setAttribute("aria-checked", value === n ? "true" : "false");
+              s.setAttribute("aria-label", value === n ? "Rated " + n + " out of 5, tap again to clear" : "Rate " + n + " out of 5");
+              var motion = s.querySelector(".rating-star-motion");
+              if (motion) {
+                var inPeek = peek !== null && n <= peek;
+                var distance = peek === null ? 0 : peek - n;
+                var lift = inPeek ? Math.max(2, 8 - distance * 1.4) : 0;
+                var scale = inPeek ? 1.18 - Math.min(distance, 5) * 0.035 : 1;
+                motion.style.transform = "translateY(" + (-lift) + "px) scale(" + scale + ")";
+                motion.style.transitionDelay = peek !== null ? ((n - 1) * 14) + "ms" : ((5 - n) * 8) + "ms";
+              }
+            });
             if (note) note.textContent = value ? value + " / 5" : "No rating";
           }
           stars.forEach(function (s, i) {
-            s.addEventListener("click", function () { value = value === i + 1 ? 0 : i + 1; render(); });
+            s.addEventListener("click", function () { value = value === i + 1 ? 0 : i + 1; peek = null; render(); });
+            s.addEventListener("pointerenter", function () { peek = i + 1; render(); });
+            s.addEventListener("focus", function () { peek = i + 1; render(); });
           });
+          group.addEventListener("pointerleave", function () { peek = null; render(); });
+          group.addEventListener("focusout", function () { peek = null; render(); });
           render();
         });
       })();
@@ -1789,211 +1903,233 @@ export function runSpaceScript() {
           });
         }
 
-        /* Weather specimen (31 Dec 2026): close match to the
-           gated Kobra Pro weather component from its visible
-           page, Sarah's colour-coded families, canonical phone
-           weather box Melbourne reuses instead of its hourly
-           slider. Specimen Melbourne week data only, no live
-           forecast, no images (inline condition shapes).
-           Curve morphs run only while the space is visible and
-           the chart is in view; reduced motion swaps instantly. */
-        (function () {
-          var box = document.getElementById("weather-box");
-          if (!box) return;
-          var DAYS = [
-            { name: "Thu", label: "Thursday 31 Dec · 7:00 pm", condition: "Sunny", icon: "sun", now: 27, hi: 29, lo: 17, precip: 0, humidity: 41, wind: 14,
-              temperature: [18, 17, 17, 20, 25, 29, 28, 24], precipitation: [0, 0, 0, 0, 0, 0, 0, 0], windHours: [9, 8, 10, 12, 16, 18, 15, 11] },
-            { name: "Fri", label: "Friday 1 Jan", condition: "Mostly sunny", icon: "partly", now: 28, hi: 30, lo: 18, precip: 5, humidity: 44, wind: 16,
-              temperature: [19, 18, 18, 22, 26, 30, 29, 25], precipitation: [0, 0, 0, 5, 5, 0, 0, 0], windHours: [10, 9, 11, 14, 18, 20, 17, 12] },
-            { name: "Sat", label: "Saturday 2 Jan", condition: "Showers", icon: "rain", now: 22, hi: 24, lo: 16, precip: 70, humidity: 68, wind: 22,
-              temperature: [17, 16, 16, 18, 21, 24, 23, 20], precipitation: [40, 55, 60, 70, 65, 50, 35, 25], windHours: [16, 18, 20, 24, 26, 24, 20, 17] },
-            { name: "Sun", label: "Sunday 3 Jan", condition: "Cloudy", icon: "cloud", now: 23, hi: 25, lo: 16, precip: 20, humidity: 58, wind: 18,
-              temperature: [17, 16, 16, 19, 22, 25, 24, 21], precipitation: [15, 20, 20, 15, 10, 10, 5, 5], windHours: [13, 12, 14, 17, 20, 21, 18, 14] },
-            { name: "Mon", label: "Monday 4 Jan", condition: "Sunny", icon: "sun", now: 29, hi: 31, lo: 19, precip: 0, humidity: 38, wind: 15,
-              temperature: [20, 19, 19, 23, 27, 31, 30, 26], precipitation: [0, 0, 0, 0, 0, 0, 0, 0], windHours: [9, 8, 10, 13, 17, 19, 16, 12] },
-            { name: "Tue", label: "Tuesday 5 Jan", condition: "Partly cloudy", icon: "partly", now: 26, hi: 28, lo: 18, precip: 10, humidity: 49, wind: 19,
-              temperature: [19, 18, 18, 21, 25, 28, 27, 23], precipitation: [5, 5, 10, 10, 10, 5, 5, 0], windHours: [12, 11, 13, 16, 20, 22, 19, 15] },
-            { name: "Wed", label: "Wednesday 6 Jan", condition: "Light rain", icon: "rain", now: 21, hi: 23, lo: 15, precip: 60, humidity: 71, wind: 24,
-              temperature: [16, 15, 15, 17, 20, 23, 22, 19], precipitation: [30, 45, 55, 60, 55, 45, 35, 30], windHours: [18, 20, 22, 25, 28, 27, 23, 20] }
+
+        /* Browser Window: manual scroll inside, auto-scroll in view
+           after a 2 second hold at the top (portfolio standard),
+           pause on hover or touch, reload restarts. */
+        document.querySelectorAll("[data-bw-page]").forEach(function (page) {
+          var win = page.closest(".browser-window");
+          var timer = null, raf = null, start = 0, from = 0, dur = 0, paused = false;
+          function stopAuto() { if (raf) cancelAnimationFrame(raf); raf = null; if (timer) clearTimeout(timer); timer = null; }
+          function step(now) {
+            if (paused) { raf = null; return; }
+            var t = Math.min(1, (now - start) / dur);
+            var ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            page.scrollTop = from + (page.scrollHeight - page.clientHeight - from) * ease;
+            if (t < 1) raf = requestAnimationFrame(step); else raf = null;
+          }
+          function play() {
+            stopAuto();
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            timer = setTimeout(function () {
+              from = page.scrollTop;
+              var dist = Math.abs(page.scrollHeight - page.clientHeight - from);
+              dur = Math.max(1000, dist / 90 * 1000);
+              start = performance.now();
+              raf = requestAnimationFrame(step);
+            }, 2000);
+          }
+          page.addEventListener("pointerdown", function () { paused = true; stopAuto(); });
+          page.addEventListener("wheel", function () { paused = true; stopAuto(); }, { passive: true });
+          win.addEventListener("mouseenter", function () { paused = true; stopAuto(); });
+          win.addEventListener("mouseleave", function () { paused = false; play(); });
+          var reload = win.querySelector("[data-bw-reload]");
+          if (reload) reload.addEventListener("click", function () {
+            page.scrollTop = 0; paused = false;
+            var loader = win.querySelector(".bw-loader");
+            if (loader) { loader.style.animation = "none"; void loader.offsetWidth; loader.style.animation = ""; }
+            play();
+          });
+          new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting && !paused) play(); else stopAuto(); });
+          }, { threshold: .3 }).observe(win);
+        });
+
+        /* Browser Tab Fan: portfolio tabPose exact. */
+        document.querySelectorAll("[data-tab-stack]").forEach(function (stack) {
+          var items = [
+            ["Better Connected", "linear-gradient(135deg,#BCB9E0,#F1A9C1)"],
+            ["Marketing Campaigns", "linear-gradient(135deg,#F1A9C1,#FDD982)"],
+            ["Articles", "linear-gradient(135deg,#BBC8FC,#BCB9E0)"],
+            ["Banker", "linear-gradient(135deg,#D5DA6D,#BBC8FC)"],
+            ["Case Studies", "linear-gradient(135deg,#FD9E65,#F1A9C1)"]
           ];
-          var METRICS = {
-            temperature: { line: "#E07B39", fillTop: "#FD9E65", fillBottom: "#FECAAA", minPad: 3, maxPad: 3 },
-            precipitation: { line: "#7E93E0", fillTop: "#BBC8FC", fillBottom: "#DAE1FD", fixedMin: 0, fixedMax: 100 },
-            wind: { line: "#A9B73C", fillTop: "#D5DA6D", fillBottom: "#E8EBAF", fixedMin: 0, maxPad: 6 }
-          };
-          var ICONS = {
-            sun: '<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#E0AC3A" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></g><circle cx="24" cy="24" r="10" fill="#FDD982"/></svg>',
-            partly: '<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#E0AC3A" stroke-width="3" stroke-linecap="round"><path d="M17 3v5M4 16h5M8 7l3.5 3.5"/></g><circle cx="17" cy="16" r="8" fill="#FDD982"/><path d="M15 40h22a8 8 0 0 0 1.6-15.8A11 11 0 0 0 17.4 27 7.5 7.5 0 0 0 15 40Z" fill="#D3CEE8"/></svg>',
-            cloud: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 38h24a9 9 0 0 0 1.8-17.8A12.5 12.5 0 0 0 14.6 24 8.5 8.5 0 0 0 13 38Z" fill="#D3CEE8"/><path d="M13 38h24a9 9 0 0 0 1.8-17.8" fill="none" stroke="#BCB9E0" stroke-width="3" stroke-linecap="round"/></svg>',
-            rain: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 32h24a9 9 0 0 0 1.8-17.8A12.5 12.5 0 0 0 14.6 18 8.5 8.5 0 0 0 13 32Z" fill="#DAE1FD"/><g stroke="#7E93E0" stroke-width="3.5" stroke-linecap="round"><path d="M17 37l-2.5 6M26 37l-2.5 6M35 37l-2.5 6"/></g></svg>'
-          };
-          var state = { day: 0, metric: "temperature", unit: "C" };
-          var chart = document.getElementById("weather-chart");
-          var daysEl = document.getElementById("weather-days");
-          var inView = true;
-          if ("IntersectionObserver" in window) {
-            new IntersectionObserver(function (entries) {
-              inView = entries[0].isIntersecting;
-            }).observe(box);
+          var active = 0;
+          var dotsWrap = stack.parentElement.querySelector("[data-tab-dots]");
+          function pose(off) {
+            var n = items.length; off = ((off % n) + n) % n; if (off > n / 2) off -= n;
+            var a = Math.abs(off), sgn = Math.sign(off);
+            var k = innerWidth <= 760 ? .18 : innerWidth <= 1180 ? .4 : .45;
+            if (a === 0) return { x: 0, y: 0, r: 0, sc: 1, op: 1, z: 30 };
+            if (a === 1) return { x: sgn * 90 * k, y: 26, r: sgn * 5, sc: .92, op: 1, z: 20 };
+            if (a === 2) return { x: sgn * 160 * k, y: 52, r: sgn * 9, sc: .84, op: .85, z: 10 };
+            return { x: sgn * 220 * k, y: 78, r: sgn * 12, sc: .76, op: 0, z: 0 };
           }
-          function temp(c) {
-            return state.unit === "F" ? Math.round(c * 9 / 5 + 32) : Math.round(c);
-          }
-          function windSpeed(kmh) {
-            return state.unit === "F" ? Math.round(kmh * 0.621371) : Math.round(kmh);
-          }
-          function values() {
-            var day = DAYS[state.day];
-            if (state.metric === "temperature") return day.temperature.map(temp);
-            if (state.metric === "wind") return day.windHours.map(windSpeed);
-            return day.precipitation.slice();
-          }
-          function labelFor(v) {
-            if (state.metric === "temperature") return v + "°";
-            if (state.metric === "precipitation") return v + "%";
-            return String(v);
-          }
-          var W = 320, H = 148, TOP = 26, BOTTOM = 128;
-          function pointsFor(vals) {
-            var cfg = METRICS[state.metric];
-            var lo = cfg.fixedMin !== undefined ? cfg.fixedMin : Math.min.apply(null, vals) - cfg.minPad;
-            var hi = cfg.fixedMax !== undefined ? cfg.fixedMax : Math.max.apply(null, vals) + cfg.maxPad;
-            if (hi - lo < 1) hi = lo + 1;
-            return vals.map(function (v, i) {
-              return {
-                x: 16 + i * (W - 32) / (vals.length - 1),
-                y: BOTTOM - (v - lo) / (hi - lo) * (BOTTOM - TOP)
-              };
+          function render() {
+            stack.innerHTML = items.map(function (it, i) {
+              var q = pose(i - active);
+              return '<button type="button" class="tab-window' + (i === active ? " front" : "") + '" data-i="' + i +
+                '" aria-label="' + it[0] + ', bring to front" style="transform:translate(' + q.x + "px," + q.y + "px) rotate(" + q.r + "deg) scale(" + q.sc + ");opacity:" + q.op + ";z-index:" + q.z + ";pointer-events:" + (q.op ? "auto" : "none") +
+                '"><span class="tab-bar"><span class="tab-icon">' + it[0][0] + "</span>" + it[0] + '<i aria-hidden="true">&#8599;</i></span><span class="ds-tab-body" style="background:' + it[1] + '"></span></button>';
+            }).join("");
+            stack.querySelectorAll(".tab-window").forEach(function (el) {
+              el.addEventListener("click", function () { active = Number(el.getAttribute("data-i")); render(); });
             });
-          }
-          function smoothPath(pts) {
-            var d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
-            for (var i = 0; i < pts.length - 1; i++) {
-              var p0 = pts[Math.max(0, i - 1)], p1 = pts[i],
-                  p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-              d += " C" + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + " " + (p1.y + (p2.y - p0.y) / 6).toFixed(1) +
-                   " " + (p2.x - (p3.x - p1.x) / 6).toFixed(1) + " " + (p2.y - (p3.y - p1.y) / 6).toFixed(1) +
-                   " " + p2.x.toFixed(1) + " " + p2.y.toFixed(1);
+            if (dotsWrap) {
+              dotsWrap.innerHTML = items.map(function (it, i) {
+                return '<button type="button" aria-label="Show ' + it[0] + '"' + (i === active ? ' class="on"' : "") + "></button>";
+              }).join("");
+              dotsWrap.querySelectorAll("button").forEach(function (el, i) {
+                el.addEventListener("click", function () { active = i; render(); });
+              });
             }
-            return d;
           }
-          var currentPts = null, rafId = null;
-          function draw(pts, vals) {
-            var cfg = METRICS[state.metric];
-            var scale = chart.clientWidth ? W / chart.clientWidth : 1;
-            var line = smoothPath(pts);
-            var area = line + " L" + pts[pts.length - 1].x.toFixed(1) + " " + H +
-                       " L" + pts[0].x.toFixed(1) + " " + H + " Z";
-            var html = '<defs><linearGradient id="weather-fill" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0" stop-color="' + cfg.fillTop + '" stop-opacity="0.85"/>' +
-              '<stop offset="1" stop-color="' + cfg.fillBottom + '" stop-opacity="0.55"/>' +
-              '</linearGradient></defs>' +
-              '<path class="weather-area" d="' + area + '" fill="url(#weather-fill)"/>' +
-              '<path class="weather-line" d="' + line + '" stroke="' + cfg.line +
-              '" style="stroke-width:' + (2.5 * scale).toFixed(2) + '"/>';
-            pts.forEach(function (pt, i) {
-              html += '<circle class="weather-dot" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) +
-                '" r="' + (3.5 * scale).toFixed(2) + '" fill="' + cfg.line + '"/>' +
-                '<text x="' + pt.x.toFixed(1) + '" y="' + Math.max(13 * scale, pt.y - 10 * scale).toFixed(1) +
-                '" text-anchor="middle" style="font-size:' + (13.5 * scale).toFixed(2) + 'px">' +
-                labelFor(vals[i]) + "</text>";
-            });
-            chart.innerHTML = html;
-            currentPts = pts;
-          }
-          function renderChart(animate) {
-            var vals = values();
-            var target = pointsFor(vals);
-            var reduce = window.matchMedia &&
-              window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-            if (!animate || reduce || document.hidden || !inView || !currentPts) {
-              draw(target, vals);
-              return;
+          render();
+          addEventListener("resize", render);
+        });
+
+        /* Code dropdown on every component: collapsed, no arrow,
+           Copy button right in the header and tapping Copy does
+           not expand it. HTML is the live specimen markup, CSS is
+           the exact matched rules from the page stylesheet, JS is
+           the exact behaviour block from this script. */
+        (function () {
+          var JS_BLOCKS = ["/* Search: the icon toggles the bar, closing clears the\n         text. The clear x inside each bar empties the text and\n         the bar stays open. */\n      var stdToggle = document.getElementById(\"std-search-toggle\");\n      var stdWrap = document.getElementById(\"std-search-wrap\");\n      var stdField = document.getElementById(\"std-search-field\");\n      if (stdToggle && stdWrap && stdField) {\n        var stdIconSearch = stdToggle.querySelector(\".std-icon-search\");\n        var stdIconClose = stdToggle.querySelector(\".std-icon-close\");\n        stdToggle.addEventListener(\"click\", function () {\n          var open = stdToggle.getAttribute(\"aria-expanded\") === \"true\";\n          if (open) {\n            stdField.value = \"\";\n            stdField.dispatchEvent(new Event(\"input\", { bubbles: true }));\n          }\n          stdToggle.setAttribute(\"aria-expanded\", open ? \"false\" : \"true\");\n          stdToggle.setAttribute(\"aria-label\", open ? \"Open search\" : \"Close search\");\n          stdWrap.hidden = open;\n          if (stdIconSearch) stdIconSearch.toggleAttribute(\"hidden\", !open);\n          if (stdIconClose) stdIconClose.toggleAttribute(\"hidden\", open);\n          if (!open) stdField.focus();\n        });\n      }\n      document.querySelectorAll(\"[data-std-clear]\").forEach(function (clearBtn) {\n        var bar = clearBtn.closest(\".std-search-bar\");\n        var field = bar ? bar.querySelector(\"input\") : null;\n        if (!field) return;\n        field.addEventListener(\"input\", function () { clearBtn.hidden = field.value === \"\"; });\n        clearBtn.addEventListener(\"click\", function () {\n          field.value = \"\";\n          clearBtn.hidden = true;\n          field.focus();\n        });\n      });\n\n      /* ---------- Dropdown component specimen ---------- */\n      var dropdownToggle = document.getElementById(\"dropdown-toggle\");\n      if (dropdownToggle) {\n        dropdownToggle.addEventListener(\"click\", function () {\n          var expanded = dropdownToggle.getAttribute(\"aria-expanded\") === \"true\";\n          var panel = document.getElementById(dropdownToggle.getAttribute(\"aria-controls\"));\n          dropdownToggle.setAttribute(\"aria-expanded\", expanded ? \"false\" : \"true\");\n          if (panel) panel.hidden = expanded;\n        });\n      }\n\n      /* ---------- Tabs component specimen ----------\n         One selected per group. The selected pill is a single\n         indicator that slides between tabs (Watchlist animation):\n         translateX to the selected tab's left edge, scaleX to its\n         width, transform-origin left centre, transform only.\n         The Watched / Want to watch panes crossfade with a soft\n         slide in the direction of travel; panes are stacked, so\n         nothing jumps. Colours come from CSS and switch with the\n         mode (light in light mode, Watchlist dark in dark mode). */\n      document.querySelectorAll(\".pill-tabs\").forEach(function (group) {\n        var tabs = Array.prototype.slice.call(group.querySelectorAll(\"button\"));\n        var indicator = group.querySelector(\".pill-tab-indicator\");\n        function placeIndicator() {\n          if (!indicator || !tabs.length) return;\n          var selected = group.querySelector('button[aria-selected=\"true\"]') || tabs[0];\n          var first = tabs[0];\n          if (!selected || !first.offsetWidth) return;\n          indicator.style.width = first.offsetWidth + \"px\";\n          indicator.style.transform =\n            \"translateX(\" + selected.offsetLeft + \"px) scaleX(\" +\n            (selected.offsetWidth / first.offsetWidth) + \")\";\n          indicator.style.opacity = \"1\";\n        }\n        placeIndicator();\n        requestAnimationFrame(function () { group.classList.add(\"is-ready\"); });", "/* ResizeObserver alone tracks the group (window resize\n           included); a second window listener only duplicated\n           the same layout reads on every resize frame */\n        if (window.ResizeObserver) new ResizeObserver(placeIndicator).observe(group);\n        else window.addEventListener(\"resize\", placeIndicator);\n        if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIndicator);\n        tabs.forEach(function (tab, index) {\n          tab.addEventListener(\"click\", function () {\n            var previous = group.querySelector('button[aria-selected=\"true\"]');\n            if (previous === tab) return;\n            var previousIndex = tabs.indexOf(previous);\n            tabs.forEach(function (other) {\n              other.setAttribute(\"aria-selected\", other === tab ? \"true\" : \"false\");\n            });\n            placeIndicator();\n            /* Pane crossfade, only for groups whose tabs name a pane */\n            if (!tab.getAttribute(\"data-pane\")) return;\n            var movingRight = index > previousIndex;\n            document.querySelectorAll(\"[data-pane-panel]\").forEach(function (pane) {\n              pane.classList.remove(\"tab-pane-in-right\", \"tab-pane-in-left\",\n                \"tab-pane-out-left\", \"tab-pane-out-right\", \"is-leaving\");\n              if (pane.getAttribute(\"data-pane-panel\") === tab.getAttribute(\"data-pane\")) {\n                pane.classList.add(\"is-active\", movingRight ? \"tab-pane-in-right\" : \"tab-pane-in-left\");\n                pane.removeAttribute(\"aria-hidden\");\n              } else if (pane.classList.contains(\"is-active\")) {\n                pane.classList.remove(\"is-active\");\n                pane.classList.add(\"is-leaving\", movingRight ? \"tab-pane-out-left\" : \"tab-pane-out-right\");\n                pane.setAttribute(\"aria-hidden\", \"true\");\n                window.setTimeout(function () {\n                  pane.classList.remove(\"is-leaving\", \"tab-pane-out-left\", \"tab-pane-out-right\");\n                }, 360);\n              }\n            });\n          });\n        });\n      });\n\n      /* ---------- Rubber segment specimen ----------\n         One segment selected. On change the thumb stretches to\n         span the old and new segments (thinning to scaleY 0.78),\n         squashes wider and shorter as it lands, rebounds once\n         and settles, ReactBits Rubber Segment motion, 0.56s.\n         The thumb is absolutely positioned over the segments, so\n         animating its left/width never moves the labels.\n         Colours come from CSS and switch with the mode (purple\n         thumb in light mode, Tabs colours in dark mode).\n         Reduced motion: the thumb jumps straight into place. */\n      document.querySelectorAll(\".rubber-segment\").forEach(function (group) {\n        var segments = Array.prototype.slice.call(group.querySelectorAll(\"button\"));\n        var thumb = group.querySelector(\".rubber-thumb\");\n        var running = null;\n        function selectedSegment() {\n          return group.querySelector('button[aria-checked=\"true\"]') || segments[0];\n        }\n        function placeThumb() {\n          var selected = selectedSegment();\n          if (!thumb || !selected || !selected.offsetWidth) return;\n          if (running) { running.cancel(); running = null; }\n          thumb.style.left = selected.offsetLeft + \"px\";\n          thumb.style.width = selected.offsetWidth + \"px\";\n          thumb.style.opacity = \"1\";\n        }\n        function selectSegment(segment, focus) {\n          var previous = selectedSegment();\n          if (previous === segment) return;\n          var reduce = window.matchMedia && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n          var fromLeft = previous.offsetLeft, fromWidth = previous.offsetWidth;\n          segments.forEach(function (other) {\n            other.setAttribute(\"aria-checked\", other === segment ? \"true\" : \"false\");\n          });\n          if (focus) segment.focus();\n          placeThumb();\n          if (reduce || !thumb.animate) return;\n          var toLeft = segment.offsetLeft, toWidth = segment.offsetWidth;\n          var stretchLeft = Math.min(fromLeft, toLeft);\n          var stretchWidth = Math.max(fromLeft + fromWidth, toLeft + toWidth) - stretchLeft;\n          running = thumb.animate([\n            { left: fromLeft + \"px\", width: fromWidth + \"px\", transform: \"scaleY(1)\", offset: 0 },\n            { left: stretchLeft + \"px\", width: stretchWidth + \"px\", transform: \"scaleY(0.78)\", offset: 0.42 },\n            { left: (toLeft - toWidth * 0.04) + \"px\", width: (toWidth * 1.08) + \"px\", transform: \"scaleY(0.88)\", offset: 0.68 },\n            { left: (toLeft + toWidth * 0.015) + \"px\", width: (toWidth * 0.97) + \"px\", transform: \"scaleY(1.05)\", offset: 0.85 },\n            { left: toLeft + \"px\", width: toWidth + \"px\", transform: \"scaleY(1)\", offset: 1 }\n          ], { duration: 560, easing: \"cubic-bezier(0.22, 1, 0.36, 1)\" });\n          running.onfinish = function () { running = null; };\n        }\n        placeThumb();\n        if (window.ResizeObserver) new ResizeObserver(placeThumb).observe(group);\n        else window.addEventListener(\"resize\", placeThumb);\n        if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);\n        segments.forEach(function (segment, index) {\n          segment.addEventListener(\"click\", function () { selectSegment(segment, false); });\n          segment.addEventListener(\"keydown\", function (event) {\n            var next = null;\n            if (event.key === \"ArrowRight\" || event.key === \"ArrowDown\") next = segments[(index + 1) % segments.length];\n            else if (event.key === \"ArrowLeft\" || event.key === \"ArrowUp\") next = segments[(index - 1 + segments.length) % segments.length];\n            else if (event.key === \"Home\") next = segments[0];\n            else if (event.key === \"End\") next = segments[segments.length - 1];\n            if (next) { event.preventDefault(); selectSegment(next, true); }\n          });\n        });\n      });\n\n      /* ---------- Pill Menu specimen ----------\n         One item selected, UI Components first, as in the Skills\n         Library top menu. Thumb motion copied from its\n         moveNavThumb: width to the selected item, translateX to\n         its left edge, stretch scaleX(1.18) scaleY(0.84) on the\n         move and settle to scale 1 after 190ms; placement without\n         animation (first load, resize, font load) turns the\n         transition off for one frame so the thumb never slides\n         in from the left. Colours come from CSS and follow the\n         mode and theme. Reduced motion: no stretch or squash. */\n      document.querySelectorAll(\".pill-menu\").forEach(function (menu) {\n        var items = Array.prototype.slice.call(menu.querySelectorAll(\"button\"));\n        var thumb = menu.querySelector(\".pill-menu-thumb\");\n        var squashTimer = null;\n        function selectedItem() {\n          return menu.querySelector('button[aria-pressed=\"true\"]') || items[0];\n        }\n        function moveThumb(animate) {\n          var selected = selectedItem();\n          if (!thumb || !selected || !selected.offsetWidth) return;\n          var reduce = window.matchMedia && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n          if (!animate || reduce) thumb.style.transition = \"none\";\n          thumb.style.width = selected.offsetWidth + \"px\";\n          thumb.style.opacity = \"1\";\n          var x = selected.offsetLeft;\n          if (animate && !reduce) {\n            thumb.style.transform = \"translateX(\" + x + \"px) scaleX(1.18) scaleY(.84)\";\n            window.clearTimeout(squashTimer);\n            squashTimer = window.setTimeout(function () {\n              thumb.style.transform = \"translateX(\" + x + \"px) scaleX(1) scaleY(1)\";\n            }, 190);\n          } else {\n            thumb.style.transform = \"translateX(\" + x + \"px)\";\n            requestAnimationFrame(function () { thumb.style.transition = \"\"; });\n          }\n        }\n        function selectItem(item, focus) {\n          if (selectedItem() === item) return;\n          items.forEach(function (other) {\n            other.setAttribute(\"aria-pressed\", other === item ? \"true\" : \"false\");\n          });\n          if (focus) item.focus();\n          moveThumb(true);\n        }\n        moveThumb(false);\n        if (window.ResizeObserver) new ResizeObserver(function () { moveThumb(false); }).observe(menu);\n        else window.addEventListener(\"resize\", function () { moveThumb(false); });\n        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveThumb(false); });\n        items.forEach(function (item, index) {\n          item.addEventListener(\"click\", function () { selectItem(item, false); });\n          item.addEventListener(\"keydown\", function (event) {\n            var next = null;\n            if (event.key === \"ArrowRight\" || event.key === \"ArrowDown\") next = items[(index + 1) % items.length];\n            else if (event.key === \"ArrowLeft\" || event.key === \"ArrowUp\") next = items[(index - 1 + items.length) % items.length];\n            else if (event.key === \"Home\") next = items[0];\n            else if (event.key === \"End\") next = items[items.length - 1];\n            if (next) { event.preventDefault(); selectItem(next, true); }\n          });\n        });\n      });\n\n      /* ---------- Animations specimen: entrance stagger + tick ----------\n         Items start visible; the entrance plays once when the\n         specimen scrolls into view (and again on Replay), so\n         content is never left hidden if it is interrupted.\n         Tapping an item ticks it, check draws, strikethrough\n         sweeps, item dims (all CSS, transform/opacity only). */\n      (function () {\n        var list = document.getElementById(\"anim-list\");\n        if (!list) return;\n        var playPending = false;\n        function play() {\n          /* Never start motion while off the space: hold it until\n             Sarah is back, then play it in front of her. */\n          if (document.hidden) { playPending = true; return; }\n          playPending = false;\n          list.classList.remove(\"play\");\n          void list.offsetWidth;\n          list.classList.add(\"play\");\n        }\n        document.addEventListener(\"visibilitychange\", function () {\n          if (!document.hidden && playPending) play();\n        });\n        if (\"IntersectionObserver\" in window) {\n          var seen = new IntersectionObserver(function (entries) {\n            entries.forEach(function (entry) {\n              if (entry.isIntersecting) {\n                play();\n                if (!playPending) seen.disconnect();\n              }\n            });\n          }, { threshold: 0.3 });\n          seen.observe(list);\n        } else {\n          play();\n        }\n        var replay = document.getElementById(\"anim-replay\");\n        if (replay) replay.addEventListener(\"click\", play);\n        list.querySelectorAll(\".anim-item\").forEach(function (item) {\n          item.addEventListener(\"click\", function () {\n            item.setAttribute(\"aria-pressed\", item.getAttribute(\"aria-pressed\") === \"true\" ? \"false\" : \"true\");\n          });\n        });\n      })();\n\n      /* ---------- Batch update specimens (1 Jan 2027) ---------- */\n      (function () {\n        var reduceMotion = window.matchMedia && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;", "/* Calendar (mine): Dashboard calendar / date picker */\n        (function () {\n          var demo = document.getElementById(\"cal-demo\");\n          if (!demo) return;\n          var MONTHS = [\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\"September\",\"October\",\"November\",\"December\"];\n          var SHORT = [\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"];\n          var DOW = [\"Sun\",\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\"];\n          var CATS = [\n            { name: \"Holidays\", colour: \"#FDD982\" },\n            { name: \"Family\", colour: \"#D5DA6D\" },\n            { name: \"Personal\", colour: \"#BBC8FC\" },\n            { name: \"Admin\", colour: \"#FD9E65\" }\n          ];\n          var EVENTS = [\n            { date: \"2027-01-01\", title: \"New Year's Day\", loc: \"Holidays\", cat: \"Holidays\" },\n            { date: \"2027-01-09\", title: \"Family lunch\", loc: \"Family\", cat: \"Family\" },\n            { date: \"2027-01-17\", title: \"Birthday\", loc: \"Personal\", cat: \"Personal\" },\n            { date: \"2027-01-26\", title: \"Item renews \u2014 $7.99\", loc: \"Admin\", cat: \"Admin\" },\n            { date: \"2027-01-26\", title: \"Australia Day\", loc: \"Holidays\", cat: \"Holidays\" }\n          ];\n          var cursor = { year: 2027, month: 0 };\n          var selected = \"2027-01-01\";\n          var hidden = {};\n          var grid = document.getElementById(\"cal-grid\");\n          var tagsEl = document.getElementById(\"cal-tags\");\n          var monthBtn = document.getElementById(\"cal-month-btn\");\n          var detail = document.getElementById(\"cal-day-detail\");\n          var detailInner = document.getElementById(\"cal-day-inner\");\n          function key(y, m, d) { return y + \"-\" + String(m + 1).padStart(2, \"0\") + \"-\" + String(d).padStart(2, \"0\"); }\n          function parse(k) { var p = k.split(\"-\").map(Number); return { y: p[0], m: p[1] - 1, d: p[2] }; }\n          function colourOf(cat) { var c = CATS.filter(function (x) { return x.name === cat; })[0]; return c ? c.colour : \"#BCB9E0\"; }\n          function visibleEvents() { return EVENTS.filter(function (e) { return !hidden[e.cat]; }); }\n          function rowHtml(ev, dayKey) {\n            var p = parse(dayKey);\n            var dow = DOW[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()];\n            return '<li class=\"dash-event-row\"><span class=\"dash-date-square\" aria-hidden=\"true\">' +\n              '<span class=\"dash-date-dow\">' + dow + '</span><span class=\"dash-date-num\">' + p.d + \"</span></span>\" +\n              '<span class=\"dash-event-bar\" style=\"background:' + colourOf(ev.cat) + '\" aria-hidden=\"true\"></span>' +\n              '<span class=\"dash-event-text\"><span class=\"dash-event-title\">' + ev.title + \"</span>\" +\n              '<span class=\"dash-event-loc\">' + ev.loc + \"</span></span></li>\";\n          }\n          function renderTags() {\n            tagsEl.innerHTML = \"\";\n            CATS.forEach(function (cat) {\n              var b = document.createElement(\"button\");\n              b.type = \"button\"; b.className = \"cal-tag\";\n              b.textContent = cat.name;\n              b.setAttribute(\"aria-pressed\", hidden[cat.name] ? \"false\" : \"true\");\n              b.setAttribute(\"aria-label\", cat.name + \" calendar\");\n              b.style.borderColor = cat.colour;\n              if (!hidden[cat.name]) b.style.background = cat.colour;\n              b.addEventListener(\"click\", function () {\n                hidden[cat.name] = !hidden[cat.name]; render();\n              });\n              tagsEl.appendChild(b);\n            });\n          }\n          function renderDetail() {\n            if (!selected) { detail.classList.remove(\"is-open\"); return; }\n            var evs = visibleEvents().filter(function (e) { return e.date === selected; });\n            var p = parse(selected);\n            var dow = DOW[new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay()];\n            if (evs.length) {\n              detailInner.innerHTML = '<ul class=\"dash-event-list\">' +\n                evs.map(function (e) { return rowHtml(e, selected); }).join(\"\") + \"</ul>\";\n            } else {\n              detailInner.innerHTML = '<div class=\"cal-nothing\"><span class=\"dash-date-square\" aria-hidden=\"true\">' +\n                '<span class=\"dash-date-dow\">' + dow + '</span><span class=\"dash-date-num\">' + p.d + \"</span></span>\" +\n                '<span aria-hidden=\"true\" style=\"width:6px;flex:none\"></span><p>Nothing on this day.</p></div>';\n            }\n            detail.classList.add(\"is-open\");\n          }\n          function render() {\n            monthBtn.textContent = SHORT[cursor.month] + \" \" + cursor.year;\n            monthBtn.setAttribute(\"aria-label\", \"Change month and year, currently \" + MONTHS[cursor.month] + \" \" + cursor.year);\n            renderTags();\n            var first = new Date(Date.UTC(cursor.year, cursor.month, 1));\n            var offset = (first.getUTCDay() + 6) % 7;\n            var start = new Date(Date.UTC(cursor.year, cursor.month, 1 - offset));\n            grid.innerHTML = \"\";\n            for (var i = 0; i < 42; i++) {\n              (function () {\n                var d = new Date(start.getTime() + i * 86400000);\n                var k = key(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());\n                var inMonth = d.getUTCMonth() === cursor.month;\n                var evs = visibleEvents().filter(function (e) { return e.date === k; });\n                var b = document.createElement(\"button\");\n                b.type = \"button\"; b.className = \"cal-day\" + (inMonth ? \"\" : \" is-out\") +\n                  (k === selected ? \" is-selected\" : \"\") + (k === \"2027-01-01\" ? \" is-today\" : \"\");\n                b.setAttribute(\"aria-label\", DOW[d.getUTCDay()] + \" \" + d.getUTCDate() + \" \" + MONTHS[d.getUTCMonth()] +\n                  (evs.length ? \", \" + evs.length + \" events\" : \"\"));\n                b.setAttribute(\"aria-expanded\", k === selected ? \"true\" : \"false\");\n                b.innerHTML = \"<span>\" + d.getUTCDate() + \"</span>\" + (evs.length ?\n                  '<span class=\"cal-dots\" aria-hidden=\"true\">' + evs.slice(0, 5).map(function (e) {\n                    return '<span class=\"cal-dot\" style=\"background:' + colourOf(e.cat) + '\"></span>';\n                  }).join(\"\") + \"</span>\" : \"\");\n                b.addEventListener(\"click\", function () {\n                  selected = selected === k ? null : k; render();\n                });\n                grid.appendChild(b);\n              })();\n            }\n            renderDetail();\n          }\n          function stepMonth(n) {\n            var idx = cursor.year * 12 + cursor.month + n;\n            cursor = { year: Math.floor(idx / 12), month: ((idx % 12) + 12) % 12 };\n            selected = null; render();\n          }\n          document.getElementById(\"cal-prev\").addEventListener(\"click\", function () { stepMonth(-1); });\n          document.getElementById(\"cal-next\").addEventListener(\"click\", function () { stepMonth(1); });\n          /* Search reveal */\n          var searchToggle = document.getElementById(\"cal-search-toggle\");\n          var searchBox = document.getElementById(\"cal-search\");\n          var searchInput = document.getElementById(\"cal-search-input\");\n          var searchResults = document.getElementById(\"cal-search-results\");\n          var searchEmpty = document.getElementById(\"cal-search-empty\");\n          searchToggle.addEventListener(\"click\", function () {\n            var open = searchBox.hidden;\n            searchBox.hidden = !open;\n            searchToggle.setAttribute(\"aria-expanded\", open ? \"true\" : \"false\");\n            searchToggle.setAttribute(\"aria-label\", open ? \"Close search\" : \"Search events\");\n            if (open) searchInput.focus();\n            else { searchInput.value = \"\"; searchResults.innerHTML = \"\"; searchEmpty.hidden = true; }\n          });\n          searchInput.addEventListener(\"input\", function () {\n            var q = searchInput.value.trim().toLowerCase();\n            if (!q) { searchResults.innerHTML = \"\"; searchEmpty.hidden = true; return; }\n            var matches = visibleEvents().filter(function (e) { return e.title.toLowerCase().indexOf(q) !== -1; });\n            searchResults.innerHTML = matches.map(function (e) { return rowHtml(e, e.date); }).join(\"\");\n            searchEmpty.hidden = matches.length > 0;\n          });\n          /* Date picker */\n          var picker = document.getElementById(\"cal-picker\");\n          var pickMonth = cursor.month, pickYear = cursor.year;\n          function renderPicker() {\n            var monthsEl = document.getElementById(\"cal-picker-months\");\n            var yearsEl = document.getElementById(\"cal-picker-years\");\n            monthsEl.innerHTML = \"\"; yearsEl.innerHTML = \"\";\n            SHORT.forEach(function (name, i) {\n              var b = document.createElement(\"button\");\n              b.type = \"button\"; b.textContent = name;\n              b.setAttribute(\"aria-pressed\", i === pickMonth ? \"true\" : \"false\");\n              b.addEventListener(\"click\", function () { pickMonth = i; renderPicker(); });\n              monthsEl.appendChild(b);\n            });\n            [2026, 2027, 2028].forEach(function (y) {\n              var b = document.createElement(\"button\");\n              b.type = \"button\"; b.textContent = y;\n              b.setAttribute(\"aria-pressed\", y === pickYear ? \"true\" : \"false\");\n              b.addEventListener(\"click\", function () { pickYear = y; renderPicker(); });\n              yearsEl.appendChild(b);\n            });\n          }\n          monthBtn.addEventListener(\"click\", function () {\n            pickMonth = cursor.month; pickYear = cursor.year;\n            renderPicker(); picker.hidden = false;\n          });\n          document.getElementById(\"cal-picker-cancel\").addEventListener(\"click\", function () { picker.hidden = true; });\n          document.getElementById(\"cal-picker-ok\").addEventListener(\"click\", function () {\n            cursor = { year: pickYear, month: pickMonth }; selected = null;\n            picker.hidden = true; render();\n          });\n          picker.addEventListener(\"click\", function (e) { if (e.target === picker) picker.hidden = true; });\n          document.addEventListener(\"keydown\", function (e) {\n            if (e.key === \"Escape\" && !picker.hidden) picker.hidden = true;\n          });\n          render();\n        })();", "/* Weather: one specimen, Dashboard box look, Melbourne\n           header/tabs/curve/day squares, specimen week data.\n           One consistent scale across the week so clicking a\n           day square visibly moves the graph to that day. */\n        (function () {\n          var box = document.getElementById(\"my-weather-box\");\n          if (!box) return;\n          var DAYS = [\n            { date: \"1 Jan\", dow: \"Fri\", emoji: \"\u2600\ufe0f\", condition: \"Sunny\", now: 27, high: 29, low: 16, rain: 0, humidity: 41, wind: 14, uv: \"8 (Very high)\", sun: \"5:52 am \u2013 8:47 pm\", temps: [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17] },\n            { date: \"2 Jan\", dow: \"Sat\", emoji: \"\ud83c\udf24\ufe0f\", condition: \"Partly cloudy\", now: 24, high: 26, low: 15, rain: 10, humidity: 48, wind: 18, uv: \"7 (High)\", sun: \"5:53 am \u2013 8:47 pm\", temps: [16,15,15,16,18,20,22,24,25,26,26,25,24,23,22,20,19,18,17,17,16,16,15,15] },\n            { date: \"3 Jan\", dow: \"Sun\", emoji: \"\ud83c\udf26\ufe0f\", condition: \"Light showers\", now: 21, high: 23, low: 14, rain: 60, humidity: 72, wind: 22, uv: \"5 (Moderate)\", sun: \"5:53 am \u2013 8:47 pm\", temps: [15,14,14,15,16,18,19,21,22,23,23,22,21,20,19,18,17,16,16,15,15,14,14,14] },\n            { date: \"4 Jan\", dow: \"Mon\", emoji: \"\u2601\ufe0f\", condition: \"Overcast\", now: 20, high: 22, low: 13, rain: 30, humidity: 64, wind: 16, uv: \"4 (Moderate)\", sun: \"5:54 am \u2013 8:47 pm\", temps: [14,13,13,14,15,17,18,20,21,22,22,21,20,19,18,17,16,15,15,14,14,13,13,13] },\n            { date: \"5 Jan\", dow: \"Tue\", emoji: \"\u2600\ufe0f\", condition: \"Clear sky\", now: 28, high: 31, low: 17, rain: 0, humidity: 36, wind: 12, uv: \"9 (Very high)\", sun: \"5:54 am \u2013 8:46 pm\", temps: [18,17,17,18,20,23,25,27,29,30,31,31,30,29,27,25,23,22,21,20,19,19,18,18] },\n            { date: \"6 Jan\", dow: \"Wed\", emoji: \"\ud83c\udf24\ufe0f\", condition: \"Mostly clear\", now: 26, high: 28, low: 16, rain: 5, humidity: 44, wind: 15, uv: \"8 (Very high)\", sun: \"5:55 am \u2013 8:46 pm\", temps: [17,16,16,17,19,21,23,25,26,27,28,28,27,26,24,23,21,20,19,18,18,17,17,16] },\n            { date: \"7 Jan\", dow: \"Thu\", emoji: \"\ud83c\udf27\ufe0f\", condition: \"Rain\", now: 19, high: 21, low: 13, rain: 80, humidity: 81, wind: 26, uv: \"3 (Moderate)\", sun: \"5:55 am \u2013 8:46 pm\", temps: [14,13,13,14,15,16,17,19,20,21,21,20,19,18,17,16,15,15,14,14,13,13,13,13] },\n            { date: \"8 Jan\", dow: \"Fri\", emoji: \"\u2600\ufe0f\", condition: \"Sunny\", now: 25, high: 27, low: 15, rain: 0, humidity: 40, wind: 13, uv: \"8 (Very high)\", sun: \"5:56 am \u2013 8:46 pm\", temps: [16,15,15,16,18,20,22,24,25,26,27,27,26,25,23,22,20,19,18,17,17,16,16,15] }\n          ];\n          var METRICS = {\n            temperature: { colour: \"#E0AC3A\", fill: \"#FDD982\", unit: \"\u00b0\" },\n            precipitation: { colour: \"#7E93E0\", fill: \"#BBC8FC\", unit: \"%\" },\n            wind: { colour: \"#8F83D8\", fill: \"#BCB9E0\", unit: \"\" }\n          };\n          var dayIndex = 0, metric = \"temperature\";\n          function tempColour(t) {\n            var stops = [[0,\"#BCB9E0\"],[8,\"#7E93E0\"],[15,\"#A9B73C\"],[20,\"#E0AC3A\"],[26,\"#E07B39\"],[31,\"#D96A94\"],[36,\"#E06565\"],[42,\"#B08D67\"]];\n            var best = stops[0];\n            stops.forEach(function (st) { if (Math.abs(st[0] - t) < Math.abs(best[0] - t)) best = st; });\n            return best[1];\n          }\n          function values(day) {\n            if (metric === \"temperature\") return day.temps;\n            return day.temps.map(function (t, h) {\n              if (metric === \"precipitation\") return Math.max(0, Math.min(100, day.rain + Math.round(Math.sin(h / 3.4) * 18)));\n              return Math.max(2, day.wind + Math.round(Math.sin(h / 2.8) * 6));\n            });\n          }\n          function draw() {\n            var day = DAYS[dayIndex];\n            document.getElementById(\"my-weather-emoji\").textContent = day.emoji;\n            document.getElementById(\"my-weather-temp\").innerHTML =\n              (metric === \"wind\" ? day.wind + ' <span class=\"my-weather-unit\">KMPH</span>' : String(day.now));\n            document.getElementById(\"my-weather-condition\").textContent = day.condition;\n            document.getElementById(\"my-weather-rain\").textContent = day.rain + \"% chance of rain\";\n            document.getElementById(\"my-weather-when\").textContent = day.dow + \" \" + day.date;\n            box.querySelectorAll(\"[data-my-metric]\").forEach(function (b) {\n              var on = b.getAttribute(\"data-my-metric\") === metric;\n              b.classList.toggle(\"is-selected\", on);\n              b.setAttribute(\"aria-selected\", on ? \"true\" : \"false\");\n            });\n            var vals = values(day);\n            /* One consistent scale for every day (Melbourne rule):\n               temperature 11 to 33 (week low 13 minus 2, week high\n               31 plus 2), precipitation 0 to 100, wind 0 to 40.\n               Per-day rescaling flattened every curve to the same\n               shape; this scale keeps hot days high, cold days low. */\n            var min = 11, max = 33;\n            if (metric === \"precipitation\") { min = 0; max = 100; }\n            if (metric === \"wind\") { min = 0; max = 40; }\n            var W = 320, H = 168, padX = 18, top = 24, base = H - 30;\n            var pts = vals.map(function (v, i) {\n              return { x: padX + i * (W - padX * 2) / 23, y: base - (v - min) / (max - min) * (base - top), v: v };\n            });\n            var line = \"M \" + pts[0].x.toFixed(1) + \" \" + pts[0].y.toFixed(1);\n            for (var i = 0; i < pts.length - 1; i++) {\n              var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];\n              line += \" C \" + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + \" \" + (p1.y + (p2.y - p0.y) / 6).toFixed(1) +\n                \", \" + (p2.x - (p3.x - p1.x) / 6).toFixed(1) + \" \" + (p2.y - (p3.y - p1.y) / 6).toFixed(1) +\n                \", \" + p2.x.toFixed(1) + \" \" + p2.y.toFixed(1);\n            }\n            var cfg = METRICS[metric];\n            var labels = pts.filter(function (_, i) { return i % 3 === 0; }).map(function (p) {\n              var labelFill = metric === \"temperature\" ? tempColour(p.v) : cfg.colour;\n              var labelY = Math.min(base - 6, Math.max(12, p.y - 8));\n              return '<text data-weather-value=\"' + Math.round(p.v) + cfg.unit + '\" x=\"' + p.x.toFixed(1) + '\" y=\"' + labelY.toFixed(1) +\n                '\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"' + labelFill + '\">' +\n                Math.round(p.v) + cfg.unit + \"</text>\";\n            }).join(\"\");\n            var hours = [\"12 AM\",\"3 AM\",\"6 AM\",\"9 AM\",\"12 PM\",\"3 PM\",\"6 PM\",\"9 PM\"].map(function (h, i) {\n              return '<text x=\"' + (padX + i * 3 * (W - padX * 2) / 23).toFixed(1) + '\" y=\"' + (H - 8) +\n                '\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"currentColor\" opacity=\"0.75\">' + h + \"</text>\";\n            }).join(\"\");\n            var chart = document.getElementById(\"my-weather-chart\");\n            chart.setAttribute(\"aria-label\", \"Hourly \" + metric + \" curve for \" + day.dow + \" \" + day.date);\n            chart.setAttribute(\"data-weather-day\", day.dow + \" \" + day.date);\n            chart.setAttribute(\"data-weather-scale\", min + \" to \" + max);\n            chart.innerHTML = '<path d=\"' + line + \" L \" + pts[23].x.toFixed(1) + \" \" + base + \" L \" + pts[0].x.toFixed(1) + \" \" + base +\n              ' Z\" fill=\"' + cfg.fill + '\" opacity=\"' + (metric === \"temperature\" ? \"0.65\" : \"0.5\") + '\"/><path data-weather-line d=\"' + line + '\" fill=\"none\" stroke=\"' + cfg.colour +\n              '\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>' + labels + hours;\n            var daysEl = document.getElementById(\"my-weather-days\");\n            daysEl.innerHTML = \"\";\n            DAYS.forEach(function (d, i) {\n              var b = document.createElement(\"button\");\n              b.type = \"button\"; b.className = \"my-weather-day\" + (i === dayIndex ? \" is-selected\" : \"\");\n              b.setAttribute(\"aria-pressed\", i === dayIndex ? \"true\" : \"false\");\n              b.setAttribute(\"aria-label\", d.dow + \" \" + d.date + \", show its weather\");\n              b.setAttribute(\"data-day-index\", String(i));\n              b.innerHTML = '<span class=\"d-date\">' + d.date + '</span><span class=\"d-dow\">' + d.dow +\n                '</span><span class=\"d-emoji\" aria-hidden=\"true\">' + d.emoji + '</span>' +\n                '<span class=\"d-temps\"><span style=\"color:' + tempColour(d.high) + '\">' + d.high + \"\u00b0</span> \" +\n                '<span style=\"color:' + tempColour(d.low) + '\">' + d.low + \"\u00b0</span></span>\";\n              b.addEventListener(\"click\", function () {\n                dayIndex = i; draw();\n                var selected = daysEl.querySelector(\".my-weather-day.is-selected\");\n                if (selected && selected.scrollIntoView) selected.scrollIntoView({ block: \"nearest\", inline: \"nearest\" });\n              });\n              daysEl.appendChild(b);\n            });\n            document.getElementById(\"my-weather-detail\").innerHTML =\n              \"<h5>\" + day.emoji + \" \" + day.date + \" \" + day.dow +\n              ' <span style=\"font-weight:400\">\u00b7 <span style=\"color:' + tempColour(day.high) + '\">' + day.high +\n              \"\u00b0</span> / \" + '<span style=\"color:' + tempColour(day.low) + '\">' + day.low + \"\u00b0</span></span></h5>\" +\n              '<dl class=\"dropdown-panel\">' +\n              '<div class=\"dropdown-row dropdown-row--short\"><dt class=\"dropdown-label\">Precipitation</dt><dd class=\"dropdown-value\">Up to ' + day.rain + '% chance of rain</dd></div>' +\n              '<div class=\"dropdown-row dropdown-row--short\"><dt class=\"dropdown-label\">Humidity</dt><dd class=\"dropdown-value\">' + day.humidity + '%</dd></div>' +\n              '<div class=\"dropdown-row dropdown-row--short\"><dt class=\"dropdown-label\">Wind</dt><dd class=\"dropdown-value\">Up to ' + day.wind + ' km/h</dd></div>' +\n              '<div class=\"dropdown-row dropdown-row--short\"><dt class=\"dropdown-label\">UV</dt><dd class=\"dropdown-value\">' + day.uv + \"</dd></div>\" +\n              '<div class=\"dropdown-row dropdown-row--short\"><dt class=\"dropdown-label\">Sun</dt><dd class=\"dropdown-value\">' + day.sun + \"</dd></div></dl>\";\n          }\n          box.querySelectorAll(\"[data-my-metric]\").forEach(function (b) {\n            b.addEventListener(\"click\", function () { metric = b.getAttribute(\"data-my-metric\"); draw(); });\n          });\n          draw();\n        })();", "/* Cards versions */\n        document.querySelectorAll(\"[data-fan] .fan-win\").forEach(function (win) {\n          win.addEventListener(\"click\", function () {\n            win.parentElement.querySelectorAll(\".fan-win\").forEach(function (w) { w.classList.remove(\"is-front\"); });\n            win.classList.add(\"is-front\");\n          });\n        });\n        document.querySelectorAll(\"[data-stamp]\").forEach(function (stamp) {\n          stamp.addEventListener(\"click\", function () {\n            var ink = stamp.querySelector(\".mini-stamp-ink\");\n            var on = stamp.getAttribute(\"aria-pressed\") === \"true\";\n            stamp.setAttribute(\"aria-pressed\", on ? \"false\" : \"true\");\n            if (ink) ink.hidden = on;\n          });\n        });\n        document.querySelectorAll(\"[data-folder]\").forEach(function (folder) {\n          folder.addEventListener(\"click\", function () {\n            var open = folder.getAttribute(\"data-open\") === \"true\";\n            folder.setAttribute(\"data-open\", open ? \"false\" : \"true\");\n            folder.setAttribute(\"aria-expanded\", open ? \"false\" : \"true\");\n          });\n        });\n        document.querySelectorAll(\"[data-pin]\").forEach(function (pin) {\n          pin.addEventListener(\"click\", function () {\n            var stage = pin.closest(\".version-stage\");\n            var card = stage.querySelector(\"[data-pin-card]\");\n            card.querySelector(\"[data-pin-name]\").textContent = pin.getAttribute(\"data-name\");\n            card.querySelector(\"[data-pin-meta]\").textContent = pin.getAttribute(\"data-meta\");\n            card.querySelector(\"[data-pin-addr]\").textContent = pin.getAttribute(\"data-addr\");\n            card.hidden = false;\n          });\n        });", "/* Carousels versions */\n        document.querySelectorAll(\"[data-cycle]\").forEach(function (stage) {\n          var track = stage.querySelector(\".cycle-track\");\n          var labelEl = stage.querySelector(\"[data-cycle-label]\");\n          var subEl = stage.querySelector(\"[data-cycle-sub]\");\n          var labels = Array.prototype.map.call(stage.querySelectorAll(\".dvd-labels span\"), function (s) { return s.textContent; });\n          var count = track ? track.children.length : Math.max(labels.length, 1);\n          var index = 0;\n          var dotsEl = stage.querySelector(\"[data-cycle-dots]\");\n          function render() {\n            if (track) {\n              var slideW = track.children[0] ? track.children[0].offsetWidth + (stage.querySelector(\".film-track\") ? 10 : 0) : 0;\n              track.style.transform = \"translateX(\" + (-index * slideW) + \"px)\";\n            }\n            if (labelEl && labels[index]) {\n              var parts = labels[index].split(\"|\");\n              labelEl.textContent = parts[0];\n              if (subEl && parts[1]) subEl.textContent = parts[1];\n            }\n            if (dotsEl) {\n              dotsEl.innerHTML = \"\";\n              for (var i = 0; i < count; i++) {\n                var d = document.createElement(\"span\");\n                if (i === index) d.className = \"is-active\";\n                dotsEl.appendChild(d);\n              }\n            }\n          }\n          var prev = stage.querySelector(\"[data-cycle-prev]\");\n          var next = stage.querySelector(\"[data-cycle-next]\");\n          function go(delta) { index = (index + delta + count) % count; render(); }\n          if (prev) prev.addEventListener(\"click\", function () { go(-1); });\n          if (next) next.addEventListener(\"click\", function () { go(1); });\n          /* Swipe, drag and scroll: every carousel moves by\n             finger, mouse drag, horizontal scroll and arrow keys,\n             not only its prev/next buttons. */\n          stage.setAttribute(\"tabindex\", \"0\");\n          stage.setAttribute(\"data-cycle-index\", \"0\");\n          var dragStartX = null, dragStartY = null, dragged = false;\n          stage.addEventListener(\"pointerdown\", function (e) {\n            if (e.target.closest(\"button\")) return;\n            dragStartX = e.clientX; dragStartY = e.clientY; dragged = false;\n          });\n          stage.addEventListener(\"pointermove\", function (e) {\n            if (dragStartX === null) return;\n            if (Math.abs(e.clientX - dragStartX) > 8) dragged = true;\n          });\n          function endDrag(e) {\n            if (dragStartX === null) return;\n            var dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;\n            dragStartX = null; dragStartY = null;\n            if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);\n          }\n          stage.addEventListener(\"pointerup\", endDrag);\n          stage.addEventListener(\"pointercancel\", function () { dragStartX = null; dragStartY = null; });\n          var wheelLock = 0;\n          stage.addEventListener(\"wheel\", function (e) {\n            var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;\n            if (!delta || Date.now() - wheelLock < 350) return;\n            wheelLock = Date.now();\n            go(delta > 0 ? 1 : -1);\n          }, { passive: true });\n          stage.addEventListener(\"keydown\", function (e) {\n            if (e.key === \"ArrowRight\") { e.preventDefault(); go(1); }\n            if (e.key === \"ArrowLeft\") { e.preventDefault(); go(-1); }\n          });\n          var baseRender = render;\n          render = function () { baseRender(); stage.setAttribute(\"data-cycle-index\", String(index)); };\n          render();\n        });\n        document.querySelectorAll(\"[data-swap]\").forEach(function (stack) {\n          var swapCount = 0;\n          function swap() {\n            var cards = stack.querySelectorAll(\".swap-card\");\n            var front = cards[cards.length - 1];\n            stack.insertBefore(front, cards[0]);\n            swapCount++;\n            stack.setAttribute(\"data-swap-count\", String(swapCount));\n          }\n          stack.setAttribute(\"data-swap-count\", \"0\");\n          var swapStartX = null, swapDragged = false;\n          stack.addEventListener(\"pointerdown\", function (e) { swapStartX = e.clientX; swapDragged = false; });\n          stack.addEventListener(\"pointermove\", function (e) {\n            if (swapStartX !== null && Math.abs(e.clientX - swapStartX) > 8) swapDragged = true;\n          });\n          stack.addEventListener(\"pointerup\", function (e) {\n            if (swapStartX !== null && Math.abs(e.clientX - swapStartX) >= 36) swap();\n            swapStartX = null;\n          });\n          stack.addEventListener(\"click\", function () { if (!swapDragged) swap(); swapDragged = false; });\n        });", "/* Background animations: stir with the cursor */\n        document.querySelectorAll(\"[data-bg-stir]\").forEach(function (stage) {\n          stage.addEventListener(\"pointermove\", function (e) {\n            var r = stage.getBoundingClientRect();\n            stage.style.setProperty(\"--mx\", ((e.clientX - r.left) / r.width * 100) + \"%\");\n            stage.style.setProperty(\"--my\", ((e.clientY - r.top) / r.height * 100) + \"%\");\n          });\n        });", "/* Text animations */\n        function playText(stage) {\n          stage.classList.remove(\"is-playing\");\n          void stage.offsetWidth;\n          stage.classList.add(\"is-playing\");\n        }\n        document.querySelectorAll(\"[data-text-replay]\").forEach(function (stage) {\n          stage.addEventListener(\"click\", function () { playText(stage); });\n          if (\"IntersectionObserver\" in window && !reduceMotion) {\n            var io = new IntersectionObserver(function (entries) {\n              entries.forEach(function (en) { if (en.isIntersecting) { playText(stage); io.disconnect(); } });\n            }, { threshold: 0.4 });\n            io.observe(stage);\n          } else playText(stage);\n        });\n        document.querySelectorAll(\"[data-typing]\").forEach(function (stage) {\n          var out = stage.querySelector(\"[data-typing-text]\");\n          var text = \"I love web development\";\n          var timer = null;\n          function type() {\n            if (reduceMotion) { out.textContent = text; return; }\n            var i = 0; out.textContent = \"\";\n            window.clearInterval(timer);\n            timer = window.setInterval(function () {\n              if (document.hidden) return;\n              i++; out.textContent = text.slice(0, i);\n              if (i >= text.length) window.clearInterval(timer);\n            }, 65);\n          }\n          stage.addEventListener(\"click\", type);\n          if (\"IntersectionObserver\" in window) {\n            var io2 = new IntersectionObserver(function (entries) {\n              entries.forEach(function (en) { if (en.isIntersecting) { type(); io2.disconnect(); } });\n            }, { threshold: 0.4 });\n            io2.observe(stage);\n          } else type();\n        });\n        document.querySelectorAll(\"[data-count-up]\").forEach(function (stage) {\n          var num = stage.querySelector(\"[data-count-num]\");\n          var raf = null;\n          function count() {\n            if (reduceMotion) { num.textContent = \"407\"; return; }\n            var start = null;\n            window.cancelAnimationFrame(raf);\n            function step(ts) {\n              if (!start) start = ts;\n              var p = Math.min(1, (ts - start) / 1600);\n              num.textContent = Math.round(407 * (1 - Math.pow(1 - p, 3)));\n              if (p < 1) raf = window.requestAnimationFrame(step);\n            }\n            raf = window.requestAnimationFrame(step);\n          }\n          stage.addEventListener(\"click\", count);\n          stage.addEventListener(\"mouseenter\", count);\n          if (\"IntersectionObserver\" in window) {\n            var io3 = new IntersectionObserver(function (entries) {\n              entries.forEach(function (en) { if (en.isIntersecting) { count(); io3.disconnect(); } });\n            }, { threshold: 0.4 });\n            io3.observe(stage);\n          }\n        });", "/* Background/text animations only while in view */\n        if (\"IntersectionObserver\" in window) {\n          var animObserver = new IntersectionObserver(function (entries) {\n            entries.forEach(function (en) {\n              en.target.classList.toggle(\"is-inview\", en.isIntersecting && !document.hidden);\n            });\n          }, { threshold: 0.15 });\n          document.querySelectorAll(\".bg-stage, .gradient-text-anim, .blinking-cursor\").forEach(function (el) {\n            animObserver.observe(el);\n          });\n          document.addEventListener(\"visibilitychange\", function () {\n            if (document.hidden) document.querySelectorAll(\".is-inview\").forEach(function (el) { el.classList.remove(\"is-inview\"); });\n          });\n        } else {\n          document.querySelectorAll(\".bg-stage, .gradient-text-anim, .blinking-cursor\").forEach(function (el) { el.classList.add(\"is-inview\"); });\n        }", "/* Slider types */\n        document.querySelectorAll(\"[data-weather-scrub]\").forEach(function (wrap) {\n          var range = wrap.querySelector(\".weather-scrub-range\");\n          var tempEl = wrap.querySelector(\"[data-scrub-temp]\");\n          var timeEl = wrap.querySelector(\"[data-scrub-time]\");\n          var temps = [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17];\n          function sync() {\n            var h = Number(range.value);\n            tempEl.textContent = temps[h] + \"\u00b0\";\n            timeEl.textContent = (h % 12 === 0 ? 12 : h % 12) + \" \" + (h < 12 ? \"AM\" : \"PM\");\n          }\n          range.addEventListener(\"input\", sync); sync();\n        });\n        document.querySelectorAll(\"[data-compare]\").forEach(function (wrap) {\n          var range = wrap.querySelector(\".compare-range\");\n          var before = wrap.querySelector(\"[data-compare-before]\");\n          var line = wrap.querySelector(\"[data-compare-line]\");\n          function sync() {\n            before.style.clipPath = \"inset(0 \" + (100 - Number(range.value)) + \"% 0 0)\";\n            line.style.left = range.value + \"%\";\n          }\n          range.addEventListener(\"input\", sync); sync();\n        });\n        document.querySelectorAll(\".day-slider-demo .day-slider-input\").forEach(function (range) {\n          var label = range.closest(\".day-slider-demo\").querySelector(\"[data-day-label]\");\n          range.addEventListener(\"input\", function () { label.textContent = \"Day \" + range.value; });\n        });", "/* Dashboard specimens */\n        document.querySelectorAll(\"[data-mood-row] .mood-btn\").forEach(function (btn) {\n          btn.addEventListener(\"click\", function () {\n            var was = btn.getAttribute(\"aria-pressed\") === \"true\";\n            btn.parentElement.querySelectorAll(\".mood-btn\").forEach(function (b) { b.setAttribute(\"aria-pressed\", \"false\"); });\n            btn.setAttribute(\"aria-pressed\", was ? \"false\" : \"true\");\n          });\n        });\n        document.querySelectorAll(\"[data-journal-save]\").forEach(function (btn) {\n          btn.addEventListener(\"click\", function () {\n            var saved = btn.parentElement.querySelector(\"[data-journal-saved]\");\n            if (saved) saved.hidden = false;\n          });\n        });\n        document.querySelectorAll(\"[data-train-tiles] .train-tile-head\").forEach(function (head) {\n          head.addEventListener(\"click\", function () {\n            var body = head.parentElement.querySelector(\".train-tile-body\");\n            var open = head.getAttribute(\"aria-expanded\") === \"true\";\n            head.setAttribute(\"aria-expanded\", open ? \"false\" : \"true\");\n            if (body) body.hidden = open;\n          });\n        });\n        document.querySelectorAll(\"[data-note-list] .note-tick\").forEach(function (btn) {\n          btn.addEventListener(\"click\", function () {\n            var on = btn.getAttribute(\"aria-pressed\") === \"true\";\n            btn.setAttribute(\"aria-pressed\", on ? \"false\" : \"true\");\n            var circle = btn.querySelector(\".note-circle\");\n            var item = btn.querySelector(\".note-item\");\n            circle.classList.toggle(\"is-ticked\", !on);\n            circle.textContent = on ? \"\" : \"\u2713\";\n            item.classList.toggle(\"is-ticked\", !on);\n          });\n        });", "/* Travel specimens */\n        document.querySelectorAll(\"[data-globe-chip]\").forEach(function (chip) {\n          chip.setAttribute(\"aria-pressed\", \"false\");\n          chip.addEventListener(\"click\", function () {\n            var on = chip.getAttribute(\"aria-pressed\") === \"true\";\n            chip.parentElement.querySelectorAll(\"[data-globe-chip]\").forEach(function (c) { c.setAttribute(\"aria-pressed\", \"false\"); });\n            chip.setAttribute(\"aria-pressed\", on ? \"false\" : \"true\");\n          });\n        });\n        document.querySelectorAll(\"[data-stamp-book-toggle] button\").forEach(function (btn) {\n          btn.addEventListener(\"click\", function () {\n            var wrap = btn.closest(\".stamp-book-demo\");\n            wrap.querySelectorAll(\"[data-book-mode]\").forEach(function (b) {\n              b.setAttribute(\"aria-pressed\", b === btn ? \"true\" : \"false\");\n            });\n            wrap.querySelector(\"[data-stamp-grid]\").classList.toggle(\"is-year\", btn.getAttribute(\"data-book-mode\") === \"year\");\n          });\n        });\n        document.querySelectorAll(\"[data-flight-flip]\").forEach(function (card) {\n          card.addEventListener(\"click\", function () {\n            var flipped = card.getAttribute(\"aria-pressed\") === \"true\";\n            card.setAttribute(\"aria-pressed\", flipped ? \"false\" : \"true\");\n            card.querySelector(\".flight-front-demo\").hidden = !flipped;\n            card.querySelector(\".flight-back-demo\").hidden = flipped;\n          });\n        });\n        document.querySelectorAll(\"[data-rating]\").forEach(function (group) {\n          var stars = Array.prototype.slice.call(group.querySelectorAll(\"[data-rating-star]\"));\n          var note = group.parentElement.querySelector(\"[data-rating-note]\");\n          var value = 4, peek = null;\n          function render() {\n            stars.forEach(function (s, i) {\n              var n = i + 1;\n              var filled = peek !== null ? n <= peek : n <= value;\n              var svg = s.querySelector(\"svg\");\n              if (svg) {\n                svg.setAttribute(\"fill\", filled ? \"#f5b301\" : \"transparent\");\n                svg.setAttribute(\"stroke\", filled ? \"#f5b301\" : \"#9399c2\");\n              }\n              s.setAttribute(\"aria-checked\", value === n ? \"true\" : \"false\");\n              s.setAttribute(\"aria-label\", value === n ? \"Rated \" + n + \" out of 5, tap again to clear\" : \"Rate \" + n + \" out of 5\");\n              var motion = s.querySelector(\".rating-star-motion\");\n              if (motion) {\n                var inPeek = peek !== null && n <= peek;\n                var distance = peek === null ? 0 : peek - n;\n                var lift = inPeek ? Math.max(2, 8 - distance * 1.4) : 0;\n                var scale = inPeek ? 1.18 - Math.min(distance, 5) * 0.035 : 1;\n                motion.style.transform = \"translateY(\" + (-lift) + \"px) scale(\" + scale + \")\";\n                motion.style.transitionDelay = peek !== null ? ((n - 1) * 14) + \"ms\" : ((5 - n) * 8) + \"ms\";\n              }\n            });\n            if (note) note.textContent = value ? value + \" / 5\" : \"No rating\";\n          }\n          stars.forEach(function (s, i) {\n            s.addEventListener(\"click\", function () { value = value === i + 1 ? 0 : i + 1; peek = null; render(); });\n            s.addEventListener(\"pointerenter\", function () { peek = i + 1; render(); });\n            s.addEventListener(\"focus\", function () { peek = i + 1; render(); });\n          });\n          group.addEventListener(\"pointerleave\", function () { peek = null; render(); });\n          group.addEventListener(\"focusout\", function () { peek = null; render(); });\n          render();\n        });\n      })();\n\n      /* ---------- Time pickers (added 31 Dec 2026) ----------\n         Material Design 3 Expressive scroll time picker and dial\n         time picker, interactive specimens. Scroll: inline\n         looping hour/minute scroll fields, AM/PM period selector,\n         swap to input picker for typing. Dial: tap/drag picks\n         hour then minute, selectors switch editing unit, AM/PM,\n         swap to input and back. Keyboard: scroll fields and dial\n         are spinbutton/slider with arrow keys. Colours follow\n         the header theme via CSS variables. */\n      (function () {\n        function pad2(n) { return (n < 10 ? \"0\" : \"\") + n; }\n\n        function setupTimePicker(root, kind) {\n          if (!root) return;\n          var state = { hour: 7, minute: 0, period: \"AM\", unit: \"hour\" };\n          var periodBtns = root.querySelectorAll(\".time-period-btn\");\n          var inputs = {\n            hour: root.querySelector('[data-input=\"hour\"]'),\n            minute: root.querySelector('[data-input=\"minute\"]')\n          };\n          var scrollMode = root.querySelector(\".time-scroll-mode\");\n          var dialMode = root.querySelector(\".time-dial-mode\");\n          var inputMode = root.querySelector(\".time-input-mode\");\n          var mainMode = scrollMode || dialMode;\n\n          function syncPeriod() {\n            periodBtns.forEach(function (btn) {\n              btn.setAttribute(\"aria-pressed\",\n                btn.getAttribute(\"data-period\") === state.period ? \"true\" : \"false\");\n            });\n          }\n          function syncInputs() {\n            if (inputs.hour) inputs.hour.value = String(state.hour);\n            if (inputs.minute) inputs.minute.value = pad2(state.minute);\n          }\n          periodBtns.forEach(function (btn) {\n            btn.addEventListener(\"click\", function () {\n              state.period = btn.getAttribute(\"data-period\");\n              syncPeriod();\n            });\n          });\n          root.querySelectorAll(\"[data-mode-toggle]\").forEach(function (btn) {\n            btn.addEventListener(\"click\", function () {\n              var toInput = inputMode.hidden;\n              inputMode.hidden = !toInput;\n              mainMode.hidden = toInput;\n              if (toInput) {\n                syncInputs();\n                if (inputs.hour) inputs.hour.focus();\n              } else if (kind === \"scroll\") {\n                centreScrollFields(false);\n              }\n            });\n          });\n          [\"hour\", \"minute\"].forEach(function (unit) {\n            var input = inputs[unit];\n            if (!input) return;\n            input.addEventListener(\"change\", function () {\n              var value = parseInt(input.value, 10);\n              if (isNaN(value)) { syncInputs(); return; }\n              if (unit === \"hour\") {\n                state.hour = Math.min(12, Math.max(1, value));\n              } else {\n                state.minute = Math.min(59, Math.max(0, value));\n              }\n              syncInputs();\n              syncAll();\n            });\n          });\n\n          /* ---- Scroll fields (looping) ---- */\n          var ROW = 56;\n          var scrollFields = {};\n          function buildScrollField(unit, values, format) {\n            var field = root.querySelector('[data-scroll=\"' + unit + '\"]');\n            if (!field) return;\n            var copies = 3;\n            var html = \"\";\n            for (var c = 0; c < copies; c++) {\n              values.forEach(function (v) {\n                html += '<div class=\"time-scroll-row\" data-value=\"' + v + '\">' + format(v) + \"</div>\";\n              });\n            }\n            field.innerHTML = html;\n            scrollFields[unit] = { field: field, values: values, format: format };\n            var settleTimer = null;\n            field.addEventListener(\"scroll\", function () {\n              if (field.dataset.centring === \"1\") return;\n              if (settleTimer) clearTimeout(settleTimer);\n              settleTimer = setTimeout(function () { settleScrollField(unit); }, 90);\n            }, { passive: true });\n            field.addEventListener(\"click\", function (e) {\n              var row = e.target.closest(\".time-scroll-row\");\n              if (!row) return;\n              setUnitValue(unit, parseInt(row.getAttribute(\"data-value\"), 10), true);\n            });\n            field.addEventListener(\"keydown\", function (e) {\n              var delta = 0;\n              if (e.key === \"ArrowDown\") delta = 1;\n              else if (e.key === \"ArrowUp\") delta = -1;\n              else if (e.key === \"PageDown\") delta = 5;\n              else if (e.key === \"PageUp\") delta = -5;\n              else return;\n              e.preventDefault();\n              var list = values;\n              var idx = list.indexOf(state[unit]);\n              var next = list[(idx + delta % list.length + list.length) % list.length];\n              setUnitValue(unit, next, true);\n            });\n          }\n          function centreScrollField(unit, smooth) {\n            var entry = scrollFields[unit];\n            if (!entry) return;\n            var idx = entry.values.indexOf(state[unit]);\n            var target = (entry.values.length + idx) * ROW - ROW;\n            entry.field.dataset.centring = \"1\";\n            entry.field.scrollTo({ top: target, behavior: smooth ? \"smooth\" : \"auto\" });\n            setTimeout(function () { entry.field.dataset.centring = \"\"; }, smooth ? 350 : 50);\n            markSelectedRow(unit);\n          }\n          function centreScrollFields(smooth) {\n            centreScrollField(\"hour\", smooth);\n            centreScrollField(\"minute\", smooth);\n          }\n          function markSelectedRow(unit) {\n            var entry = scrollFields[unit];\n            if (!entry) return;\n            entry.field.querySelectorAll(\".time-scroll-row\").forEach(function (row) {\n              row.classList.toggle(\"is-selected\",\n                parseInt(row.getAttribute(\"data-value\"), 10) === state[unit]);\n            });\n            entry.field.setAttribute(\"aria-valuenow\", String(state[unit]));\n            entry.field.setAttribute(\"aria-valuetext\", entry.format(state[unit]));\n          }\n          function settleScrollField(unit) {\n            var entry = scrollFields[unit];\n            var idx = Math.round((entry.field.scrollTop + ROW) / ROW);\n            var value = entry.values[((idx % entry.values.length) + entry.values.length) % entry.values.length];\n            state[unit] = value;\n            /* Recentre into the middle copy so looping never ends */\n            centreScrollField(unit, false);\n            syncInputs();\n          }\n          function setUnitValue(unit, value, smooth) {\n            state[unit] = value;\n            if (kind === \"scroll\") centreScrollField(unit, smooth);\n            syncInputs();\n            syncAll();\n          }\n\n          /* ---- Clock dial ---- */\n          var dial = root.querySelector(\"[data-dial]\");\n          var selectors = root.querySelectorAll(\".time-selector\");\n          function dialValues() {\n            if (state.unit === \"hour\") return [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];\n            return [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];\n          }\n          function renderDial() {\n            if (!dial) return;\n            var size = dial.clientWidth || 256;\n            var centre = size / 2;\n            var radius = centre - 24;\n            var values = dialValues();\n            var current = state[state.unit];\n            var angle = state.unit === \"hour\"\n              ? (current % 12) * 30\n              : current * 6;\n            var rad = (angle - 90) * Math.PI / 180;\n            var hx = centre + radius * Math.cos(rad);\n            var hy = centre + radius * Math.sin(rad);\n            var html = \"\";\n            values.forEach(function (v, i) {\n              var a = (i * 30 - 90) * Math.PI / 180;\n              var x = centre + radius * Math.cos(a);\n              var y = centre + radius * Math.sin(a);\n              var label = state.unit === \"hour\" ? String(v) : pad2(v);\n              html += '<span class=\"time-dial-number\" style=\"left:' + x + \"px;top:\" + y + 'px\">' + label + \"</span>\";\n            });\n            html += '<span class=\"time-dial-track\" style=\"height:' + radius + \"px;transform:rotate(\" + (angle + 180) + 'deg)\"></span>';\n            html += '<span class=\"time-dial-centre\"></span>';\n            html += '<span class=\"time-dial-handle\" style=\"left:' + hx + \"px;top:\" + hy + 'px\">' +\n              (state.unit === \"hour\" ? String(current) : pad2(current)) + \"</span>\";\n            dial.innerHTML = html;\n            dial.setAttribute(\"aria-label\", state.unit === \"hour\" ? \"Hour\" : \"Minute\");\n            dial.setAttribute(\"aria-valuemin\", state.unit === \"hour\" ? \"1\" : \"0\");\n            dial.setAttribute(\"aria-valuemax\", state.unit === \"hour\" ? \"12\" : \"59\");\n            dial.setAttribute(\"aria-valuenow\", String(current));\n            dial.setAttribute(\"aria-valuetext\",\n              state.unit === \"hour\" ? String(current) : pad2(current));\n            selectors.forEach(function (btn) {\n              var unit = btn.getAttribute(\"data-unit\");\n              btn.setAttribute(\"aria-pressed\", unit === state.unit ? \"true\" : \"false\");\n              btn.textContent = unit === \"hour\" ? String(state.hour) : pad2(state.minute);\n            });\n          }\n          function dialPick(e) {\n            var rect = dial.getBoundingClientRect();\n            var x = e.clientX - rect.left - rect.width / 2;\n            var y = e.clientY - rect.top - rect.height / 2;\n            var angle = Math.atan2(y, x) * 180 / Math.PI + 90;\n            if (angle < 0) angle += 360;\n            if (state.unit === \"hour\") {\n              var hour = Math.round(angle / 30) % 12;\n              state.hour = hour === 0 ? 12 : hour;\n            } else {\n              state.minute = Math.round(angle / 6) % 60;\n            }\n            renderDial();\n            syncInputs();\n          }\n          if (dial) {\n            var dragging = false;\n            dial.addEventListener(\"pointerdown\", function (e) {\n              dragging = true;\n              dial.setPointerCapture(e.pointerId);\n              dialPick(e);\n              e.preventDefault();\n            });\n            dial.addEventListener(\"pointermove\", function (e) {\n              if (dragging) dialPick(e);\n            });\n            dial.addEventListener(\"pointerup\", function () {\n              if (!dragging) return;\n              dragging = false;\n              /* Material behaviour: after picking the hour, the\n                 dial switches to minutes */\n              if (state.unit === \"hour\") {\n                state.unit = \"minute\";\n                renderDial();\n              }\n            });\n            dial.addEventListener(\"keydown\", function (e) {\n              var delta = 0;\n              if (e.key === \"ArrowRight\" || e.key === \"ArrowUp\") delta = 1;\n              else if (e.key === \"ArrowLeft\" || e.key === \"ArrowDown\") delta = -1;\n              else return;\n              e.preventDefault();\n              if (state.unit === \"hour\") {\n                state.hour = ((state.hour - 1 + delta + 12) % 12) + 1;\n              } else {\n                state.minute = (state.minute + delta + 60) % 60;\n              }\n              renderDial();\n              syncInputs();\n            });\n            selectors.forEach(function (btn) {\n              btn.addEventListener(\"click\", function () {\n                state.unit = btn.getAttribute(\"data-unit\");\n                renderDial();\n              });\n            });\n            window.addEventListener(\"resize\", renderDial);\n          }\n\n          function syncAll() {\n            syncPeriod();\n            if (kind === \"dial\") renderDial();\n            if (kind === \"scroll\") {\n              markSelectedRow(\"hour\");\n              markSelectedRow(\"minute\");\n            }\n          }\n\n          if (kind === \"scroll\") {\n            var hours = [];\n            for (var h = 1; h <= 12; h++) hours.push(h);\n            var minutes = [];\n            for (var m = 0; m < 60; m++) minutes.push(m);\n            buildScrollField(\"hour\", hours, function (v) { return String(v); });\n            buildScrollField(\"minute\", minutes, pad2);\n            /* Centre once laid out; also when scrolled into view\n               the field keeps its scroll position */\n            requestAnimationFrame(function () { centreScrollFields(false); });\n          }\n          syncAll();\n          syncInputs();\n        }\n\n        setupTimePicker(document.getElementById(\"scroll-time-picker\"), \"scroll\");\n        setupTimePicker(document.getElementById(\"dial-time-picker\"), \"dial\");\n      })();", "/* Material components: Bottom Sheet, Switch, Checkbox,\n         Slider, Text Field (31 Dec 2026) */\n      (function () {", "/* Switch + Checkbox toggles */\n        document.querySelectorAll(\".m3-switch\").forEach(function (el) {\n          el.addEventListener(\"click\", function () {\n            el.setAttribute(\"aria-checked\",\n              el.getAttribute(\"aria-checked\") === \"true\" ? \"false\" : \"true\");\n          });\n        });\n        document.querySelectorAll(\".m3-check-row\").forEach(function (el) {\n          el.addEventListener(\"click\", function () {\n            el.setAttribute(\"aria-checked\",\n              el.getAttribute(\"aria-checked\") === \"true\" ? \"false\" : \"true\");\n            var svg = el.querySelector(\".m3-check-box svg\");\n            if (svg) svg.innerHTML =\n              '<polyline points=\"20 6 9 17 4 12\"/>';\n          });\n        });", "/* Bottom sheet */\n        var sheet = document.getElementById(\"bottom-sheet\");\n        var scrim = document.getElementById(\"sheet-scrim\");\n        var sheetOpen = document.getElementById(\"sheet-open\");\n        var lastFocus = null;\n        function openSheet() {\n          if (!sheet || !scrim) return;\n          lastFocus = document.activeElement;\n          sheet.hidden = false; scrim.hidden = false;\n          sheet.style.transform = \"\";\n          requestAnimationFrame(function () {\n            sheet.classList.add(\"is-open\");\n            scrim.classList.add(\"is-open\");\n            var first = sheet.querySelector(\".m3-sheet-action\");\n            if (first) first.focus();\n          });\n        }\n        function closeSheet() {\n          if (!sheet || !scrim) return;\n          sheet.classList.remove(\"is-open\");\n          scrim.classList.remove(\"is-open\");\n          sheet.style.transform = \"\";\n          setTimeout(function () {\n            if (!sheet.classList.contains(\"is-open\")) {\n              sheet.hidden = true; scrim.hidden = true;\n            }\n          }, 320);\n          if (lastFocus && lastFocus.focus) lastFocus.focus();\n        }\n        if (sheetOpen) sheetOpen.addEventListener(\"click\", openSheet);\n        if (scrim) scrim.addEventListener(\"click\", closeSheet);\n        if (sheet) {\n          sheet.querySelectorAll(\"[data-sheet-close]\").forEach(function (b) {\n            b.addEventListener(\"click\", closeSheet);\n          });\n          document.addEventListener(\"keydown\", function (e) {\n            if (e.key === \"Escape\" && !sheet.hidden) closeSheet();\n          });\n          /* Drag down to dismiss */\n          var dragZone = document.getElementById(\"sheet-drag\");\n          var dragStartY = null, dragDy = 0;\n          if (dragZone) {\n            dragZone.addEventListener(\"pointerdown\", function (e) {\n              dragStartY = e.clientY; dragDy = 0;\n              dragZone.setPointerCapture(e.pointerId);\n              sheet.style.transition = \"none\";\n            });\n            dragZone.addEventListener(\"pointermove\", function (e) {\n              if (dragStartY === null) return;\n              dragDy = Math.max(0, e.clientY - dragStartY);\n              sheet.style.transform =\n                \"translate(-50%, \" + dragDy + \"px)\";\n            });\n            function endDrag() {\n              if (dragStartY === null) return;\n              sheet.style.transition = \"\";\n              if (dragDy > 90) closeSheet();\n              else sheet.style.transform = \"\";\n              dragStartY = null; dragDy = 0;\n            }\n            dragZone.addEventListener(\"pointerup\", endDrag);\n            dragZone.addEventListener(\"pointercancel\", endDrag);\n          }\n        }", "/* Sliders: single + range */\n        document.querySelectorAll(\".m3-slider\").forEach(function (root) {\n          var min = Number(root.dataset.min || 0);\n          var max = Number(root.dataset.max || 100);\n          var handles = Array.prototype.slice.call(\n            root.querySelectorAll(\".m3-slider-handle\"));\n          var active = root.querySelector(\".m3-slider-active\");\n          var values = handles.map(function (h, i) {\n            return Number(i === 0 ? root.dataset.value\n              : root.dataset.value2);\n          });\n          var block = root.closest(\".m3-slider-block\");\n          function pct(v) { return ((v - min) / (max - min)) * 100; }\n          function render() {\n            handles.forEach(function (h, i) {\n              h.style.left = pct(values[i]) + \"%\";\n              h.setAttribute(\"aria-valuenow\", String(values[i]));\n              var bubble = h.querySelector(\".m3-slider-bubble\");\n              if (bubble) bubble.textContent = String(values[i]);\n            });\n            if (active) {\n              if (handles.length === 1) {\n                active.style.left = \"0%\";\n                active.style.width = pct(values[0]) + \"%\";\n              } else {\n                active.style.left = pct(values[0]) + \"%\";\n                active.style.width =\n                  (pct(values[1]) - pct(values[0])) + \"%\";\n              }\n            }\n            if (block) {\n              var single = block.querySelector(\"[data-slider-value]\");\n              if (single) single.textContent = String(values[0]);\n              var range = block.querySelector(\"[data-range-value]\");\n              if (range) range.textContent =\n                \"$\" + values[0] + \" \u2013 $\" + values[1];\n            }\n          }\n          function setValue(i, v) {\n            v = Math.round(Math.max(min, Math.min(max, v)));\n            if (handles.length === 2) {\n              if (i === 0) v = Math.min(v, values[1]);\n              else v = Math.max(v, values[0]);\n            }\n            values[i] = v;\n            render();\n          }\n          function valueFromEvent(e) {\n            var rect = root.getBoundingClientRect();\n            var ratio = (e.clientX - rect.left) / rect.width;\n            return min + Math.max(0, Math.min(1, ratio)) * (max - min);\n          }\n          function nearestHandle(v) {\n            if (handles.length === 1) return 0;\n            return Math.abs(v - values[0]) <= Math.abs(v - values[1])\n              ? 0 : 1;\n          }\n          var dragIndex = null;\n          root.addEventListener(\"pointerdown\", function (e) {\n            var v = valueFromEvent(e);\n            dragIndex = nearestHandle(v);\n            root.setPointerCapture(e.pointerId);\n            handles[dragIndex].classList.add(\"is-dragging\");\n            setValue(dragIndex, v);\n            e.preventDefault();\n          });\n          root.addEventListener(\"pointermove\", function (e) {\n            if (dragIndex === null) return;\n            setValue(dragIndex, valueFromEvent(e));\n          });\n          function endSlide() {\n            if (dragIndex !== null)\n              handles[dragIndex].classList.remove(\"is-dragging\");\n            dragIndex = null;\n          }\n          root.addEventListener(\"pointerup\", endSlide);\n          root.addEventListener(\"pointercancel\", endSlide);\n          handles.forEach(function (h, i) {\n            h.addEventListener(\"keydown\", function (e) {\n              var step = e.shiftKey ? 10 : 1;\n              if (e.key === \"ArrowRight\" || e.key === \"ArrowUp\") {\n                setValue(i, values[i] + step); e.preventDefault();\n              } else if (e.key === \"ArrowLeft\" || e.key === \"ArrowDown\") {\n                setValue(i, values[i] - step); e.preventDefault();\n              } else if (e.key === \"Home\") {\n                setValue(i, min); e.preventDefault();\n              } else if (e.key === \"End\") {\n                setValue(i, max); e.preventDefault();\n              }\n            });\n          });\n          render();\n        });", "/* Text fields: floating label + email error state */\n        document.querySelectorAll(\".m3-field\").forEach(function (field) {\n          var input = field.querySelector(\".m3-field-input\");\n          if (!input) return;\n          function syncFloat() {\n            field.classList.toggle(\"is-floating\",\n              document.activeElement === input || input.value.length > 0);\n          }\n          input.addEventListener(\"focus\", syncFloat);\n          input.addEventListener(\"blur\", syncFloat);\n          input.addEventListener(\"input\", syncFloat);\n          syncFloat();\n        });\n        var email = document.getElementById(\"field-email\");\n        var emailSupport = document.getElementById(\"field-email-support\");\n        if (email && emailSupport) {\n          var emailField = email.closest(\".m3-field\");\n          function validateEmail() {\n            var v = email.value.trim();\n            var bad = v.length > 0 && v.indexOf(\"@\") === -1;\n            if (emailField) emailField.classList.toggle(\"is-error\", bad);\n            emailSupport.classList.toggle(\"is-error\", bad);\n            emailSupport.textContent = bad\n              ? \"Enter a valid email address\"\n              : \"We only email about your account\";\n            if (bad) email.setAttribute(\"aria-invalid\", \"true\");\n            else email.removeAttribute(\"aria-invalid\");\n          }\n          email.addEventListener(\"blur\", validateEmail);\n          email.addEventListener(\"input\", function () {\n            if (emailField && emailField.classList.contains(\"is-error\"))\n              validateEmail();\n          });\n        }", "/* Browser Window: manual scroll inside, auto-scroll in view\n           after a 2 second hold at the top (portfolio standard),\n           pause on hover or touch, reload restarts. */\n        document.querySelectorAll(\"[data-bw-page]\").forEach(function (page) {\n          var win = page.closest(\".browser-window\");\n          var timer = null, raf = null, start = 0, from = 0, dur = 0, paused = false;\n          function stopAuto() { if (raf) cancelAnimationFrame(raf); raf = null; if (timer) clearTimeout(timer); timer = null; }\n          function step(now) {\n            if (paused) { raf = null; return; }\n            var t = Math.min(1, (now - start) / dur);\n            var ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;\n            page.scrollTop = from + (page.scrollHeight - page.clientHeight - from) * ease;\n            if (t < 1) raf = requestAnimationFrame(step); else raf = null;\n          }\n          function play() {\n            stopAuto();\n            if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n            timer = setTimeout(function () {\n              from = page.scrollTop;\n              var dist = Math.abs(page.scrollHeight - page.clientHeight - from);\n              dur = Math.max(1000, dist / 90 * 1000);\n              start = performance.now();\n              raf = requestAnimationFrame(step);\n            }, 2000);\n          }\n          page.addEventListener(\"pointerdown\", function () { paused = true; stopAuto(); });\n          page.addEventListener(\"wheel\", function () { paused = true; stopAuto(); }, { passive: true });\n          win.addEventListener(\"mouseenter\", function () { paused = true; stopAuto(); });\n          win.addEventListener(\"mouseleave\", function () { paused = false; play(); });\n          var reload = win.querySelector(\"[data-bw-reload]\");\n          if (reload) reload.addEventListener(\"click\", function () {\n            page.scrollTop = 0; paused = false;\n            var loader = win.querySelector(\".bw-loader\");\n            if (loader) { loader.style.animation = \"none\"; void loader.offsetWidth; loader.style.animation = \"\"; }\n            play();\n          });\n          new IntersectionObserver(function (es) {\n            es.forEach(function (e) { if (e.isIntersecting && !paused) play(); else stopAuto(); });\n          }, { threshold: .3 }).observe(win);\n        });\n\n        /* Browser Tab Fan: portfolio tabPose exact. */\n        document.querySelectorAll(\"[data-tab-stack]\").forEach(function (stack) {\n          var items = [\n            [\"Better Connected\", \"linear-gradient(135deg,#BCB9E0,#F1A9C1)\"],\n            [\"Marketing Campaigns\", \"linear-gradient(135deg,#F1A9C1,#FDD982)\"],\n            [\"Articles\", \"linear-gradient(135deg,#BBC8FC,#BCB9E0)\"],\n            [\"Banker\", \"linear-gradient(135deg,#D5DA6D,#BBC8FC)\"],\n            [\"Case Studies\", \"linear-gradient(135deg,#FD9E65,#F1A9C1)\"]\n          ];\n          var active = 0;\n          var dotsWrap = stack.parentElement.querySelector(\"[data-tab-dots]\");\n          function pose(off) {\n            var n = items.length; off = ((off % n) + n) % n; if (off > n / 2) off -= n;\n            var a = Math.abs(off), sgn = Math.sign(off);\n            var k = innerWidth <= 760 ? .18 : innerWidth <= 1180 ? .4 : .45;\n            if (a === 0) return { x: 0, y: 0, r: 0, sc: 1, op: 1, z: 30 };\n            if (a === 1) return { x: sgn * 90 * k, y: 26, r: sgn * 5, sc: .92, op: 1, z: 20 };\n            if (a === 2) return { x: sgn * 160 * k, y: 52, r: sgn * 9, sc: .84, op: .85, z: 10 };\n            return { x: sgn * 220 * k, y: 78, r: sgn * 12, sc: .76, op: 0, z: 0 };\n          }\n          function render() {\n            stack.innerHTML = items.map(function (it, i) {\n              var q = pose(i - active);\n              return '<button type=\"button\" class=\"tab-window' + (i === active ? \" front\" : \"\") + '\" data-i=\"' + i +\n                '\" aria-label=\"' + it[0] + ', bring to front\" style=\"transform:translate(' + q.x + \"px,\" + q.y + \"px) rotate(\" + q.r + \"deg) scale(\" + q.sc + \");opacity:\" + q.op + \";z-index:\" + q.z + \";pointer-events:\" + (q.op ? \"auto\" : \"none\") +\n                '\"><span class=\"tab-bar\"><span class=\"tab-icon\">' + it[0][0] + \"</span>\" + it[0] + '<i aria-hidden=\"true\">&#8599;</i></span><span class=\"ds-tab-body\" style=\"background:' + it[1] + '\"></span></button>';\n            }).join(\"\");\n            stack.querySelectorAll(\".tab-window\").forEach(function (el) {\n              el.addEventListener(\"click\", function () { active = Number(el.getAttribute(\"data-i\")); render(); });\n            });\n            if (dotsWrap) {\n              dotsWrap.innerHTML = items.map(function (it, i) {\n                return '<button type=\"button\" aria-label=\"Show ' + it[0] + '\"' + (i === active ? ' class=\"on\"' : \"\") + \"></button>\";\n              }).join(\"\");\n              dotsWrap.querySelectorAll(\"button\").forEach(function (el, i) {\n                el.addEventListener(\"click\", function () { active = i; render(); });\n              });\n            }\n          }\n          render();\n          addEventListener(\"resize\", render);\n        });"];
+          function cssFor(classes) {
+            var out = [];
+            function walk(rules, media) {
+              for (var i = 0; i < rules.length; i++) {
+                var r = rules[i];
+                if (r.cssRules && r.conditionText !== undefined) { walk(r.cssRules, r.conditionText); continue; }
+                if (!r.selectorText) continue;
+                var hit = classes.some(function (c) { return r.selectorText.indexOf("." + c) !== -1; });
+                if (hit) { var t = r.cssText.replace(/\)(?=[a-z])/g, ") "); out.push(media ? "@media " + media + " { " + t + " }" : t); }
+              }
             }
-            var from = currentPts.map(function (p) { return { x: p.x, y: p.y }; });
-            var start = null;
-            function step(ts) {
-              if (document.hidden || !inView) { draw(target, vals); rafId = null; return; }
-              if (!start) start = ts;
-              var t = Math.min(1, (ts - start) / 450);
-              var e = 1 - Math.pow(1 - t, 3);
-              draw(from.map(function (p, i) {
-                return { x: p.x + (target[i].x - p.x) * e, y: p.y + (target[i].y - p.y) * e };
-              }), vals);
-              rafId = t < 1 ? requestAnimationFrame(step) : null;
+            for (var s = 0; s < document.styleSheets.length; s++) {
+              try { walk(document.styleSheets[s].cssRules, null); } catch (e) { /* cross-origin sheet */ }
             }
-            rafId = requestAnimationFrame(step);
+            return out.join("\n");
           }
-          function render(animate) {
-            var day = DAYS[state.day];
-            document.getElementById("weather-icon").innerHTML = ICONS[day.icon];
-            document.getElementById("weather-temp").textContent = temp(day.now) + "°";
-            document.getElementById("weather-when").textContent = day.label;
-            document.getElementById("weather-condition").textContent = day.condition;
-            document.getElementById("weather-precip").textContent = day.precip + "%";
-            document.getElementById("weather-humidity").textContent = day.humidity + "%";
-            document.getElementById("weather-wind").textContent =
-              windSpeed(day.wind) + (state.unit === "F" ? " mph" : " km/h");
-            chart.setAttribute("aria-label",
-              "Hourly " + state.metric + " curve for " + day.label.split(" ·")[0]);
-            box.querySelectorAll("[data-weather-metric]").forEach(function (btn) {
-              var on = btn.getAttribute("data-weather-metric") === state.metric;
-              btn.classList.toggle("is-selected", on);
-              btn.setAttribute("aria-pressed", on ? "true" : "false");
-            });
-            box.querySelectorAll("[data-weather-unit]").forEach(function (btn) {
-              var on = btn.getAttribute("data-weather-unit") === state.unit;
-              btn.classList.toggle("is-selected", on);
-              btn.setAttribute("aria-pressed", on ? "true" : "false");
-            });
-            daysEl.querySelectorAll(".weather-day").forEach(function (btn, i) {
-              var on = i === state.day;
-              btn.classList.toggle("is-selected", on);
-              btn.setAttribute("aria-pressed", on ? "true" : "false");
-              btn.querySelector(".weather-day-temps").innerHTML =
-                "<b>" + temp(DAYS[i].hi) + "°</b><span>" + temp(DAYS[i].lo) + "°</span>";
-            });
-            renderChart(animate);
+          function jsFor(classes, attrs) {
+            return JS_BLOCKS.filter(function (b) {
+              return classes.some(function (c) { return b.indexOf("." + c) !== -1; }) ||
+                attrs.some(function (a) { return b.indexOf(a) !== -1; });
+            }).join("\n\n");
           }
-          DAYS.forEach(function (day, i) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "weather-day";
-            btn.setAttribute("aria-label",
-              day.label.split(" ·")[0] + ", " + day.condition);
-            btn.innerHTML = '<span class="weather-day-name">' + day.name + "</span>" +
-              '<span class="weather-day-icon" aria-hidden="true">' + ICONS[day.icon] + "</span>" +
-              '<span class="weather-day-temps"></span>';
-            btn.addEventListener("click", function () {
-              if (state.day === i) return;
-              state.day = i;
-              render(true);
+          var seen = new Set();
+          document.querySelectorAll("section h3").forEach(function (h) {
+            if (h.classList.contains("sticky-title")) return;
+            var card = h.closest(".event-card,.btn-card,.tag-card,.search-card,.pattern-card,.grad-card,.bg-card,.dark-theme-card,.rules-card");
+            if (!card || seen.has(card)) return;
+            seen.add(card);
+            var clone = card.cloneNode(true);
+            clone.querySelectorAll("details,.token-label").forEach(function (n) { n.remove(); });
+            var title = clone.querySelector("h3"); if (title) title.remove();
+            var html = clone.innerHTML.trim().replace(/\n\s*\n/g, "\n");
+            var classes = new Set();
+            clone.querySelectorAll("*").forEach(function (n) {
+              (n.className && n.className.baseVal !== undefined ? n.className.baseVal : n.className || "")
+                .toString().split(/\s+/).forEach(function (c) { if (c) classes.add(c); });
             });
-            daysEl.appendChild(btn);
-          });
-          box.querySelectorAll("[data-weather-metric]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              var metric = btn.getAttribute("data-weather-metric");
-              if (state.metric === metric) return;
-              state.metric = metric;
-              render(true);
+            var attrs = [];
+            clone.querySelectorAll("*").forEach(function (n) {
+              for (var i = 0; i < n.attributes.length; i++) {
+                if (n.attributes[i].name.indexOf("data-") === 0) attrs.push(n.attributes[i].name);
+              }
             });
-          });
-          box.querySelectorAll("[data-weather-unit]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              var unit = btn.getAttribute("data-weather-unit");
-              if (state.unit === unit) return;
-              state.unit = unit;
-              render(true);
+            var code = "HTML\n" + html + "\n\nCSS\n" + cssFor(Array.from(classes));
+            var js = jsFor(Array.from(classes), attrs);
+            if (js) code += "\n\nJS\n" + js;
+            var details = document.createElement("details");
+            details.className = "code-details";
+            var summary = document.createElement("summary");
+            var label = document.createElement("span");
+            label.textContent = "Code";
+            var copy = document.createElement("button");
+            copy.type = "button"; copy.className = "code-copy"; copy.textContent = "Copy";
+            copy.setAttribute("aria-label", "Copy " + h.textContent.trim() + " code");
+            copy.addEventListener("click", function (e) {
+              e.preventDefault(); e.stopPropagation();
+              function done() { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1600); }
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(done, function () { fallback(); });
+              } else fallback();
+              function fallback() {
+                var ta = document.createElement("textarea");
+                ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand("copy"); } catch (err) { /* clipboard unavailable */ }
+                ta.remove(); done();
+              }
             });
+            summary.appendChild(label); summary.appendChild(copy);
+            var pre = document.createElement("pre");
+            pre.textContent = code;
+            details.appendChild(summary); details.appendChild(pre);
+            card.appendChild(details);
           });
-          var resizeTimer = null;
-          window.addEventListener("resize", function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(function () { renderChart(false); }, 120);
-          });
-          render(false);
         })();
+
+
+        /* Polaroid Carousel: Memories stacked pile, exact STACK
+           poses, placeholder gradient photos. Drag, tap a
+           peeking frame, dots, arrow keys. */
+        document.querySelectorAll("[data-polaroid-pile]").forEach(function (stage) {
+          var grads = [
+            "linear-gradient(135deg,#EAE2EF,#F1A9C1)",
+            "linear-gradient(135deg,#DAE1FD,#BBC8FC)",
+            "linear-gradient(135deg,#FEEABA,#FD9E65)",
+            "linear-gradient(135deg,#E8EBAF,#D5DA6D)"
+          ];
+          var STACK = [
+            { x: 0, y: 6, rot: 1.6, scale: 1 },
+            { x: -17, y: -8, rot: -4.6, scale: 0.985 },
+            { x: 19, y: -17, rot: 5.8, scale: 0.97 },
+            { x: -4, y: -24, rot: -8, scale: 0.955 }
+          ];
+          var index = 0, n = grads.length;
+          stage.setAttribute("tabindex", "0");
+          stage.innerHTML = '<div class="ds-pile-track">' + grads.map(function (g, i) {
+            return '<button type="button" class="ds-pile-slide" data-i="' + i + '" aria-label="Polaroid ' + (i + 1) + ', bring to top"><span class="carousel-polaroid"><span class="ds-pile-photo" style="background:' + g + '"></span><span class="ds-pile-blank"></span></span></button>';
+          }).join("") + '</div><div class="ds-pile-dots">' + grads.map(function (g, i) {
+            return '<button type="button" class="ds-pile-dot" aria-label="Show Polaroid ' + (i + 1) + '"><span></span></button>';
+          }).join("") + "</div>";
+          function render() {
+            stage.querySelectorAll(".ds-pile-slide").forEach(function (el, i) {
+              var depth = (((i - index) % n) + n) % n;
+              var q = STACK[Math.min(depth, STACK.length - 1)];
+              el.style.transform = "translate(" + q.x + "px," + q.y + "px) rotate(" + q.rot + "deg) scale(" + q.scale + ")";
+              el.style.opacity = depth <= 2 ? 1 : 0;
+              el.style.zIndex = 30 - depth;
+              el.style.pointerEvents = depth <= 2 ? "auto" : "none";
+              el.style.transition = "transform 0.52s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.4s ease";
+              el.setAttribute("aria-hidden", depth !== 0 ? "true" : "false");
+            });
+            stage.querySelectorAll(".ds-pile-dot").forEach(function (el, i) {
+              el.setAttribute("aria-current", i === index ? "true" : "false");
+            });
+            stage.setAttribute("data-pile-index", index);
+          }
+          stage.querySelectorAll(".ds-pile-slide").forEach(function (el, i) {
+            el.addEventListener("click", function () { if (i !== index) { index = i; render(); } });
+          });
+          stage.querySelectorAll(".ds-pile-dot").forEach(function (el, i) {
+            el.addEventListener("click", function () { index = i; render(); });
+          });
+          var startX = null;
+          stage.addEventListener("pointerdown", function (e) { startX = e.clientX; });
+          stage.addEventListener("pointerup", function (e) {
+            if (startX === null) return;
+            var dx = e.clientX - startX; startX = null;
+            if (Math.abs(dx) > 36) { index = (((index + (dx < 0 ? 1 : -1)) % n) + n) % n; render(); }
+          });
+          stage.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowRight") { index = (index + 1) % n; render(); }
+            if (e.key === "ArrowLeft") { index = (((index - 1) % n) + n) % n; render(); }
+          });
+          render();
+        });
+
       })();
 }

@@ -112,6 +112,10 @@ export const componentTokens = [
   ['tag-status', 'pill, Geist Bold 12px, padding 4px 12px, colour is the status'],
   ['tag-info', 'pill, Geist SemiBold 13px, padding 10px 4px, soft colour fill'],
   ['tag-filter', 'selectable pill, Geist SemiBold 14px, padding 14px 6px, selected solid/gradient'],
-  ['tag-widget', 'widget eyebrow chip, pill, tone-tinted background'],
   ['dropdown', 'panel only, dividers, no chevron'],
+  ['sticky-note', 'blue #BBC8FC, NAB grey #D8DBE0, r8, padding 36/20/20, top strip 24px, rotate .3deg'],
+  ['browser-window', 'chrome #EAE2EF / dark #2F3148, r16, address pill, manual scroll, 2s top hold'],
+  ['browser-tab-fan', 'tab windows r16, poses 90/160px, 5/9deg, scale .92/.84'],
+  ['browser-tab-card', 'tab bar 12/16 weight 700, card r16, hook 16px'],
+  ['browser-frame', 'transparent frame, body white r20 padding 36/28, dark #2F3148'],
 ];

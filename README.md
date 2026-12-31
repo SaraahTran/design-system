@@ -63,3 +63,53 @@ npm run build-storybook  # static build
 npx vercel deploy --prod --yes
 node scripts/extract-space.mjs  # re-extract exact space specimens
 ```
+
+## Audit fix (1 Jan 2027)
+
+One Weather only (Dashboard box look, Melbourne header/tabs/curve/day
+squares, one consistent week scale so each day square visibly changes
+the graph; specimen week data, not live). Widget tag removed from
+Tags and tokens. Header matches the space (H1, GitHub tokens link,
+theme squares, background picker, nav pills). Cards specimens full
+width. Carousels swipe/drag/scroll/keys plus prev/next. Search and
+text inputs have no focus outline/box-shadow/border ring, and touch
+search text is 16px scaled to the exact 13px specimen size so pressing
+search does not zoom the page. Viewport toolbar presets: Mobile,
+Tablet, Tablet landscape, Desktop.
+
+Exact from source: colours/gradients/backgrounds/typography tokens,
+Buttons, Search (placeholder/clear #5F6566), Sale/Status/Info/Filter
+tags, Event list, Dropdown, Tabs, Calendar, Material specimens to
+published Material specs, Journal mood faces (Dashboard SVG), Rating
+stars (Travel SVG), day slider (Travel CSS), Glass Card, Gradient
+Border Card, Rectangle/Rounded Menus, Weather header/curve/day-square
+values (Melbourne) in the Dashboard frame.
+
+Cannot be byte-exact here, plainly: Skills Library React Bits/Bencho/
+Mewo/Portfolio/Memories/Restaurants/Travel mini tiles (Carousels, Card
+versions, Background/Text animations, compare slider), Travel globe
+(canvas dotted globe), stamp/trip/flight/daily-log photo specimens
+(sample content, no real photos), Material values Material does not
+publish in text specs (scroll field row height, bottom sheet corner/
+handle size, snackbar padding, removed), dark heading tints beyond
+purple, card shadow token and spacing scale (not specified in the
+specimens, not invented), Weather specimen week data and derived
+precipitation/wind hours.
+
+Storybook chrome differences that remain: Storybook sidebar and top
+toolbar (viewport, theme, dark mode, a11y/designs panels) sit around
+the preview, docs pages add copyable snippet blocks under Buttons/
+Tags, Components are nested stories, and the space moon/sun toggle is
+the Storybook dark-mode toolbar instead of the floating space toggle.
+
+## Audit fix continued (1 Jan 2027)
+
+- Header links in the space and Storybook: Storybook, GitHub tokens, GitHub repo, all labelled.
+- Sticky Note added to Cards full width, exact final portfolio cascade: blue #BBC8FC live fill, grey #D8DBE0 NAB variant. Earlier pastel, orange and peach layers in the portfolio stylesheet are superseded overrides and do not render, so they are not shown as variants.
+- Browser variants inventoried from the portfolio and added to Cards full width: Browser Window (Better Connected, telstra.com.au/connected, manual scroll inside, auto-scroll after a 2 second top hold, pause on hover or touch, reload restarts; the portfolio stylesheet currently overrides auto-scroll off), Browser Tab Fan, Browser Tab Card and Browser Frame. The campaign composite reuses Browser Window beside a phone frame, and the old browser bar/tab styles are unused, so neither is a separate variant. Page and window bodies are specimen content, not screenshots.
+- Polaroid Carousel in Components Carousels, exact Memories stacked pile poses and dots, placeholder gradient photos. Not in Cards.
+- Background Animations and Text Animations are separate sections in the space and separate pages in Storybook.
+- Every component has a collapsed Code dropdown with no arrow and a Copy button on the right of its header; tapping Copy does not expand it. Code is constrained to the card width and wraps inside. HTML is the live specimen markup, CSS is the exact matched rules from the page stylesheet, JS is the exact behaviour block from the page script where the component has one.
+- Spec/details dropdowns removed entirely. Token labels stay.
+- Cannot be exact, plainly: Skills Library and Travel mini tiles, Travel globe, photo specimens with sample content, Material values not published in text specs, dark heading tints beyond purple, card shadow token, spacing scale, Weather specimen week data, browser page content, Polaroid photos and tape image.
+- Remaining Storybook chrome differences: sidebar, top toolbar, viewport/theme/dark-mode/a11y/designs controls, docs snippet blocks under Buttons and Tags, nested Components stories, and the dark-mode toolbar instead of the space floating toggle.

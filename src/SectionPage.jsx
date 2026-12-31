@@ -18,7 +18,6 @@ const tagNotes = {
   'Status tag': { use: 'Service and subscription status, colour is the status.', dos: ['Geist Bold 12px', 'padding 4px 12px'], donts: ['decorative labels'] },
   'Info tag': { use: 'Rating, time, difficulty and price facts on a card.', dos: ['soft colour fill', 'Geist SemiBold 13px'], donts: ['tappable actions'] },
   'Filter tag': { use: 'Selectable filters, one selected state clear.', dos: ['selected solid or gradient fill', 'Geist SemiBold 14px'], donts: ['caps or letter-spacing'] },
-  'Widget tag': { use: 'Eyebrow label in a widget chip.', dos: ['tone-tinted background', 'pill shape'], donts: ['long text'] },
 };
 
 // One flat page per section: whole section, all types on the page,

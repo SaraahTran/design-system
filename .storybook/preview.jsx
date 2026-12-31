@@ -36,6 +36,14 @@ const preview = {
   ],
   parameters: {
     layout: 'fullscreen',
+    viewport: {
+      options: {
+        mobile: { name: 'Mobile', styles: { width: '390px', height: '844px' }, type: 'mobile' },
+        tablet: { name: 'Tablet', styles: { width: '820px', height: '1180px' }, type: 'tablet' },
+        tabletLandscape: { name: 'Tablet landscape', styles: { width: '1180px', height: '820px' }, type: 'tablet' },
+        desktop: { name: 'Desktop', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
+      },
+    },
     docs: { theme: lightTheme },
     a11y: { test: 'todo' },
     darkMode: { current: 'light', light: lightTheme, dark: darkTheme, stylePreview: true },
