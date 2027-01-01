@@ -165,6 +165,9 @@ export const itemTokens = [
   ['dark-palette-wash', 'radial glows rgba(166,136,209,.32), rgba(126,147,224,.32), rgba(241,169,193,.32), rgba(253,217,130,.32), rgba(213,218,109,.32) at the same positions, over linear-gradient(180deg, #252833 0%, #1D2029 55%, #14161D 100%)'],
   ['black', '#1C1F24'],
   ['panel', '#24273A'], ['inner', '#1E2030'], ['raised', '#2F3148'],
+  // Spacing (exact most-used gaps)
+  ['space-4', '4px'], ['space-8', '8px'], ['space-12', '12px'], ['space-16', '16px'],
+  ['space-20', '20px'], ['space-24', '24px'], ['space-32', '32px'], ['space-40', '40px'], ['space-48', '48px'],
   // Typography
   ['type-link', 'Geist 600, 14px, line-height 20px, #1C1F24, inline-flex gap 6px, padding 4px 0'],
   // Patterns
