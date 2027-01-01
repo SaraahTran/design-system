@@ -1,0 +1,8 @@
+.event-card > .weather-scrub,.event-card > .day-slider-demo,
+      .event-card > .journey-slider-demo,.event-card > .compare-slider { margin-top:14px; }
+.weather-scrub,.day-slider-demo,.journey-slider-demo { background:var(--inner);border-radius:16px;padding:16px; }
+.weather-scrub-head { display:flex;justify-content:space-between;align-items:baseline;color:var(--heading); }
+.weather-scrub-head b { font-size:24px; }
+.weather-scrub-head span { font-size:14px;color:var(--muted);font-weight:600; }
+.weather-scrub-range,.day-slider-input,.journey-slider-input { width:100%;margin-top:10px;accent-color:var(--main-dark); }
+.weather-scrub-hours { display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600; }

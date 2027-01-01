@@ -1,0 +1,33 @@
+HTML
+<div class="compare-slider" data-compare="">
+            <div class="compare-after" aria-hidden="true"><span>After</span></div>
+            <div class="compare-before" data-compare-before="" aria-hidden="true"><span>Before</span></div>
+            <span class="compare-line" data-compare-line="" aria-hidden="true"><span class="compare-knob">‹ ›</span></span>
+            <input type="range" class="compare-range" min="0" max="100" value="50" aria-label="Image compare">
+          </div>
+
+CSS
+.event-card > .weather-scrub,.event-card > .day-slider-demo,
+      .event-card > .journey-slider-demo,.event-card > .compare-slider { margin-top:14px; }
+.compare-slider { position:relative;height:180px;border-radius:16px;overflow:hidden;background:var(--inner); }
+.compare-after,.compare-before { position:absolute;inset:0;display:flex;align-items:flex-start;padding:14px;box-sizing:border-box; font-weight:600;color:#1C1F24; }
+.compare-after { background:linear-gradient(150deg,#F7CBD9,#F1A9C1);justify-content:flex-end; }
+.compare-before { background:linear-gradient(150deg,#E8E8EA,#B9B9BE);clip-path:inset(0 50% 0 0); }
+.compare-line { position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff; box-shadow:0 0 12px rgba(20,20,40,.35); }
+.compare-knob { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:999px; background:#fff;color:#1C1F24;display:flex;align-items:center;justify-content:center;font-weight:600; box-shadow:0 6px 18px rgba(20,20,40,.28); }
+.compare-range { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0; }
+
+JS
+/* Code JS for: .compare-range */
+        /* Before / after compare slider */
+        document.querySelectorAll("[data-compare]").forEach(function (wrap) {
+          var range = wrap.querySelector(".compare-range");
+          var before = wrap.querySelector("[data-compare-before]");
+          var line = wrap.querySelector("[data-compare-line]");
+          function sync() {
+            before.style.clipPath = "inset(0 " + (100 - Number(range.value)) + "% 0 0)";
+            line.style.left = range.value + "%";
+          }
+          range.addEventListener("input", sync); sync();
+        });
+

@@ -1,0 +1,12 @@
+HTML
+<div class="journey-slider-demo" data-journey-slider="">
+            <div class="journey-slider-labels"><span>Start</span><span>Meet</span><span>Date</span><span>Now</span></div>
+            <input type="range" class="journey-slider-input" min="0" max="3" step="1" value="1" aria-label="Journey step">
+          </div>
+
+CSS
+.event-card > .weather-scrub,.event-card > .day-slider-demo,
+      .event-card > .journey-slider-demo,.event-card > .compare-slider { margin-top:14px; }
+.weather-scrub,.day-slider-demo,.journey-slider-demo { background:var(--inner);border-radius:16px;padding:16px; }
+.weather-scrub-range,.day-slider-input,.journey-slider-input { width:100%;margin-top:10px;accent-color:var(--main-dark); }
+.journey-slider-labels { display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted); }

@@ -781,13 +781,56 @@
   },
   {
     "section": "components",
-    "title": "Slider",
-    "path": "src/component-code/components/slider",
+    "title": "Material Slider",
+    "path": "src/component-code/components/material-slider",
     "files": [
       "code.txt",
-      "slider.html",
-      "slider.css",
-      "slider.js"
+      "material-slider.html",
+      "material-slider.css",
+      "material-slider.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Weather Scrub Slider",
+    "path": "src/component-code/components/weather-scrub-slider",
+    "files": [
+      "code.txt",
+      "weather-scrub-slider.html",
+      "weather-scrub-slider.css",
+      "weather-scrub-slider.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Day Slider",
+    "path": "src/component-code/components/day-slider",
+    "files": [
+      "code.txt",
+      "day-slider.html",
+      "day-slider.css",
+      "day-slider.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Journey Step Slider",
+    "path": "src/component-code/components/journey-step-slider",
+    "files": [
+      "code.txt",
+      "journey-step-slider.html",
+      "journey-step-slider.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Before / After Compare Slider",
+    "path": "src/component-code/components/before-after-compare-slider",
+    "files": [
+      "code.txt",
+      "before-after-compare-slider.html",
+      "before-after-compare-slider.css",
+      "before-after-compare-slider.js"
     ]
   },
   {

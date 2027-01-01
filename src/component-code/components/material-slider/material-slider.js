@@ -1,33 +1,3 @@
-/* Code JS for: .weather-scrub-range .compare-range .day-slider-input */
-        /* Slider types */
-        document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
-          var range = wrap.querySelector(".weather-scrub-range");
-          var tempEl = wrap.querySelector("[data-scrub-temp]");
-          var timeEl = wrap.querySelector("[data-scrub-time]");
-          var temps = [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17];
-          function sync() {
-            var h = Number(range.value);
-            tempEl.textContent = temps[h] + "°";
-            timeEl.textContent = (h % 12 === 0 ? 12 : h % 12) + " " + (h < 12 ? "AM" : "PM");
-          }
-          range.addEventListener("input", sync); sync();
-        });
-        document.querySelectorAll("[data-compare]").forEach(function (wrap) {
-          var range = wrap.querySelector(".compare-range");
-          var before = wrap.querySelector("[data-compare-before]");
-          var line = wrap.querySelector("[data-compare-line]");
-          function sync() {
-            before.style.clipPath = "inset(0 " + (100 - Number(range.value)) + "% 0 0)";
-            line.style.left = range.value + "%";
-          }
-          range.addEventListener("input", sync); sync();
-        });
-        document.querySelectorAll(".day-slider-demo .day-slider-input").forEach(function (range) {
-          var label = range.closest(".day-slider-demo").querySelector("[data-day-label]");
-          range.addEventListener("input", function () { label.textContent = "Day " + range.value; });
-        });
-
-
 /* Code JS for: .m3-slider */
         /* Sliders: single + range */
         document.querySelectorAll(".m3-slider").forEach(function (root) {

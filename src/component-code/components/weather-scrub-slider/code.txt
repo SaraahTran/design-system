@@ -1,0 +1,33 @@
+HTML
+<div class="weather-scrub" data-weather-scrub="">
+            <div class="weather-scrub-head"><b data-scrub-temp="">24°</b><span data-scrub-time="">12 PM</span></div>
+            <input type="range" class="weather-scrub-range" min="0" max="23" step="1" value="12" aria-label="Weather hour">
+            <div class="weather-scrub-hours" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
+          </div>
+
+CSS
+.event-card > .weather-scrub,.event-card > .day-slider-demo,
+      .event-card > .journey-slider-demo,.event-card > .compare-slider { margin-top:14px; }
+.weather-scrub,.day-slider-demo,.journey-slider-demo { background:var(--inner);border-radius:16px;padding:16px; }
+.weather-scrub-head { display:flex;justify-content:space-between;align-items:baseline;color:var(--heading); }
+.weather-scrub-head b { font-size:24px; }
+.weather-scrub-head span { font-size:14px;color:var(--muted);font-weight:600; }
+.weather-scrub-range,.day-slider-input,.journey-slider-input { width:100%;margin-top:10px;accent-color:var(--main-dark); }
+.weather-scrub-hours { display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600; }
+
+JS
+/* Code JS for: .weather-scrub-range */
+        /* Weather scrub slider */
+        document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
+          var range = wrap.querySelector(".weather-scrub-range");
+          var tempEl = wrap.querySelector("[data-scrub-temp]");
+          var timeEl = wrap.querySelector("[data-scrub-time]");
+          var temps = [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17];
+          function sync() {
+            var h = Number(range.value);
+            tempEl.textContent = temps[h] + "°";
+            timeEl.textContent = (h % 12 === 0 ? 12 : h % 12) + " " + (h < 12 ? "AM" : "PM");
+          }
+          range.addEventListener("input", sync); sync();
+        });
+

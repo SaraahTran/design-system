@@ -1,0 +1,32 @@
+HTML
+<div class="day-slider-demo">
+            <div class="weather-scrub-head"><b data-day-label="">Day 3</b><span>Daily Log</span></div>
+            <input type="range" class="day-slider-input" min="1" max="7" step="1" value="3" aria-label="Trip day">
+          </div>
+
+CSS
+.event-card > .weather-scrub,.event-card > .day-slider-demo,
+      .event-card > .journey-slider-demo,.event-card > .compare-slider { margin-top:14px; }
+.weather-scrub,.day-slider-demo,.journey-slider-demo { background:var(--inner);border-radius:16px;padding:16px; }
+.weather-scrub-head { display:flex;justify-content:space-between;align-items:baseline;color:var(--heading); }
+.weather-scrub-head b { font-size:24px; }
+.weather-scrub-head span { font-size:14px;color:var(--muted);font-weight:600; }
+.weather-scrub-range,.day-slider-input,.journey-slider-input { width:100%;margin-top:10px;accent-color:var(--main-dark); }
+.day-slider-input { -webkit-appearance:none;appearance:none;height:36px;background:transparent;accent-color:auto; }
+.day-slider-input::-webkit-slider-runnable-track { height:6px;border-radius:999px;background:linear-gradient(90deg,#BCB9E0,#9ED0FF); }
+.day-slider-input::-webkit-slider-thumb { -webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:999px; background:#001666;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,22,102,.35); }
+.day-slider-input::-moz-range-track { height:6px;border-radius:999px;background:linear-gradient(90deg,#BCB9E0,#9ED0FF); }
+.day-slider-input::-moz-range-thumb { width:24px;height:24px;border-radius:999px;background:#001666;border:3px solid #fff; box-shadow:0 6px 16px rgba(0,22,102,.35); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .day-slider-input::-webkit-slider-runnable-track { background:linear-gradient(90deg,#303C4F,#6B7DBF); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .day-slider-input::-webkit-slider-thumb { background:#6B7DBF;border-color:#E6E8F5; } }
+:root[data-theme="dark"] .day-slider-input::-webkit-slider-runnable-track { background:linear-gradient(90deg,#303C4F,#6B7DBF); }
+:root[data-theme="dark"] .day-slider-input::-webkit-slider-thumb { background:#6B7DBF;border-color:#E6E8F5; }
+
+JS
+/* Code JS for: .day-slider-input */
+        /* Day slider */
+        document.querySelectorAll(".day-slider-demo .day-slider-input").forEach(function (range) {
+          var label = range.closest(".day-slider-demo").querySelector("[data-day-label]");
+          range.addEventListener("input", function () { label.textContent = "Day " + range.value; });
+        });
+

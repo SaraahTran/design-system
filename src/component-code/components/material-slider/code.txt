@@ -1,6 +1,5 @@
 HTML
-<span class="search-demo-label slider-material-label">Material slider</span>
-          <div class="m3-demo m3-sliders">
+<div class="m3-demo m3-sliders">
             <div class="m3-slider-block">
               <div class="m3-slider-head"><span class="m3-row-label" id="slider-volume-label">Volume</span><span class="m3-slider-value" data-slider-value="">40</span></div>
               <div class="m3-slider" data-slider="single" data-min="0" data-max="100" data-value="40">
@@ -17,37 +16,8 @@ HTML
               </div>
             </div>
           </div>
-            <div class="slider-types">
-              <span class="search-demo-label">Weather scrub slider</span>
-              <div class="weather-scrub" data-weather-scrub="">
-                <div class="weather-scrub-head"><b data-scrub-temp="">24°</b><span data-scrub-time="">12 PM</span></div>
-                <input type="range" class="weather-scrub-range" min="0" max="23" step="1" value="12" aria-label="Weather hour">
-                <div class="weather-scrub-hours" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div>
-              </div>
-              <span class="search-demo-label">Day slider</span>
-              <div class="day-slider-demo">
-                <div class="weather-scrub-head"><b data-day-label="">Day 3</b><span>Daily Log</span></div>
-                <input type="range" class="day-slider-input" min="1" max="7" step="1" value="3" aria-label="Trip day">
-              </div>
-              <span class="search-demo-label">Journey step slider</span>
-              <div class="journey-slider-demo" data-journey-slider="">
-                <div class="journey-slider-labels"><span>Start</span><span>Meet</span><span>Date</span><span>Now</span></div>
-                <input type="range" class="journey-slider-input" min="0" max="3" step="1" value="1" aria-label="Journey step">
-              </div>
-            </div>
-        <span class="search-demo-label">Before / after compare slider</span>
-              <div class="compare-slider" data-compare="">
-                <div class="compare-after" aria-hidden="true"><span>After</span></div>
-                <div class="compare-before" data-compare-before="" aria-hidden="true"><span>Before</span></div>
-                <span class="compare-line" data-compare-line="" aria-hidden="true"><span class="compare-knob">‹ ›</span></span>
-                <input type="range" class="compare-range" min="0" max="100" value="50" aria-label="Image compare">
-              </div>
 
 CSS
-.search-demo-label { display: block; font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin: 0 0 8px; }
-.search-demo-label span { font-weight: 400; color: var(--muted); }
-.tabs-demo-group .search-demo-label { margin: 0; }
-.anim-demo .search-demo-label { margin: 0; }
 .m3-demo { margin-top: 14px; }
 .m3-row-label { font-size: 16px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; }
 .m3-sliders { display: flex; flex-direction: column; gap: 8px; }
@@ -77,63 +47,8 @@ CSS
 @media (prefers-reduced-motion: reduce) { .m3-btn, .m3-switch-track, .m3-switch-handle, .m3-check-box,
         .m3-slider-bubble, .m3-scrim, .m3-sheet,
         .m3-field, .m3-field-label { transition: none; } }
-.slider-types { margin-top:22px;display:flex;flex-direction:column;gap:12px; }
-.slider-material-label { margin-top:14px; }
-.weather-scrub,.day-slider-demo,.journey-slider-demo { background:var(--inner);border-radius:16px;padding:16px; }
-.weather-scrub-head { display:flex;justify-content:space-between;align-items:baseline;color:var(--heading); }
-.weather-scrub-head b { font-size:24px; }
-.weather-scrub-head span { font-size:14px;color:var(--muted);font-weight:600; }
-.weather-scrub-range,.day-slider-input,.journey-slider-input { width:100%;margin-top:10px;accent-color:var(--main-dark); }
-.day-slider-input { -webkit-appearance:none;appearance:none;height:36px;background:transparent;accent-color:auto; }
-.day-slider-input::-webkit-slider-runnable-track { height:6px;border-radius:999px;background:linear-gradient(90deg,#BCB9E0,#9ED0FF); }
-.day-slider-input::-webkit-slider-thumb { -webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:999px; background:#001666;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,22,102,.35); }
-.day-slider-input::-moz-range-track { height:6px;border-radius:999px;background:linear-gradient(90deg,#BCB9E0,#9ED0FF); }
-.day-slider-input::-moz-range-thumb { width:24px;height:24px;border-radius:999px;background:#001666;border:3px solid #fff; box-shadow:0 6px 16px rgba(0,22,102,.35); }
-.weather-scrub-hours { display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600; }
-.compare-slider { position:relative;height:180px;border-radius:16px;overflow:hidden;background:var(--inner); }
-.compare-after,.compare-before { position:absolute;inset:0;display:flex;align-items:flex-start;padding:14px;box-sizing:border-box; font-weight:600;color:#1C1F24; }
-.compare-after { background:linear-gradient(150deg,#F7CBD9,#F1A9C1);justify-content:flex-end; }
-.compare-before { background:linear-gradient(150deg,#E8E8EA,#B9B9BE);clip-path:inset(0 50% 0 0); }
-.compare-line { position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff; box-shadow:0 0 12px rgba(20,20,40,.35); }
-.compare-knob { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:999px; background:#fff;color:#1C1F24;display:flex;align-items:center;justify-content:center;font-weight:600; box-shadow:0 6px 18px rgba(20,20,40,.28); }
-.compare-range { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0; }
-.journey-slider-labels { display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .day-slider-input::-webkit-slider-runnable-track { background:linear-gradient(90deg,#303C4F,#6B7DBF); } }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .day-slider-input::-webkit-slider-thumb { background:#6B7DBF;border-color:#E6E8F5; } }
-:root[data-theme="dark"] .day-slider-input::-webkit-slider-runnable-track { background:linear-gradient(90deg,#303C4F,#6B7DBF); }
-:root[data-theme="dark"] .day-slider-input::-webkit-slider-thumb { background:#6B7DBF;border-color:#E6E8F5; }
 
 JS
-/* Code JS for: .weather-scrub-range .compare-range .day-slider-input */
-        /* Slider types */
-        document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
-          var range = wrap.querySelector(".weather-scrub-range");
-          var tempEl = wrap.querySelector("[data-scrub-temp]");
-          var timeEl = wrap.querySelector("[data-scrub-time]");
-          var temps = [17,16,16,17,19,21,23,25,27,28,29,29,28,27,26,24,22,21,20,19,18,18,17,17];
-          function sync() {
-            var h = Number(range.value);
-            tempEl.textContent = temps[h] + "°";
-            timeEl.textContent = (h % 12 === 0 ? 12 : h % 12) + " " + (h < 12 ? "AM" : "PM");
-          }
-          range.addEventListener("input", sync); sync();
-        });
-        document.querySelectorAll("[data-compare]").forEach(function (wrap) {
-          var range = wrap.querySelector(".compare-range");
-          var before = wrap.querySelector("[data-compare-before]");
-          var line = wrap.querySelector("[data-compare-line]");
-          function sync() {
-            before.style.clipPath = "inset(0 " + (100 - Number(range.value)) + "% 0 0)";
-            line.style.left = range.value + "%";
-          }
-          range.addEventListener("input", sync); sync();
-        });
-        document.querySelectorAll(".day-slider-demo .day-slider-input").forEach(function (range) {
-          var label = range.closest(".day-slider-demo").querySelector("[data-day-label]");
-          range.addEventListener("input", function () { label.textContent = "Day " + range.value; });
-        });
-
-
 /* Code JS for: .m3-slider */
         /* Sliders: single + range */
         document.querySelectorAll(".m3-slider").forEach(function (root) {
