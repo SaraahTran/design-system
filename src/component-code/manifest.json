@@ -631,6 +631,18 @@
   },
   {
     "section": "components",
+    "title": "Select Dropdown",
+    "path": "src/component-code/components/select-dropdown",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "select-dropdown.html",
+      "select-dropdown.css",
+      "select-dropdown.js"
+    ]
+  },
+  {
+    "section": "components",
     "title": "Calendar",
     "path": "src/component-code/components/calendar",
     "files": [

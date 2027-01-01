@@ -1,0 +1,188 @@
+Tokens
+:root { --motion-dropdown-duration: 300ms; --motion-dropdown-easing: cubic-bezier(.22,1,.36,1); --radius-squarish: 12px; }
+
+HTML
+<div class="select-dropdown-demo">
+            <div class="select-dropdown is-open">
+              <span class="select-dropdown-label" id="select-dropdown-label">What city do you live in?</span>
+              <div class="select-dropdown-field">
+                <button type="button" class="select-dropdown-trigger" id="select-dropdown-trigger" aria-haspopup="listbox" aria-expanded="true" aria-controls="select-dropdown-panel" aria-labelledby="select-dropdown-label select-dropdown-value" aria-activedescendant="select-dropdown-option-adelaide">
+                  <span class="select-dropdown-value is-placeholder" id="select-dropdown-value">Select a city</span>
+                  <svg class="select-dropdown-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <button type="button" class="select-dropdown-clear" aria-label="Clear selection" hidden="">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+              </div>
+              <div class="select-dropdown-panel" id="select-dropdown-panel" role="listbox" aria-labelledby="select-dropdown-label">
+                <div class="select-dropdown-options">
+                  <button type="button" class="select-dropdown-option is-active" id="select-dropdown-option-adelaide" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Adelaide</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-brisbane" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Brisbane</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-canberra" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Canberra</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-darwin" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Darwin</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-hobart" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Hobart</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-melbourne" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Melbourne</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-perth" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Perth</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button type="button" class="select-dropdown-option" id="select-dropdown-option-sydney" role="option" aria-selected="false" tabindex="-1"><span class="select-dropdown-option-text">Sydney</span><svg class="select-dropdown-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+CSS
+.select-dropdown-demo { background: var(--inner); border: none; border-radius: 16px; padding: 16px; }
+.select-dropdown { --select-accent: var(--main-search-icon); --select-surface: var(--card); --select-highlight: color-mix(in srgb, var(--main-light) 55%, #FFFFFF); max-width: 640px; margin: 0 auto; font-family: "PP Neue Montreal", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .select-dropdown { --select-accent: var(--main-dark-accent); --select-highlight: color-mix(in srgb, var(--main-dark-accent) 20%, #24273A); } }
+:root[data-theme="dark"] .select-dropdown { --select-accent: var(--main-dark-accent); --select-highlight: color-mix(in srgb, var(--main-dark-accent) 20%, #24273A); }
+.select-dropdown-label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--heading); }
+.select-dropdown-field { position: relative; }
+.select-dropdown-trigger { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px; background: var(--select-surface); border: 2px solid var(--frame); border-radius: var(--radius-squarish); font: inherit; font-size: 16px; font-weight: 400; line-height: 1.375; letter-spacing: -0.01em; color: var(--body-text); text-align: left; cursor: pointer; transition: border-color var(--motion-dropdown-duration) var(--motion-dropdown-easing); }
+.select-dropdown.has-value .select-dropdown-trigger { padding-right: 16px; }
+.select-dropdown.has-value .select-dropdown-value { padding-right: 40px; }
+.select-dropdown.is-open .select-dropdown-trigger,
+      .select-dropdown-trigger:focus-visible { border-color: var(--select-accent); }
+.select-dropdown-trigger:focus-visible { outline: 3px solid var(--select-accent); outline-offset: 2px; }
+.select-dropdown-value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.select-dropdown-value.is-placeholder { color: color-mix(in srgb, var(--body-text) 55%, transparent); }
+.select-dropdown-arrow { flex: none; margin-left: auto; color: var(--heading); transition: transform var(--motion-dropdown-duration) var(--motion-dropdown-easing); }
+.select-dropdown.is-open .select-dropdown-arrow { transform: rotate(180deg); }
+.select-dropdown-clear { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: transparent; border: 0; border-radius: 999px; color: var(--heading); cursor: pointer; }
+.select-dropdown-clear[hidden] { display: none; }
+.select-dropdown-clear:hover { background: var(--select-highlight); }
+.select-dropdown-clear:focus-visible { outline: 3px solid var(--select-accent); outline-offset: 2px; }
+.select-dropdown-panel { margin-top: 8px; background: var(--select-surface); border: 1px solid var(--divider); border-radius: var(--radius-squarish); box-shadow: var(--shadow); overflow: hidden; }
+.select-dropdown-panel[hidden] { display: none; }
+.select-dropdown-options { max-height: 240px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.select-dropdown-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px 16px 12px 20px; background: transparent; border: 0; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.375; letter-spacing: -0.01em; color: var(--body-text); text-align: left; cursor: pointer; }
+.select-dropdown-option + .select-dropdown-option { border-top: 1px solid var(--divider); }
+.select-dropdown-option-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.select-dropdown-option.is-active,
+      .select-dropdown-option[aria-selected="true"] { background: var(--select-highlight); box-shadow: inset 3px 0 0 var(--select-accent); }
+.select-dropdown-option[aria-selected="true"] { font-weight: 600; }
+.select-dropdown-check { flex: none; color: var(--select-accent); opacity: 0; }
+.select-dropdown-option[aria-selected="true"] .select-dropdown-check { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .select-dropdown-trigger, .select-dropdown-arrow { transition: none; } }
+.tabs-pane.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+.m3-scrim.is-open { opacity: 1; }
+.m3-sheet.is-open { transform: translate(-50%, 0); }
+.cal-day-detail.is-open { grid-template-rows:1fr; opacity:1; visibility:visible; transition:grid-template-rows 340ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,visibility 0s; }
+.cycle-dots span.is-active { width:22px;background:#BCB9E0; }
+
+JS
+      /* ---------- Select Dropdown specimen ---------- (Sarah, 1 Jan 2027)
+         The selecting kind: tap the trigger to open the panel,
+         tap an option to select it (the trigger shows it, the
+         option keeps its highlight, left bar and tick, and a
+         clear x appears in the trigger to remove it). Arrow
+         keys move the highlight, Enter/Space selects, Escape
+         closes, tapping outside closes. The panel rolls on
+         the dropdown motion token read live, reduced motion
+         keeps the instant toggle. */
+      document.querySelectorAll(".select-dropdown").forEach(function (root) {
+        var trigger = root.querySelector(".select-dropdown-trigger");
+        var panel = root.querySelector(".select-dropdown-panel");
+        var value = root.querySelector(".select-dropdown-value");
+        var clearBtn = root.querySelector(".select-dropdown-clear");
+        var options = Array.prototype.slice.call(
+          root.querySelectorAll(".select-dropdown-option"));
+        if (!trigger || !panel || !value || !options.length) return;
+        var placeholder = value.textContent;
+        /* The specimen starts open to show the panel; only a
+           panel the person opened themselves closes on an
+           outside tap, so navigating here never hides it. */
+        var interacted = false;
+        var activeIndex = 0;
+        options.forEach(function (option, i) {
+          if (option.classList.contains("is-active")) activeIndex = i;
+        });
+        function setActive(index, scroll) {
+          activeIndex = Math.max(0, Math.min(options.length - 1, index));
+          options.forEach(function (option, i) {
+            option.classList.toggle("is-active", i === activeIndex);
+          });
+          trigger.setAttribute("aria-activedescendant", options[activeIndex].id);
+          if (scroll) options[activeIndex].scrollIntoView({ block: "nearest" });
+        }
+        function roll(open) {
+          var reduce = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduce || !panel.animate) { panel.hidden = !open; return; }
+          if (open) panel.hidden = false;
+          var style = getComputedStyle(document.documentElement);
+          var duration = parseFloat(
+            style.getPropertyValue("--motion-dropdown-duration")) || 300;
+          var easing = style.getPropertyValue("--motion-dropdown-easing").trim() ||
+            "cubic-bezier(.22,1,.36,1)";
+          var from = open ? 0 : panel.scrollHeight;
+          var to = open ? panel.scrollHeight : 0;
+          var anim = panel.animate(
+            [{ height: from + "px", opacity: open ? 0 : 1 },
+             { height: to + "px", opacity: open ? 1 : 0 }],
+            { duration: duration, easing: easing }
+          );
+          anim.onfinish = anim.oncancel = function () {
+            if (!open) panel.hidden = true;
+          };
+        }
+        function setOpen(open) {
+          root.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) setActive(activeIndex, true);
+          roll(open);
+        }
+        function isOpen() { return root.classList.contains("is-open"); }
+        function select(option) {
+          options.forEach(function (other) {
+            other.setAttribute("aria-selected", other === option ? "true" : "false");
+          });
+          value.textContent = option.querySelector(
+            ".select-dropdown-option-text").textContent;
+          value.classList.remove("is-placeholder");
+          root.classList.add("has-value");
+          if (clearBtn) clearBtn.hidden = false;
+          setActive(options.indexOf(option), false);
+          setOpen(false);
+          trigger.focus();
+        }
+        trigger.addEventListener("click", function () {
+          interacted = true; setOpen(!isOpen());
+        });
+        options.forEach(function (option, i) {
+          option.addEventListener("click", function () { select(option); });
+          option.addEventListener("pointerenter", function () { setActive(i, false); });
+        });
+        if (clearBtn) clearBtn.addEventListener("click", function () {
+          options.forEach(function (option) {
+            option.setAttribute("aria-selected", "false");
+          });
+          value.textContent = placeholder;
+          value.classList.add("is-placeholder");
+          root.classList.remove("has-value");
+          clearBtn.hidden = true;
+          setActive(0, false);
+          trigger.focus();
+        });
+        root.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!isOpen()) { interacted = true; setOpen(true); return; }
+            setActive(activeIndex + (e.key === "ArrowDown" ? 1 : -1), true);
+          } else if (e.key === "Home" && isOpen()) {
+            e.preventDefault(); setActive(0, true);
+          } else if (e.key === "End" && isOpen()) {
+            e.preventDefault(); setActive(options.length - 1, true);
+          } else if ((e.key === "Enter" || e.key === " ") && isOpen() &&
+                     document.activeElement === trigger) {
+            e.preventDefault(); select(options[activeIndex]);
+          } else if (e.key === "Escape" && isOpen()) {
+            e.preventDefault(); setOpen(false); trigger.focus();
+          } else if (e.key === "Tab" && isOpen()) {
+            setOpen(false);
+          }
+        });
+        document.addEventListener("click", function (e) {
+          if (interacted && isOpen() && !root.contains(e.target)) setOpen(false);
+        });
+      });
+
+

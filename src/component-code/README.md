@@ -12,9 +12,10 @@ rebuilding it from specs (approved by Sarah, 1 Jan 2027).
   `<component>.css`, `<component>.js` (only the parts that
   component has), plus `tokens.css` where the dropdown carries
   token definitions (Typography, Dropdown motion,
-  Gradient/Solid Outline and Squarish radius).
+  Select Dropdown motion/radius, Gradient/Solid Outline
+  and Squarish radius).
 - `manifest.json` indexes every component: section, title,
-  path and files. 131 components across 16 sections at this
+  path and files. 132 components across 16 sections at this
   sync (1 Jan 2027).
 
 Tokens live in [`../tokens.js`](../tokens.js) (single source;

@@ -163,6 +163,7 @@ export const componentTokens = [
   ['tag-info', 'pill, PP Neue Montreal 600 13px, padding 10px 4px, soft colour fill'],
   ['tag-filter', 'selectable pill, PP Neue Montreal 600 14px, padding 14px 6px, selected solid/gradient'],
   ['dropdown', 'panel only, dividers, no chevron, drops down on motion-dropdown-duration 300ms / motion-dropdown-easing cubic-bezier(.22,1,.36,1)'],
+  ['select-dropdown', 'label above, full-width squarish trigger radius-squarish 12px min-height 52px padding 12px 16px, PP Neue Montreal 400 16px, down arrow right, panel radius-squarish, options min-height 48px with dividers scrolling past five rows (max-height 240px), first/selected option light theme highlight with 3px left accent bar, selected tick + SemiBold 600, clear x in trigger, opens/closes on motion-dropdown-duration 300ms / motion-dropdown-easing cubic-bezier(.22,1,.36,1)'],
   ['button-gradient-outline', 'transparent, no fill, 4px family gradient outline only (masked ring), radius-pill, height 60px, padding 0 16px, PP Neue Montreal 600 15px'],
   ['button-solid-outline', 'transparent, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, min-height 48px, padding 10px 22px, PP Neue Montreal 600 14.5px, selected solid fill, toggle one selected'],
   ['button-squarish', 'Pill Menu squarish shape, container radius-squarish-container 16px / buttons radius-squarish 12px, centred, transparent 3px solid theme outline, min-height 44px, padding 8px 20px, PP Neue Montreal 600 14.5px, selected solid fill'],

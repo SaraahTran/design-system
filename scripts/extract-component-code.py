@@ -271,10 +271,15 @@ for h in query(ROOT, "section h2.item-title"):
     js = js_for(classes, attrs)
     if js: code += "\n\nJS\n" + js
     # Dropdown motion token in Code (pageScript): the Dropdown
-    # specimen drops down on --motion-dropdown-duration/-easing.
-    if query(clone, ".dropdown-specimen"):
-        motion_tokens = root_tokens_for(
-            ["--motion-dropdown-duration", "--motion-dropdown-easing"])
+    # and Select Dropdown specimens drop down on
+    # --motion-dropdown-duration/-easing; Select Dropdown also
+    # carries --radius-squarish for its trigger and panel.
+    if query(clone, ".dropdown-specimen,.select-dropdown"):
+        token_names = ["--motion-dropdown-duration",
+                       "--motion-dropdown-easing"]
+        if query(clone, ".select-dropdown"):
+            token_names.append("--radius-squarish")
+        motion_tokens = root_tokens_for(token_names)
         if motion_tokens: code = "Tokens\n" + motion_tokens + "\n\n" + code
     # Radius tokens in Code (pageScript): Gradient/Solid Outline
     # Buttons use radius-pill, Squarish the squarish pair.
