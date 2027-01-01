@@ -155,10 +155,15 @@ export const itemTokens = [
   ['gradient-dark-red', 'linear-gradient(180deg, #7A3538, #532F39 55%, #171A2B)'],
   ['gradient-dark-beige', 'linear-gradient(180deg, #6B563E, #4B413C 55%, #171A2B)'],
   ['gradient-dark-white-black', 'solid #101216'],
-  // Backgrounds
+  // Backgrounds (order: Solid, Theme gradient, Light/Dark gradient,
+  // Palette wash, Lavender-white, Light cool grey, White/Black)
+  ['solid', 'theme light in light mode (purple-light #EAE2EF), deep base #171A2B in dark mode (white and black #101216)'],
+  ['theme-gradient', 'light: linear-gradient(165deg, theme-light 0%, theme-medium 52%, theme-dark 100%) (purple #EAE2EF, #D3CEE8, #BCB9E0); dark: radial glows of theme dark-accent/heading/medium over linear-gradient(180deg, dark-frame 0%, color-mix(dark-frame 55%, #24273A) 55%, dark-deep 100%)'],
+  ['light-gradient', 'linear-gradient(180deg, theme-light, lavender-white #F6F6FB, white #FFFFFF) (purple-light #EAE2EF default)'],
+  ['dark-gradient', 'linear-gradient(180deg, deep, color-mix(deep 55%, #24273A) 55%, #171A2B), tinted by the theme colour'],
   ['palette-wash', 'radial glows rgba(188,185,224,0.55) 8% 0%, rgba(187,200,252,0.6) 96% 6%, rgba(241,169,193,0.38) 88% 58%, rgba(253,217,130,0.4) 4% 68%, rgba(213,218,109,0.32) 55% 100%, over linear-gradient(180deg, #dbdbd3 0%, #f4f4f1 45%, #ffffff 100%)'],
   ['dark-palette-wash', 'radial glows rgba(166,136,209,.32), rgba(126,147,224,.32), rgba(241,169,193,.32), rgba(253,217,130,.32), rgba(213,218,109,.32) at the same positions, over linear-gradient(180deg, #252833 0%, #1D2029 55%, #14161D 100%)'],
-  ['solid', 'theme light in light mode (purple-light #EAE2EF), deep base #171A2B in dark mode (white and black #101216)'],
+  ['black', '#1C1F24'],
   ['panel', '#24273A'], ['inner', '#1E2030'], ['raised', '#2F3148'],
   // Typography
   ['type-link', 'Geist 600, 14px, line-height 20px, #1C1F24, inline-flex gap 6px, padding 4px 0'],
