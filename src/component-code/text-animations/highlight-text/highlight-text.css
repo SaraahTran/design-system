@@ -5,7 +5,7 @@ button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color
 .version-tile figcaption b { display:block; font-size:16px; font-weight:600; color:var(--heading); }
 .text-stage { flex-direction:column;gap:18px;padding:20px;text-align:center; }
 .ph-line { display:block;font-size:26px;font-weight:600;letter-spacing:-0.03em;line-height:1.35;color:var(--heading); }
-.ph-mark { position:relative;display:inline-block;padding:0 .18em;white-space:nowrap;z-index:0; }
+.ph-mark { position:relative;display:inline-block;padding:0 .18em;white-space:nowrap;z-index:0;color:#1C1F24; }
 .ph-mark::before { content:"";position:absolute;left:0;right:0;top:12%;bottom:6%;border-radius:4px; background:var(--hl);z-index:-1;transform:scaleX(0);transform-origin:left; }
 .is-playing .ph-mark::before { animation:ph-swipe .7s cubic-bezier(.22,1,.36,1) forwards; }
 .is-playing .ph-mark--d1::before { animation-delay:.25s; }
