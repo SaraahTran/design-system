@@ -29,3 +29,4 @@
 .weather-specimen-demo .dropdown-value { display:block;text-align:right;font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:15px;font-weight:400;line-height:1.375;letter-spacing:-0.01em;color:var(--subheading);margin:0 }
 .weather-specimen-demo h3 { margin: 0; }
 .weather-specimen-demo { max-width: 430px; margin-inline: auto; overflow: hidden; border-radius: 24px; }
+@keyframes weather-chart-fade {from{opacity:.25}to{opacity:1}}

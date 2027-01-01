@@ -12,11 +12,14 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
         .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
 .tag-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .tag-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
-.filter-tag { display: inline-flex; align-items: center; background: #EFF6D2; color: #1C1F24; border: none; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+.filter-tag { display: inline-flex; align-items: center; background: #EFF6D2; color: #1C1F24; border: none; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform var(--motion-press-duration) var(--motion-press-easing); }
+.filter-tag:active { transform: scale(.97); }
 .filter-tag--white { background: #FFFFFF; }
 .filter-tag.is-selected { background: #A9B73C; color: #FFFFFF; }
 .filter-tag--gradient.is-selected { background: linear-gradient(165deg, #A9B73C 0%, #D5DA6D 55%, #E6EBAC 100%); color: #1C1F24; }
 .filter-tag:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tab, .tab-gradient, .filter-tag { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tab:active, .tab-gradient:active, .filter-tag:active { transform: none; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .filter-tag:not(.is-selected) { background: rgba(23,26,43,.55); color: #FFFFFF; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .filter-tag:focus-visible { outline-color: var(--main-dark-focus); } }
 :root[data-theme="dark"] .filter-tag:not(.is-selected) { background: rgba(23,26,43,.55); color: #FFFFFF; }
@@ -35,6 +38,7 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
 .btn-spec, .tag-spec { margin-top: 12px; }
 .time-scroll-row.is-selected { font-size: 40px; font-weight: 600; opacity: 1; }
 .cal-day.is-selected { background:var(--raised); box-shadow:inset 0 0 0 2px var(--heading); }
+.mini-pin.is-selected { transform:scale(1.57);z-index:5; filter:drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 6px #7E6FD0) drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
 .my-weather-tab.is-selected { color:var(--heading);font-weight:600; }
 .my-weather-tab[data-my-metric="temperature"].is-selected { border-bottom-color:#F0C040; }
 .my-weather-tab[data-my-metric="precipitation"].is-selected { border-bottom-color:#7E93E0; }

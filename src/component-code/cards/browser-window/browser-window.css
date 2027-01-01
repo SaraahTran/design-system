@@ -45,3 +45,4 @@ button.bw-btn:hover { background:rgba(255,255,255,.65) }
 #cards .resource-card,
 #cards .dark-panel,
 #cards .scroll-media.browser-window { margin-inline: auto; }
+@keyframes bwLoad {from{transform:scaleX(0);opacity:1}to{transform:scaleX(1);opacity:0}}

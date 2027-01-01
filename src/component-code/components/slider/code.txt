@@ -104,7 +104,8 @@ CSS
 :root[data-theme="dark"] .day-slider-input::-webkit-slider-thumb { background:#6B7DBF;border-color:#E6E8F5; }
 
 JS
-/* Slider types */
+/* Code JS for: .weather-scrub-range .compare-range .day-slider-input */
+        /* Slider types */
         document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
           var range = wrap.querySelector(".weather-scrub-range");
           var tempEl = wrap.querySelector("[data-scrub-temp]");
@@ -132,7 +133,9 @@ JS
           range.addEventListener("input", function () { label.textContent = "Day " + range.value; });
         });
 
-/* Sliders: single + range */
+
+/* Code JS for: .m3-slider */
+        /* Sliders: single + range */
         document.querySelectorAll(".m3-slider").forEach(function (root) {
           var min = Number(root.dataset.min || 0);
           var max = Number(root.dataset.max || 100);
@@ -225,3 +228,4 @@ JS
           });
           render();
         });
+

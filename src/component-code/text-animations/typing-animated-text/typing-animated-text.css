@@ -37,3 +37,4 @@ button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color
 .type-box > .code-details { margin-top: auto; padding-top: 14px; }
 @media (max-width: 899px) { .pattern-card, .btn-card, .tag-card, .search-card, .event-card,
   .grad-card, .bg-card, .dark-theme-card, .version-tile, .type-box { padding: 14px; } }
+@keyframes cursor-blink {0%,100%{opacity:1;}50%{opacity:0;}}

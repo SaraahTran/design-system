@@ -56,171 +56,43 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
 .btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
 @media (min-width: 900px) { .search-demo, .anim-demo { max-width: 820px; margin-inline: auto; } }
 .btn-purple, .btn-light-purple, .btn-grey-outline { max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+@keyframes anim-rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 JS
-/* ResizeObserver alone tracks the group (window resize
-           included); a second window listener only duplicated
-           the same layout reads on every resize frame */
-        if (window.ResizeObserver) new ResizeObserver(placeIndicator).observe(group);
-        else window.addEventListener("resize", placeIndicator);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIndicator);
-        tabs.forEach(function (tab, index) {
-          tab.addEventListener("click", function () {
-            var previous = group.querySelector('button[aria-selected="true"]');
-            if (previous === tab) return;
-            var previousIndex = tabs.indexOf(previous);
-            tabs.forEach(function (other) {
-              other.setAttribute("aria-selected", other === tab ? "true" : "false");
-            });
-            placeIndicator();
-            /* Pane crossfade, only for groups whose tabs name a pane */
-            if (!tab.getAttribute("data-pane")) return;
-            var movingRight = index > previousIndex;
-            document.querySelectorAll("[data-pane-panel]").forEach(function (pane) {
-              pane.classList.remove("tab-pane-in-right", "tab-pane-in-left",
-                "tab-pane-out-left", "tab-pane-out-right", "is-leaving");
-              if (pane.getAttribute("data-pane-panel") === tab.getAttribute("data-pane")) {
-                pane.classList.add("is-active", movingRight ? "tab-pane-in-right" : "tab-pane-in-left");
-                pane.removeAttribute("aria-hidden");
-              } else if (pane.classList.contains("is-active")) {
-                pane.classList.remove("is-active");
-                pane.classList.add("is-leaving", movingRight ? "tab-pane-out-left" : "tab-pane-out-right");
-                pane.setAttribute("aria-hidden", "true");
-                window.setTimeout(function () {
-                  pane.classList.remove("is-leaving", "tab-pane-out-left", "tab-pane-out-right");
-                }, 360);
-              }
-            });
-          });
-        });
+/* Code JS for: [data-btn-demo] [data-link-demo] .btn-purple .btn-light-purple .btn-grey-outline .btn-colour .btn-arrow .btn-arrow-wide .spec-link */
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+      }
+      function copyHex(hex) {
+        function done() { showToast("Copied " + hex); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = hex;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { showToast(hex); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll("[data-btn-demo]").forEach(function (btn) {
+        btn.addEventListener("click", function () { showToast(btn.getAttribute("data-btn-demo")); });
       });
 
-      /* ---------- Rubber segment specimen ----------
-         One segment selected. On change the thumb stretches to
-         span the old and new segments (thinning to scaleY 0.78),
-         squashes wider and shorter as it lands, rebounds once
-         and settles, ReactBits Rubber Segment motion, 0.56s.
-         The thumb is absolutely positioned over the segments, so
-         animating its left/width never moves the labels.
-         Colours come from CSS and switch with the mode (purple
-         thumb in light mode, Tabs colours in dark mode).
-         Reduced motion: the thumb jumps straight into place. */
-      document.querySelectorAll(".rubber-segment").forEach(function (group) {
-        var segments = Array.prototype.slice.call(group.querySelectorAll("button"));
-        var thumb = group.querySelector(".rubber-thumb");
-        var running = null;
-        function selectedSegment() {
-          return group.querySelector('button[aria-checked="true"]') || segments[0];
-        }
-        function placeThumb() {
-          var selected = selectedSegment();
-          if (!thumb || !selected || !selected.offsetWidth) return;
-          if (running) { running.cancel(); running = null; }
-          thumb.style.left = selected.offsetLeft + "px";
-          thumb.style.width = selected.offsetWidth + "px";
-          thumb.style.opacity = "1";
-        }
-        function selectSegment(segment, focus) {
-          var previous = selectedSegment();
-          if (previous === segment) return;
-          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var fromLeft = previous.offsetLeft, fromWidth = previous.offsetWidth;
-          segments.forEach(function (other) {
-            other.setAttribute("aria-checked", other === segment ? "true" : "false");
-          });
-          if (focus) segment.focus();
-          placeThumb();
-          if (reduce || !thumb.animate) return;
-          var toLeft = segment.offsetLeft, toWidth = segment.offsetWidth;
-          var stretchLeft = Math.min(fromLeft, toLeft);
-          var stretchWidth = Math.max(fromLeft + fromWidth, toLeft + toWidth) - stretchLeft;
-          running = thumb.animate([
-            { left: fromLeft + "px", width: fromWidth + "px", transform: "scaleY(1)", offset: 0 },
-            { left: stretchLeft + "px", width: stretchWidth + "px", transform: "scaleY(0.78)", offset: 0.42 },
-            { left: (toLeft - toWidth * 0.04) + "px", width: (toWidth * 1.08) + "px", transform: "scaleY(0.88)", offset: 0.68 },
-            { left: (toLeft + toWidth * 0.015) + "px", width: (toWidth * 0.97) + "px", transform: "scaleY(1.05)", offset: 0.85 },
-            { left: toLeft + "px", width: toWidth + "px", transform: "scaleY(1)", offset: 1 }
-          ], { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-          running.onfinish = function () { running = null; };
-        }
-        placeThumb();
-        if (window.ResizeObserver) new ResizeObserver(placeThumb).observe(group);
-        else window.addEventListener("resize", placeThumb);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);
-        segments.forEach(function (segment, index) {
-          segment.addEventListener("click", function () { selectSegment(segment, false); });
-          segment.addEventListener("keydown", function (event) {
-            var next = null;
-            if (event.key === "ArrowRight" || event.key === "ArrowDown") next = segments[(index + 1) % segments.length];
-            else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = segments[(index - 1 + segments.length) % segments.length];
-            else if (event.key === "Home") next = segments[0];
-            else if (event.key === "End") next = segments[segments.length - 1];
-            if (next) { event.preventDefault(); selectSegment(next, true); }
-          });
-        });
+      document.querySelectorAll("[data-link-demo]").forEach(function (link) {
+        link.addEventListener("click", function (e) { e.preventDefault(); showToast("Link text"); });
       });
 
-      /* ---------- Pill Menu specimen ----------
-         One item selected, UI Components first, as in the Skills
-         Library top menu. Thumb motion copied from its
-         moveNavThumb: width to the selected item, translateX to
-         its left edge, stretch scaleX(1.18) scaleY(0.84) on the
-         move and settle to scale 1 after 190ms; placement without
-         animation (first load, resize, font load) turns the
-         transition off for one frame so the thumb never slides
-         in from the left. Colours come from CSS and follow the
-         mode and theme. Reduced motion: no stretch or squash. */
-      document.querySelectorAll(".pill-menu").forEach(function (menu) {
-        var items = Array.prototype.slice.call(menu.querySelectorAll("button"));
-        var thumb = menu.querySelector(".pill-menu-thumb");
-        var squashTimer = null;
-        function selectedItem() {
-          return menu.querySelector('button[aria-pressed="true"]') || items[0];
-        }
-        function moveThumb(animate) {
-          var selected = selectedItem();
-          if (!thumb || !selected || !selected.offsetWidth) return;
-          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!animate || reduce) thumb.style.transition = "none";
-          thumb.style.width = selected.offsetWidth + "px";
-          thumb.style.opacity = "1";
-          var x = selected.offsetLeft;
-          if (animate && !reduce) {
-            thumb.style.transform = "translateX(" + x + "px) scaleX(1.18) scaleY(.84)";
-            window.clearTimeout(squashTimer);
-            squashTimer = window.setTimeout(function () {
-              thumb.style.transform = "translateX(" + x + "px) scaleX(1) scaleY(1)";
-            }, 190);
-          } else {
-            thumb.style.transform = "translateX(" + x + "px)";
-            requestAnimationFrame(function () { thumb.style.transition = ""; });
-          }
-        }
-        function selectItem(item, focus) {
-          if (selectedItem() === item) return;
-          items.forEach(function (other) {
-            other.setAttribute("aria-pressed", other === item ? "true" : "false");
-          });
-          if (focus) item.focus();
-          moveThumb(true);
-        }
-        moveThumb(false);
-        if (window.ResizeObserver) new ResizeObserver(function () { moveThumb(false); }).observe(menu);
-        else window.addEventListener("resize", function () { moveThumb(false); });
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveThumb(false); });
-        items.forEach(function (item, index) {
-          item.addEventListener("click", function () { selectItem(item, false); });
-          item.addEventListener("keydown", function (event) {
-            var next = null;
-            if (event.key === "ArrowRight" || event.key === "ArrowDown") next = items[(index + 1) % items.length];
-            else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = items[(index - 1 + items.length) % items.length];
-            else if (event.key === "Home") next = items[0];
-            else if (event.key === "End") next = items[items.length - 1];
-            if (next) { event.preventDefault(); selectItem(next, true); }
-          });
-        });
-      });
 
+/* Code JS for: .anim-list .anim-item */
       /* ---------- Animations specimen: entrance stagger + tick ----------
          Items start visible; the entrance plays once when the
          specimen scrolls into view (and again on Replay), so
@@ -265,6 +137,3 @@ JS
         });
       })();
 
-      /* ---------- Batch update specimens (1 Jan 2027) ---------- */
-      (function () {
-        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

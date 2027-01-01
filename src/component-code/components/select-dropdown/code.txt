@@ -1,5 +1,5 @@
 Tokens
-:root { --motion-dropdown-duration: 300ms; --motion-dropdown-easing: cubic-bezier(.22,1,.36,1); --radius-squarish: 12px; }
+:root { --radius-squarish: 12px; --motion-dropdown-duration: 300ms; --motion-dropdown-easing: cubic-bezier(.22,1,.36,1); }
 
 HTML
 <div class="select-dropdown-demo">
@@ -46,14 +46,14 @@ CSS
 .select-dropdown-value.is-placeholder { color: color-mix(in srgb, var(--body-text) 55%, transparent); }
 .select-dropdown-arrow { flex: none; margin-left: auto; color: var(--heading); transition: transform var(--motion-dropdown-duration) var(--motion-dropdown-easing); }
 .select-dropdown.is-open .select-dropdown-arrow { transform: rotate(180deg); }
-.select-dropdown-clear { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: transparent; border: 0; border-radius: 999px; color: var(--heading); cursor: pointer; }
+.select-dropdown-clear { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: transparent; border: 0; border-radius: 999px; color: var(--heading); cursor: pointer; transition: background-color var(--motion-dropdown-duration) var(--motion-dropdown-easing); }
 .select-dropdown-clear[hidden] { display: none; }
 .select-dropdown-clear:hover { background: var(--select-highlight); }
 .select-dropdown-clear:focus-visible { outline: 3px solid var(--select-accent); outline-offset: 2px; }
 .select-dropdown-panel { margin-top: 8px; background: var(--select-surface); border: 1px solid var(--divider); border-radius: var(--radius-squarish); box-shadow: var(--shadow); overflow: hidden; }
 .select-dropdown-panel[hidden] { display: none; }
 .select-dropdown-options { max-height: 240px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.select-dropdown-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px 16px 12px 20px; background: transparent; border: 0; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.375; letter-spacing: -0.01em; color: var(--body-text); text-align: left; cursor: pointer; }
+.select-dropdown-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px 16px 12px 20px; background: transparent; border: 0; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.375; letter-spacing: -0.01em; color: var(--body-text); text-align: left; cursor: pointer; transition: background-color var(--motion-dropdown-duration) var(--motion-dropdown-easing), box-shadow var(--motion-dropdown-duration) var(--motion-dropdown-easing); }
 .select-dropdown-option + .select-dropdown-option { border-top: 1px solid var(--divider); }
 .select-dropdown-option-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .select-dropdown-option.is-active,
@@ -61,7 +61,8 @@ CSS
 .select-dropdown-option[aria-selected="true"] { font-weight: 600; }
 .select-dropdown-check { flex: none; color: var(--select-accent); opacity: 0; }
 .select-dropdown-option[aria-selected="true"] .select-dropdown-check { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .select-dropdown-trigger, .select-dropdown-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .select-dropdown-trigger, .select-dropdown-arrow,
+        .select-dropdown-option, .select-dropdown-clear { transition: none; } }
 .tabs-pane.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
 .m3-scrim.is-open { opacity: 1; }
 .m3-sheet.is-open { transform: translate(-50%, 0); }
@@ -69,6 +70,7 @@ CSS
 .cycle-dots span.is-active { width:22px;background:#BCB9E0; }
 
 JS
+/* Code JS for: .select-dropdown */
       /* ---------- Select Dropdown specimen ---------- (Sarah, 1 Jan 2027)
          The selecting kind: tap the trigger to open the panel,
          tap an option to select it (the trigger shows it, the
@@ -103,25 +105,36 @@ JS
           trigger.setAttribute("aria-activedescendant", options[activeIndex].id);
           if (scroll) options[activeIndex].scrollIntoView({ block: "nearest" });
         }
+        var rollAnim = null;
         function roll(open) {
           var reduce = window.matchMedia &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           if (reduce || !panel.animate) { panel.hidden = !open; return; }
+          if (rollAnim) rollAnim.cancel();
           if (open) panel.hidden = false;
           var style = getComputedStyle(document.documentElement);
           var duration = parseFloat(
             style.getPropertyValue("--motion-dropdown-duration")) || 300;
           var easing = style.getPropertyValue("--motion-dropdown-easing").trim() ||
             "cubic-bezier(.22,1,.36,1)";
-          var from = open ? 0 : panel.scrollHeight;
-          var to = open ? panel.scrollHeight : 0;
-          var anim = panel.animate(
+          /* offsetHeight is the panel's full height incl.
+             border; overflow hidden while rolling so the
+             options roll with the panel instead of spilling
+             out at full height straight away. */
+          var full = panel.offsetHeight;
+          var from = open ? 0 : full;
+          var to = open ? full : 0;
+          panel.style.overflow = "hidden";
+          rollAnim = panel.animate(
             [{ height: from + "px", opacity: open ? 0 : 1 },
              { height: to + "px", opacity: open ? 1 : 0 }],
             { duration: duration, easing: easing }
           );
-          anim.onfinish = anim.oncancel = function () {
-            if (!open) panel.hidden = true;
+          rollAnim.onfinish = rollAnim.oncancel = function () {
+            if (!open && !root.classList.contains("is-open"))
+              panel.hidden = true;
+            panel.style.overflow = "";
+            rollAnim = null;
           };
         }
         function setOpen(open) {
@@ -184,5 +197,4 @@ JS
           if (interacted && isOpen() && !root.contains(e.target)) setOpen(false);
         });
       });
-
 

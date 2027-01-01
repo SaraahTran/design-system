@@ -1,16 +1,6 @@
-/* Background/text animations only while in view */
-        if ("IntersectionObserver" in window) {
-          var animObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              en.target.classList.toggle("is-inview", en.isIntersecting && !document.hidden);
-            });
-          }, { threshold: 0.15 });
-          document.querySelectorAll(".bg-stage, .gradient-text-anim, .blinking-cursor").forEach(function (el) {
-            animObserver.observe(el);
-          });
-          document.addEventListener("visibilitychange", function () {
-            if (document.hidden) document.querySelectorAll(".is-inview").forEach(function (el) { el.classList.remove("is-inview"); });
-          });
-        } else {
-          document.querySelectorAll(".bg-stage, .gradient-text-anim, .blinking-cursor").forEach(function (el) { el.classList.add("is-inview"); });
-        }
+/* Code JS for: [data-bg-exact="gradient-waves"] */
+/* GradientWaves (exact Skills Library background component,
+   client/src/backgrounds/GradientWaves.tsx): WebGL animation,
+   pauses itself offscreen and when the document is
+   hidden, mounts only when scrolled into view. */
+<GradientWaves horizonColor="#6D5BD0" waveColor="#F1A9C1" crestColor="#FFFFFF" style={{ width: "100%", height: "100%" }} />

@@ -46,19 +46,10 @@ button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color
   .grad-card, .bg-card, .dark-theme-card, .version-tile, .type-box { padding: 14px; } }
 
 JS
-/* Background/text animations only while in view */
-        if ("IntersectionObserver" in window) {
-          var animObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              en.target.classList.toggle("is-inview", en.isIntersecting && !document.hidden);
-            });
-          }, { threshold: 0.15 });
-          document.querySelectorAll(".bg-stage, .gradient-text-anim, .blinking-cursor").forEach(function (el) {
-            animObserver.observe(el);
-          });
-          document.addEventListener("visibilitychange", function () {
-            if (document.hidden) document.querySelectorAll(".is-inview").forEach(function (el) { el.classList.remove("is-inview"); });
-          });
-        } else {
-          document.querySelectorAll(".bg-stage, .gradient-text-anim, .blinking-cursor").forEach(function (el) { el.classList.add("is-inview"); });
-        }
+/* Code JS for: [data-bg-exact="grainient"] */
+/* Grainient (exact Skills Library background component,
+   client/src/backgrounds/Grainient.tsx): WebGL animation,
+   pauses itself offscreen and when the document is
+   hidden, mounts only when scrolled into view. */
+<Grainient colors={["#494B76", "#6D5BD0", "#BCB9E0", "#F1A9C1", "#FFD37D"]} style={{ width: "100%", height: "100%" }} />
+

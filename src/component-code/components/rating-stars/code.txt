@@ -22,56 +22,7 @@ CSS
 @media (prefers-reduced-motion: reduce) { .rating-star-lift,.rating-star-glyph,.rating-star-glyph svg { transition:none; } }
 
 JS
-        /* Travel specimens */
-        document.querySelectorAll("[data-globe-chip]").forEach(function (chip) {
-          chip.setAttribute("aria-pressed", "false");
-          chip.addEventListener("click", function () {
-            var on = chip.getAttribute("aria-pressed") === "true";
-            chip.parentElement.querySelectorAll("[data-globe-chip]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-            chip.setAttribute("aria-pressed", on ? "false" : "true");
-          });
-        });
-        document.querySelectorAll("[data-stamp-book-toggle] button").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var wrap = btn.closest(".stamp-book-demo");
-            wrap.querySelectorAll("[data-book-mode]").forEach(function (b) {
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            wrap.querySelector("[data-stamp-grid]").classList.toggle("is-year", btn.getAttribute("data-book-mode") === "year");
-          });
-        });
-        /* Flip Card: Travel FlipFlightCard behaviour. Tap flips
-           front to boarding-pass back and back again, stub tears
-           mid-flip at 380ms, a swipe over 12px does not flip. */
-        document.querySelectorAll("[data-flight-flip]").forEach(function (card) {
-          var inner = card.querySelector("[data-flight-inner]");
-          var front = card.querySelector("[data-flight-front]");
-          var back = card.querySelector("[data-flight-back]");
-          var stub = card.querySelector("[data-pass-stub]");
-          var flipped = false, downX = null, tearTimer = null;
-          function flip() {
-            if (tearTimer) clearTimeout(tearTimer);
-            if (!flipped) {
-              tearTimer = setTimeout(function () {
-                if (stub) { stub.classList.remove("stub-tear"); void stub.offsetWidth; stub.classList.add("stub-tear"); }
-              }, 380);
-            }
-            flipped = !flipped;
-            inner.classList.toggle("flipped", flipped);
-            card.setAttribute("aria-pressed", flipped ? "true" : "false");
-            card.setAttribute("aria-label", flipped
-              ? "Flip Card boarding pass, Melbourne to Sydney. Tap to flip back to the front."
-              : "Flip Card front, Melbourne to Sydney, 1 Jan 2026. Tap to flip to the boarding pass.");
-            front.setAttribute("aria-hidden", flipped ? "true" : "false");
-            back.setAttribute("aria-hidden", flipped ? "false" : "true");
-            card.setAttribute("data-flipped", flipped ? "true" : "false");
-          }
-          card.addEventListener("pointerdown", function (e) { downX = e.clientX; });
-          card.addEventListener("click", function (e) {
-            if (downX !== null && Math.abs(e.clientX - downX) > 12) return;
-            flip();
-          });
-        });
+/* Code JS for: [data-rating] .rating-stars */
         /* Rating stars: Restaurants RatingStars behaviour.
            Ten stars, peek wave on hover or press-drag, release
            commits, tap cycle full to half to clear, committed
@@ -175,3 +126,4 @@ JS
           });
           render();
         });
+

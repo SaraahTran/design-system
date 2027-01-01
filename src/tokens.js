@@ -136,6 +136,12 @@ export const motion = [
   ['press-scale', '0.97'],
   ['motion-entrance', 'fade + rise, stagger 40-60ms, under 600ms'],
   ['motion-rubber', '0.56s cubic-bezier(.34,1.4,.64,1), stretch scaleX 1.18 / scaleY 0.84, settle 190ms'],
+  ['motion-rubber-duration', '560ms'],
+  ['motion-rubber-easing', 'cubic-bezier(.34,1.4,.64,1)'],
+  ['motion-slide-duration', '380ms'],
+  ['motion-slide-easing', 'cubic-bezier(.22,1,.36,1)'],
+  ['motion-press-duration', '150ms'],
+  ['motion-press-easing', 'ease'],
 ];
 
 export const systemTokens = [
@@ -167,7 +173,7 @@ export const componentTokens = [
   ['button-gradient-outline', 'transparent, no fill, 4px family gradient outline only (masked ring), radius-pill, height 60px, padding 0 16px, PP Neue Montreal 600 15px'],
   ['button-solid-outline', 'transparent, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, min-height 48px, padding 10px 22px, PP Neue Montreal 600 14.5px, selected solid fill, toggle one selected'],
   ['button-squarish', 'Pill Menu squarish shape, container radius-squarish-container 16px / buttons radius-squarish 12px, centred, transparent 3px solid theme outline, min-height 44px, padding 8px 20px, PP Neue Montreal 600 14.5px, selected solid fill'],
-  ['sticky-note', 'blue #9ED0FF, NAB grey #D8DBE0, r8, padding 36/20/20, top strip 24px, rotate .3deg'],
+  ['sticky-note', 'square aspect-ratio 1/1, three in a row on web, blue #9ED0FF / NAB grey #D8DBE0 / pink #F1A9C1, dark #1C1F24 title and body, r8, padding 36/20/20, top strip 24px, rotate .3deg'],
   ['browser-window', 'chrome #EAE2EF / dark #2F3148, r16, address pill, manual scroll, 2s top hold'],
   ['browser-tab-fan', 'tab windows r16, poses 90/160px, 5/9deg, scale .92/.84'],
   ['browser-tab-card', 'tab bar 12/16 weight 700, card r16, hook 16px'],
@@ -277,7 +283,7 @@ export const itemTokens = [
   ['card-versions', 'Folder, Cute Pills and Map Pin versions'],
   ['folder-card', 'Memories folder 210x140px, tab #EAE2EF radius 16px top, front radius 20px, paper opens translateY(-16px) rotate(-5deg)'],
   ['cute-pills', 'Portfolio pill cards radius 24px, min-height 150px (166/172px variants), tilt -2/1.6/-1.4/2deg, hover rotate(0) translateY(-6px)'],
-  ['map-pin', 'Restaurants pins coloured by type, name/cuisine/price/address card'],
+  ['map-pin', 'Lucide MapPin icon filled Restaurants type colour (Restaurant #FD9E65, Cafe #7D97F2, Dessert #F1A9C1, Snack #A9B73C), white outline + centre dot, plain 28px, selected 44px white + purple #7E6FD0 ring 280ms, name/cuisine/price/address card pop 380ms'],
   ['tab-window', 'Browser Fan tab windows 170px, radius 16px, poses translateX(-52/0/52px) rotate(-9/0/9deg), top 26px'],
   ['up-card', 'Browser Tab Card: 1px #E3E0EC border, radius 16px, white, thumb aspect 2/1 gradient #BCB9E0 to #F1A9C1, dark #1C1F24'],
   // Background animations (exact Skills Library components and props)

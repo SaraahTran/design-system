@@ -1,4 +1,5 @@
-/* Slider types */
+/* Code JS for: .weather-scrub-range .compare-range .day-slider-input */
+        /* Slider types */
         document.querySelectorAll("[data-weather-scrub]").forEach(function (wrap) {
           var range = wrap.querySelector(".weather-scrub-range");
           var tempEl = wrap.querySelector("[data-scrub-temp]");
@@ -26,7 +27,9 @@
           range.addEventListener("input", function () { label.textContent = "Day " + range.value; });
         });
 
-/* Sliders: single + range */
+
+/* Code JS for: .m3-slider */
+        /* Sliders: single + range */
         document.querySelectorAll(".m3-slider").forEach(function (root) {
           var min = Number(root.dataset.min || 0);
           var max = Number(root.dataset.max || 100);

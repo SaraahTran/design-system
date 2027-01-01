@@ -41,3 +41,17 @@ button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color
 .type-box > .code-details { margin-top: auto; padding-top: 14px; }
 @media (max-width: 899px) { .pattern-card, .btn-card, .tag-card, .search-card, .event-card,
   .grad-card, .bg-card, .dark-theme-card, .version-tile, .type-box { padding: 14px; } }
+
+JS
+/* Code JS for: .uhl */
+        document.querySelectorAll(".uhl").forEach(function (word) {
+          function toggle() {
+            var on = word.classList.toggle("is-highlighted");
+            word.setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          word.addEventListener("click", toggle);
+          word.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+          });
+        });
+

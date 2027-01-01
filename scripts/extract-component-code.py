@@ -29,6 +29,7 @@ while True:
 def strip_comments(css):
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
+KEYFRAMES = {}
 def parse_css(css, media=None, rules=None):
     if rules is None: rules = []
     css = strip_comments(css)
@@ -57,8 +58,15 @@ def parse_css(css, media=None, rules=None):
         if prelude.startswith(("@media", "@supports")):
             cond = re.sub(r"^@(media|supports)\s*", "", prelude)
             parse_css(body, cond, rules)
+        elif prelude.startswith("@keyframes"):
+            # Animation is part of the component: keep keyframes
+            # so css_for can include the ones a matched rule
+            # references (mirrors pageScript cssFor).
+            name = prelude.split()[1]
+            KEYFRAMES[name] = f"{prelude} {{{body}}}"
+            continue
         elif prelude.startswith("@"):
-            continue  # keyframes/font-face: cssFor skips these
+            continue  # font-face etc: cssFor skips these
         elif prelude:
             rules.append((media, prelude, body))
     return rules
@@ -77,16 +85,30 @@ def css_for(classes):
         if hit:
             t = css_text(selector, body)
             out.append(f"@media {media} {{ {t} }}" if media else t)
-    return "\n".join(out)
+    css = "\n".join(out)
+    for name, text in KEYFRAMES.items():
+        if re.search(r"animation(-name)?\s*:[^;}]*\b" + re.escape(name) + r"\b", css):
+            css += "\n" + re.sub(r"\)(?=[a-z])", ") ", re.sub(r"\s+", " ", text).strip())
+    return css
 
 def js_for(classes, attrs):
-    containers = ["event-card","btn-card","tag-card","search-card","pattern-card",
-                  "grad-card","bg-card","dark-theme-card","rules-card",
-                  "version-tile","version-stage","code-details","token-label"]
-    own = [c for c in classes if len(c) >= 6 and "-" in c and c not in containers]
-    return "\n\n".join(b for b in JS_BLOCKS
-        if any(re.search(r"\." + re.escape(c) + r"(?![\w-])", b) for c in own)
-        or any(len(a) >= 9 and a in b for a in attrs))
+    # Marker-scoped (mirrors pageScript jsFor): a block's
+    # first line names its specimen classes / data attrs.
+    out = []
+    for b in JS_BLOCKS:
+        marker = b.split("\n")[0]
+        if any(f".{c} " in marker or f".{c} */" in marker for c in classes) or \
+           any(f"[{a}]" in marker for a in attrs):
+            out.append(b)
+    return "\n\n".join(out)
+
+def with_motion_tokens(code):
+    names = []
+    for m in re.finditer(r"--(?:motion|radius)-[a-z-]+", code):
+        if m.group(0) not in names: names.append(m.group(0))
+    if not names: return code
+    tokens = root_tokens_for(names)
+    return f"Tokens\n{tokens}\n\n{code}" if tokens else code
 
 def root_tokens_for(names):
     out = []
@@ -237,13 +259,15 @@ def snippet_for(el, html):
         for c in n.classes():
             if c not in classes: classes.append(c)
     attrs = []
-    for n in el.descendants():
+    for n in [el] + list(el.descendants()):
         for k, v in n.attrs:
-            if k.startswith("data-"): attrs.append(k)
+            if k.startswith("data-"):
+                attrs.append(k)
+                if v: attrs.append(f'{k}="{v}"')
     code = "HTML\n" + html + "\n\nCSS\n" + css_for(classes)
     js = js_for(classes, attrs)
     if js: code += "\n\nJS\n" + js
-    return code
+    return with_motion_tokens(code)
 
 entries = []  # dict(section, title, code, unit)
 def add(section, title, code, unit):
@@ -266,28 +290,16 @@ for h in query(ROOT, "section h2.item-title"):
     for n in clone.descendants():
         for c in n.classes():
             if c not in classes: classes.append(c)
-    attrs = [k for n in clone.descendants() for k, v in n.attrs if k.startswith("data-")]
+    attrs = []
+    for n in clone.descendants():
+        for k, v in n.attrs:
+            if k.startswith("data-"):
+                attrs.append(k)
+                if v: attrs.append(f'{k}="{v}"')
     code = "HTML\n" + html + "\n\nCSS\n" + css_for(classes)
     js = js_for(classes, attrs)
     if js: code += "\n\nJS\n" + js
-    # Dropdown motion token in Code (pageScript): the Dropdown
-    # and Select Dropdown specimens drop down on
-    # --motion-dropdown-duration/-easing; Select Dropdown also
-    # carries --radius-squarish for its trigger and panel.
-    if query(clone, ".dropdown-specimen,.select-dropdown"):
-        token_names = ["--motion-dropdown-duration",
-                       "--motion-dropdown-easing"]
-        if query(clone, ".select-dropdown"):
-            token_names.append("--radius-squarish")
-        motion_tokens = root_tokens_for(token_names)
-        if motion_tokens: code = "Tokens\n" + motion_tokens + "\n\n" + code
-    # Radius tokens in Code (pageScript): Gradient/Solid Outline
-    # Buttons use radius-pill, Squarish the squarish pair.
-    if query(clone, ".btn-gradient-outline,.btn-solid-outline,.btn-squarish"):
-        radius_tokens = root_tokens_for(
-            ["--radius-pill", "--radius-squarish",
-             "--radius-squarish-container"])
-        if radius_tokens: code = "Tokens\n" + radius_tokens + "\n\n" + code
+    code = with_motion_tokens(code)
     add(section_of(card), h.text_content().strip(), code, card)
 
 # version tiles

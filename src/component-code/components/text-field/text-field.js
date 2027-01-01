@@ -1,4 +1,5 @@
-/* Text fields: floating label + email error state */
+/* Code JS for: .m3-field */
+        /* Text fields: floating label + email error state */
         document.querySelectorAll(".m3-field").forEach(function (field) {
           var input = field.querySelector(".m3-field-input");
           if (!input) return;

@@ -1,5 +1,5 @@
 Tokens
-:root { --radius-pill: 999px; --radius-squarish: 12px; --radius-squarish-container: 16px; }
+:root { --radius-squarish-container: 16px; --radius-squarish: 12px; }
 
 HTML
 <div class="btn-demo btn-demo--center">
@@ -62,6 +62,7 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
 .btn-spec, .tag-spec { margin-top: 12px; }
 
 JS
+/* Code JS for: .btn-gradient-outline .btn-solid-outline .btn-squarish */
       /* Solid Outline / Squarish Buttons: one selected in
          the group, selected fills solid, the rest stay
          transparent with their outline. */
@@ -76,3 +77,4 @@ JS
           });
         });
       });
+

@@ -6,7 +6,8 @@
     "files": [
       "code.txt",
       "purple.html",
-      "purple.css"
+      "purple.css",
+      "purple.js"
     ]
   },
   {
@@ -16,7 +17,8 @@
     "files": [
       "code.txt",
       "lime.html",
-      "lime.css"
+      "lime.css",
+      "lime.js"
     ]
   },
   {
@@ -26,7 +28,8 @@
     "files": [
       "code.txt",
       "green.html",
-      "green.css"
+      "green.css",
+      "green.js"
     ]
   },
   {
@@ -36,7 +39,8 @@
     "files": [
       "code.txt",
       "pink.html",
-      "pink.css"
+      "pink.css",
+      "pink.js"
     ]
   },
   {
@@ -46,7 +50,8 @@
     "files": [
       "code.txt",
       "orange.html",
-      "orange.css"
+      "orange.css",
+      "orange.js"
     ]
   },
   {
@@ -56,7 +61,8 @@
     "files": [
       "code.txt",
       "yellow.html",
-      "yellow.css"
+      "yellow.css",
+      "yellow.js"
     ]
   },
   {
@@ -66,7 +72,8 @@
     "files": [
       "code.txt",
       "blue.html",
-      "blue.css"
+      "blue.css",
+      "blue.js"
     ]
   },
   {
@@ -76,7 +83,8 @@
     "files": [
       "code.txt",
       "red.html",
-      "red.css"
+      "red.css",
+      "red.js"
     ]
   },
   {
@@ -86,7 +94,8 @@
     "files": [
       "code.txt",
       "beige.html",
-      "beige.css"
+      "beige.css",
+      "beige.js"
     ]
   },
   {
@@ -96,7 +105,8 @@
     "files": [
       "code.txt",
       "brown.html",
-      "brown.css"
+      "brown.css",
+      "brown.js"
     ]
   },
   {
@@ -106,7 +116,8 @@
     "files": [
       "code.txt",
       "purple-to-pink.html",
-      "purple-to-pink.css"
+      "purple-to-pink.css",
+      "purple-to-pink.js"
     ]
   },
   {
@@ -116,7 +127,8 @@
     "files": [
       "code.txt",
       "purple-to-blue.html",
-      "purple-to-blue.css"
+      "purple-to-blue.css",
+      "purple-to-blue.js"
     ]
   },
   {
@@ -126,7 +138,8 @@
     "files": [
       "code.txt",
       "orange-to-yellow.html",
-      "orange-to-yellow.css"
+      "orange-to-yellow.css",
+      "orange-to-yellow.js"
     ]
   },
   {
@@ -136,7 +149,8 @@
     "files": [
       "code.txt",
       "red-to-pink.html",
-      "red-to-pink.css"
+      "red-to-pink.css",
+      "red-to-pink.js"
     ]
   },
   {
@@ -146,7 +160,8 @@
     "files": [
       "code.txt",
       "purple-2.html",
-      "purple-2.css"
+      "purple-2.css",
+      "purple-2.js"
     ]
   },
   {
@@ -156,7 +171,8 @@
     "files": [
       "code.txt",
       "lime-2.html",
-      "lime-2.css"
+      "lime-2.css",
+      "lime-2.js"
     ]
   },
   {
@@ -166,7 +182,8 @@
     "files": [
       "code.txt",
       "green-2.html",
-      "green-2.css"
+      "green-2.css",
+      "green-2.js"
     ]
   },
   {
@@ -176,7 +193,8 @@
     "files": [
       "code.txt",
       "pink-2.html",
-      "pink-2.css"
+      "pink-2.css",
+      "pink-2.js"
     ]
   },
   {
@@ -186,7 +204,8 @@
     "files": [
       "code.txt",
       "orange-2.html",
-      "orange-2.css"
+      "orange-2.css",
+      "orange-2.js"
     ]
   },
   {
@@ -196,7 +215,8 @@
     "files": [
       "code.txt",
       "yellow-2.html",
-      "yellow-2.css"
+      "yellow-2.css",
+      "yellow-2.js"
     ]
   },
   {
@@ -206,7 +226,8 @@
     "files": [
       "code.txt",
       "blue-2.html",
-      "blue-2.css"
+      "blue-2.css",
+      "blue-2.js"
     ]
   },
   {
@@ -216,7 +237,8 @@
     "files": [
       "code.txt",
       "red-2.html",
-      "red-2.css"
+      "red-2.css",
+      "red-2.js"
     ]
   },
   {
@@ -226,7 +248,8 @@
     "files": [
       "code.txt",
       "beige-2.html",
-      "beige-2.css"
+      "beige-2.css",
+      "beige-2.js"
     ]
   },
   {
@@ -236,7 +259,8 @@
     "files": [
       "code.txt",
       "brown-2.html",
-      "brown-2.css"
+      "brown-2.css",
+      "brown-2.js"
     ]
   },
   {
@@ -246,7 +270,8 @@
     "files": [
       "code.txt",
       "white-and-black.html",
-      "white-and-black.css"
+      "white-and-black.css",
+      "white-and-black.js"
     ]
   },
   {
@@ -256,7 +281,8 @@
     "files": [
       "code.txt",
       "white.html",
-      "white.css"
+      "white.css",
+      "white.js"
     ]
   },
   {
@@ -266,7 +292,8 @@
     "files": [
       "code.txt",
       "cream.html",
-      "cream.css"
+      "cream.css",
+      "cream.js"
     ]
   },
   {
@@ -276,7 +303,8 @@
     "files": [
       "code.txt",
       "solid.html",
-      "solid.css"
+      "solid.css",
+      "solid.js"
     ]
   },
   {
@@ -296,7 +324,8 @@
     "files": [
       "code.txt",
       "theme-gradient.html",
-      "theme-gradient.css"
+      "theme-gradient.css",
+      "theme-gradient.js"
     ]
   },
   {
@@ -306,7 +335,8 @@
     "files": [
       "code.txt",
       "light-gradient.html",
-      "light-gradient.css"
+      "light-gradient.css",
+      "light-gradient.js"
     ]
   },
   {
@@ -346,7 +376,8 @@
     "files": [
       "code.txt",
       "lavender-white.html",
-      "lavender-white.css"
+      "lavender-white.css",
+      "lavender-white.js"
     ]
   },
   {
@@ -356,7 +387,8 @@
     "files": [
       "code.txt",
       "light-cool-grey.html",
-      "light-cool-grey.css"
+      "light-cool-grey.css",
+      "light-cool-grey.js"
     ]
   },
   {
@@ -366,7 +398,8 @@
     "files": [
       "code.txt",
       "black.html",
-      "black.css"
+      "black.css",
+      "black.js"
     ]
   },
   {
@@ -376,7 +409,8 @@
     "files": [
       "code.txt",
       "panel.html",
-      "panel.css"
+      "panel.css",
+      "panel.js"
     ]
   },
   {
@@ -386,7 +420,8 @@
     "files": [
       "code.txt",
       "inner.html",
-      "inner.css"
+      "inner.css",
+      "inner.js"
     ]
   },
   {
@@ -396,7 +431,8 @@
     "files": [
       "code.txt",
       "raised.html",
-      "raised.css"
+      "raised.css",
+      "raised.js"
     ]
   },
   {
@@ -436,7 +472,8 @@
     "files": [
       "code.txt",
       "medium-purple-button.html",
-      "medium-purple-button.css"
+      "medium-purple-button.css",
+      "medium-purple-button.js"
     ]
   },
   {
@@ -446,7 +483,8 @@
     "files": [
       "code.txt",
       "light-purple-button.html",
-      "light-purple-button.css"
+      "light-purple-button.css",
+      "light-purple-button.js"
     ]
   },
   {
@@ -457,7 +495,8 @@
       "code.txt",
       "tokens.css",
       "gradient-outline-button.html",
-      "gradient-outline-button.css"
+      "gradient-outline-button.css",
+      "gradient-outline-button.js"
     ]
   },
   {
@@ -491,7 +530,8 @@
     "files": [
       "code.txt",
       "small-grey-outline-button.html",
-      "small-grey-outline-button.css"
+      "small-grey-outline-button.css",
+      "small-grey-outline-button.js"
     ]
   },
   {
@@ -501,7 +541,8 @@
     "files": [
       "code.txt",
       "colour-buttons.html",
-      "colour-buttons.css"
+      "colour-buttons.css",
+      "colour-buttons.js"
     ]
   },
   {
@@ -511,7 +552,8 @@
     "files": [
       "code.txt",
       "arrow-button.html",
-      "arrow-button.css"
+      "arrow-button.css",
+      "arrow-button.js"
     ]
   },
   {
@@ -521,7 +563,8 @@
     "files": [
       "code.txt",
       "wide-arrow-button.html",
-      "wide-arrow-button.css"
+      "wide-arrow-button.css",
+      "wide-arrow-button.js"
     ]
   },
   {
@@ -530,8 +573,10 @@
     "path": "src/component-code/buttons/filter-tabs",
     "files": [
       "code.txt",
+      "tokens.css",
       "filter-tabs.html",
-      "filter-tabs.css"
+      "filter-tabs.css",
+      "filter-tabs.js"
     ]
   },
   {
@@ -540,6 +585,7 @@
     "path": "src/component-code/menus/rectangle-menu",
     "files": [
       "code.txt",
+      "tokens.css",
       "rectangle-menu.html",
       "rectangle-menu.css",
       "rectangle-menu.js"
@@ -551,6 +597,7 @@
     "path": "src/component-code/menus/rounded-menu",
     "files": [
       "code.txt",
+      "tokens.css",
       "rounded-menu.html",
       "rounded-menu.css",
       "rounded-menu.js"
@@ -562,6 +609,7 @@
     "path": "src/component-code/search/search-bar",
     "files": [
       "code.txt",
+      "tokens.css",
       "search-bar.html",
       "search-bar.css",
       "search-bar.js"
@@ -603,6 +651,7 @@
     "path": "src/component-code/tags/filter-tag",
     "files": [
       "code.txt",
+      "tokens.css",
       "filter-tag.html",
       "filter-tag.css",
       "filter-tag.js"
@@ -626,7 +675,8 @@
       "code.txt",
       "tokens.css",
       "dropdown.html",
-      "dropdown.css"
+      "dropdown.css",
+      "dropdown.js"
     ]
   },
   {
@@ -648,7 +698,8 @@
     "files": [
       "code.txt",
       "calendar.html",
-      "calendar.css"
+      "calendar.css",
+      "calendar.js"
     ]
   },
   {
@@ -680,7 +731,8 @@
     "files": [
       "code.txt",
       "scroll-time-picker.html",
-      "scroll-time-picker.css"
+      "scroll-time-picker.css",
+      "scroll-time-picker.js"
     ]
   },
   {
@@ -690,7 +742,8 @@
     "files": [
       "code.txt",
       "clock-dial-time-picker.html",
-      "clock-dial-time-picker.css"
+      "clock-dial-time-picker.css",
+      "clock-dial-time-picker.js"
     ]
   },
   {
@@ -700,7 +753,8 @@
     "files": [
       "code.txt",
       "bottom-sheet.html",
-      "bottom-sheet.css"
+      "bottom-sheet.css",
+      "bottom-sheet.js"
     ]
   },
   {
@@ -754,7 +808,8 @@
     "files": [
       "code.txt",
       "sticker-logo.html",
-      "sticker-logo.css"
+      "sticker-logo.css",
+      "sticker-logo.js"
     ]
   },
   {
@@ -785,7 +840,8 @@
     "files": [
       "code.txt",
       "travel-globe.html",
-      "travel-globe.css"
+      "travel-globe.css",
+      "travel-globe.js"
     ]
   },
   {
@@ -806,7 +862,8 @@
     "files": [
       "code.txt",
       "weather.html",
-      "weather.css"
+      "weather.css",
+      "weather.js"
     ]
   },
   {
@@ -889,7 +946,8 @@
     "files": [
       "code.txt",
       "resource-card.html",
-      "resource-card.css"
+      "resource-card.css",
+      "resource-card.js"
     ]
   },
   {
@@ -910,7 +968,8 @@
     "files": [
       "code.txt",
       "dark-panel.html",
-      "dark-panel.css"
+      "dark-panel.css",
+      "dark-panel.js"
     ]
   },
   {
@@ -930,7 +989,8 @@
     "files": [
       "code.txt",
       "carousel.html",
-      "carousel.css"
+      "carousel.css",
+      "carousel.js"
     ]
   },
   {
@@ -940,7 +1000,8 @@
     "files": [
       "code.txt",
       "film-strip-carousel.html",
-      "film-strip-carousel.css"
+      "film-strip-carousel.css",
+      "film-strip-carousel.js"
     ]
   },
   {
@@ -950,7 +1011,8 @@
     "files": [
       "code.txt",
       "album-rail.html",
-      "album-rail.css"
+      "album-rail.css",
+      "album-rail.js"
     ]
   },
   {
@@ -960,7 +1022,8 @@
     "files": [
       "code.txt",
       "card-swap.html",
-      "card-swap.css"
+      "card-swap.css",
+      "card-swap.js"
     ]
   },
   {
@@ -970,7 +1033,8 @@
     "files": [
       "code.txt",
       "polaroid-carousel.html",
-      "polaroid-carousel.css"
+      "polaroid-carousel.css",
+      "polaroid-carousel.js"
     ]
   },
   {
@@ -1090,7 +1154,8 @@
     "files": [
       "code.txt",
       "underline-highlight.html",
-      "underline-highlight.css"
+      "underline-highlight.css",
+      "underline-highlight.js"
     ]
   },
   {
@@ -1229,7 +1294,8 @@
       "code.txt",
       "tokens.css",
       "type-link.html",
-      "type-link.css"
+      "type-link.css",
+      "type-link.js"
     ]
   },
   {

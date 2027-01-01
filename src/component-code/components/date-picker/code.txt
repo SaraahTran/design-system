@@ -64,8 +64,10 @@ CSS
 :root[data-theme="dark"] .ds-date-sheet .cal-picker-list button { color:#BEC5E2; }
 :root[data-theme="dark"] .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; }
 :root[data-theme="dark"] .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; }
+@keyframes cal-pop-in { from{opacity:0;transform:translateY(10px) scale(.97)} to{opacity:1;transform:none} }
 
 JS
+/* Code JS for: .ds-date-sheet [data-date-sheet] */
         /* Date Picker: full Select date sheet, Dashboard picker
            values. Month and year lists scroll, the centred row
            is selected, Cancel returns to the confirmed month,
@@ -148,3 +150,4 @@ JS
           } else centrePending(false);
           window.addEventListener("resize", function () { centrePending(false); });
         });
+

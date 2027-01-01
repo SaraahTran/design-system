@@ -1,3 +1,4 @@
+/* Code JS for: .btn-gradient-outline .btn-solid-outline .btn-squarish */
       /* Solid Outline / Squarish Buttons: one selected in
          the group, selected fills solid, the rest stay
          transparent with their outline. */

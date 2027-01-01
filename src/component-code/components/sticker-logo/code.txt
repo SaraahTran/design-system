@@ -9,3 +9,16 @@ CSS
 .sticker-logo-demo .sticker-logo--large img { width:56px;height:56px }
 .sticker-logo-demo .sticker-logo-monogram { width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#001666;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px 1.5px 0 #fff) drop-shadow(1.5px -1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(0 3px 3px rgba(28,31,36,.25)) }
 .sticker-logo-demo .sticker-logo-name { font-size:13px;font-weight:600;color:var(--heading) }
+
+JS
+/* Code JS for: [data-sticker-logo-exact] .sticker-logo-demo */
+/* Sticker Logo (Dashboard AdminSegment exact):
+   die-cut sticker tilt alternates by name hash,
+   rotate(-3deg) / rotate(2.5deg). */
+function stickerTilt(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1)
+    hash = (hash * 31 + name.charCodeAt(i)) % 997;
+  return hash % 2 === 0 ? "rotate(-3deg)" : "rotate(2.5deg)";
+}
+

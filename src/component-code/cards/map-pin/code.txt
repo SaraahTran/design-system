@@ -1,9 +1,9 @@
 HTML
 <figure class="version-tile">
               <div class="version-stage mappin-stage" aria-label="Map Pin card">
-                <button type="button" class="mini-pin" data-pin="" data-name="Ajisen" data-meta="Japanese · Restaurant · $$" data-addr="399 Melton Hwy, Taylors Lakes" style="left:28%;top:62%;background:#FD9E65" aria-label="Ajisen pin"></button>
-                <button type="button" class="mini-pin" data-pin="" data-name="Heartbaker" data-meta="Bakery · Dessert · $" data-addr="Melbourne CBD" style="left:56%;top:36%;background:#F1A9C1" aria-label="Heartbaker pin"></button>
-                <button type="button" class="mini-pin" data-pin="" data-name="Soi 38" data-meta="Thai · Restaurant · $$" data-addr="235 Bourke St, Melbourne" style="left:76%;top:66%;background:#FD9E65" aria-label="Soi 38 pin"></button>
+                <button type="button" class="mini-pin" aria-pressed="false" data-pin="" data-name="Ajisen" data-meta="Japanese · Restaurant · $$" data-addr="399 Melton Hwy, Taylors Lakes" style="left:28%;top:62%;--pin:#FD9E65" aria-label="Ajisen pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></button>
+                <button type="button" class="mini-pin" aria-pressed="false" data-pin="" data-name="Heartbaker" data-meta="Bakery · Dessert · $" data-addr="Melbourne CBD" style="left:56%;top:36%;--pin:#F1A9C1" aria-label="Heartbaker pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></button>
+                <button type="button" class="mini-pin" aria-pressed="false" data-pin="" data-name="Soi 38" data-meta="Thai · Restaurant · $$" data-addr="235 Bourke St, Melbourne" style="left:76%;top:66%;--pin:#FD9E65" aria-label="Soi 38 pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></button>
                 <div class="mini-pin-card" data-pin-card="" hidden="">
                   <b data-pin-name=""></b><span data-pin-meta=""></span><span data-pin-addr=""></span>
                 </div>
@@ -17,7 +17,15 @@ button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color
 .version-tile figcaption { margin-top:10px; font-size:14px; line-height:1.5; color:var(--muted); }
 .version-tile figcaption b { display:block; font-size:16px; font-weight:600; color:var(--heading); }
 .mappin-stage { background:linear-gradient(rgba(188,185,224,.25) 1px,transparent 1px), linear-gradient(90deg,rgba(188,185,224,.25) 1px,transparent 1px),#F2EFE6;background-size:28px 28px; }
-.mini-pin { position:absolute;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:999px 999px 999px 4px; transform:rotate(-45deg);cursor:pointer;box-shadow:0 4px 10px rgba(20,20,40,.25); }
+.mini-pin { position:absolute;width:28px;height:28px;margin:-28px 0 0 -14px;padding:0; border:0;background:transparent;cursor:pointer;transform-origin:50% 100%; transition:transform 280ms cubic-bezier(.22,1,.36,1),filter 280ms cubic-bezier(.22,1,.36,1); }
+.mini-pin svg { display:block;width:100%;height:100%;overflow:visible; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.mini-pin svg path { fill:var(--pin);stroke:#FFFFFF;stroke-width:1.5;stroke-linejoin:round; }
+.mini-pin svg circle { fill:#FFFFFF; }
+.mini-pin.is-selected { transform:scale(1.57);z-index:5; filter:drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 6px #7E6FD0) drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+.mini-pin:focus-visible { outline:3px solid var(--ink);outline-offset:2px;border-radius:999px; }
+@media (prefers-reduced-motion: reduce) { .mini-pin { transition:none; } }
+.mini-pin-card { animation:pin-card-in 380ms cubic-bezier(.34,1.25,.64,1) both; }
+@media (prefers-reduced-motion: reduce) { .mini-pin-card { animation:none; } }
 .mini-pin-card { position:absolute;left:50%;top:12px;transform:translateX(-50%);width:190px;background:#fff;color:#1C1F24; border:3px solid #FD9E65;border-radius:16px;padding:12px 14px;box-sizing:border-box;box-shadow:0 10px 24px rgba(20,20,40,.18); }
 .mini-pin-card b { display:block;font-size:16px; }
 .mini-pin-card span { display:block;font-size:13px;color:#6B6B6B;margin-top:2px; }
@@ -47,37 +55,28 @@ button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color
 .type-box > .code-details { margin-top: auto; padding-top: 14px; }
 @media (max-width: 899px) { .pattern-card, .btn-card, .tag-card, .search-card, .event-card,
   .grad-card, .bg-card, .dark-theme-card, .version-tile, .type-box { padding: 14px; } }
+@keyframes pin-card-in {from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.96);} to{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}}
 
 JS
-/* Cards versions */
-        document.querySelectorAll("[data-fan] .fan-win").forEach(function (win) {
-          win.addEventListener("click", function () {
-            win.parentElement.querySelectorAll(".fan-win").forEach(function (w) { w.classList.remove("is-front"); });
-            win.classList.add("is-front");
-          });
-        });
-        document.querySelectorAll("[data-stamp]").forEach(function (stamp) {
-          stamp.addEventListener("click", function () {
-            var ink = stamp.querySelector(".mini-stamp-ink");
-            var on = stamp.getAttribute("aria-pressed") === "true";
-            stamp.setAttribute("aria-pressed", on ? "false" : "true");
-            if (ink) ink.hidden = on;
-          });
-        });
-        document.querySelectorAll("[data-folder]").forEach(function (folder) {
-          folder.addEventListener("click", function () {
-            var open = folder.getAttribute("data-open") === "true";
-            folder.setAttribute("data-open", open ? "false" : "true");
-            folder.setAttribute("aria-expanded", open ? "false" : "true");
-          });
-        });
+/* Code JS for: [data-pin] .mini-pin */
         document.querySelectorAll("[data-pin]").forEach(function (pin) {
           pin.addEventListener("click", function () {
             var stage = pin.closest(".version-stage");
             var card = stage.querySelector("[data-pin-card]");
+            /* Selected pin grows to the Restaurants 44px
+               highlighted size with its ring; the rest stay
+               plain 28px. Card pops in (pin-card-in). */
+            stage.querySelectorAll("[data-pin]").forEach(function (other) {
+              other.classList.toggle("is-selected", other === pin);
+              other.setAttribute("aria-pressed", other === pin ? "true" : "false");
+            });
             card.querySelector("[data-pin-name]").textContent = pin.getAttribute("data-name");
             card.querySelector("[data-pin-meta]").textContent = pin.getAttribute("data-meta");
             card.querySelector("[data-pin-addr]").textContent = pin.getAttribute("data-addr");
+            card.style.borderColor = pin.style.getPropertyValue("--pin");
             card.hidden = false;
+            card.style.animation = "none"; void card.offsetWidth;
+            card.style.animation = "";
           });
         });
+

@@ -1,3 +1,6 @@
+Tokens
+:root { --motion-press-duration: 150ms; --motion-press-easing: ease; }
+
 HTML
 <div class="btn-demo">
               <div class="btn-variant">
@@ -34,9 +37,11 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
         .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
         .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
 .tab-example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tab-gradient { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; border: 3px solid transparent; padding: 8px 18px; background: var(--card-surface) padding-box, var(--main-gradient) border-box; color: var(--heading); font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.25; min-height: 40px; box-sizing: border-box; cursor: pointer; }
+.tab-gradient { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; border: 3px solid transparent; padding: 8px 18px; background: var(--card-surface) padding-box, var(--main-gradient) border-box; color: var(--heading); font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.25; min-height: 40px; box-sizing: border-box; cursor: pointer; transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform var(--motion-press-duration) var(--motion-press-easing); }
+.tab-gradient:active { transform: scale(.97); }
 .tab-gradient[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
-.tab { --tab-colour: var(--fill); display: flex; flex-shrink: 0; align-items: center; justify-content: center; white-space: nowrap; border-radius: 9999px; border: 3px solid var(--tab-colour); padding: 8px 12px; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; min-height: 32px; box-sizing: border-box; cursor: pointer; }
+.tab { --tab-colour: var(--fill); display: flex; flex-shrink: 0; align-items: center; justify-content: center; white-space: nowrap; border-radius: 9999px; border: 3px solid var(--tab-colour); padding: 8px 12px; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; min-height: 32px; box-sizing: border-box; cursor: pointer; transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform var(--motion-press-duration) var(--motion-press-easing); }
+.tab:active { transform: scale(.97); }
 @media (min-width: 640px) { .tab { padding: 8px 14px; } }
 .tab[aria-pressed="true"] { background: var(--tab-colour); color: var(--fill-text); }
 .tab[aria-pressed="false"] { background: var(--card); color: var(--heading); }
@@ -51,6 +56,8 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
 .btn-variant { display: flex; flex-direction: column; gap: 6px; }
 .btn-variant-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; }
 .btn-variant-label span { font-weight: 400; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .tab, .tab-gradient, .filter-tag { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tab:active, .tab-gradient:active, .filter-tag:active { transform: none; } }
 .anchor-nav button,
       .hero-swatch,
       .btn-demo,
@@ -67,3 +74,25 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
       :root[data-theme="dark"] .tab-gradient[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
 .btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
 .btn-variant { min-width: 0; }
+
+JS
+/* Code JS for: .tab-gradient .tab */
+      /* Gradient filter tabs: clicking one fills it solid and returns
+         the others to the gradient outline */
+      var gradientTabs = document.querySelectorAll("#demo-tabs-gradient .tab-gradient");
+      gradientTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          gradientTabs.forEach(function (other) {
+            other.setAttribute("aria-pressed", other === tab ? "true" : "false");
+          });
+        });
+      });
+
+      /* Solid filter tabs toggle on tap */
+      var btnTabs = document.querySelectorAll("#demo-tabs-solid .tab");
+      btnTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tab.setAttribute("aria-pressed", tab.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        });
+      });
+

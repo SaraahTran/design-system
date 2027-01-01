@@ -1,3 +1,4 @@
+/* Code JS for: .select-dropdown */
       /* ---------- Select Dropdown specimen ---------- (Sarah, 1 Jan 2027)
          The selecting kind: tap the trigger to open the panel,
          tap an option to select it (the trigger shows it, the
@@ -32,25 +33,36 @@
           trigger.setAttribute("aria-activedescendant", options[activeIndex].id);
           if (scroll) options[activeIndex].scrollIntoView({ block: "nearest" });
         }
+        var rollAnim = null;
         function roll(open) {
           var reduce = window.matchMedia &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           if (reduce || !panel.animate) { panel.hidden = !open; return; }
+          if (rollAnim) rollAnim.cancel();
           if (open) panel.hidden = false;
           var style = getComputedStyle(document.documentElement);
           var duration = parseFloat(
             style.getPropertyValue("--motion-dropdown-duration")) || 300;
           var easing = style.getPropertyValue("--motion-dropdown-easing").trim() ||
             "cubic-bezier(.22,1,.36,1)";
-          var from = open ? 0 : panel.scrollHeight;
-          var to = open ? panel.scrollHeight : 0;
-          var anim = panel.animate(
+          /* offsetHeight is the panel's full height incl.
+             border; overflow hidden while rolling so the
+             options roll with the panel instead of spilling
+             out at full height straight away. */
+          var full = panel.offsetHeight;
+          var from = open ? 0 : full;
+          var to = open ? full : 0;
+          panel.style.overflow = "hidden";
+          rollAnim = panel.animate(
             [{ height: from + "px", opacity: open ? 0 : 1 },
              { height: to + "px", opacity: open ? 1 : 0 }],
             { duration: duration, easing: easing }
           );
-          anim.onfinish = anim.oncancel = function () {
-            if (!open) panel.hidden = true;
+          rollAnim.onfinish = rollAnim.oncancel = function () {
+            if (!open && !root.classList.contains("is-open"))
+              panel.hidden = true;
+            panel.style.overflow = "";
+            rollAnim = null;
           };
         }
         function setOpen(open) {
