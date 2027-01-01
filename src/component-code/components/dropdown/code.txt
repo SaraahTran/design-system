@@ -1,3 +1,6 @@
+Tokens
+:root { --motion-dropdown-duration: 300ms; --motion-dropdown-easing: cubic-bezier(.22,1,.36,1); }
+
 HTML
 <div class="dropdown-demo">
             <span class="search-demo-label">Non-dropdown (closed)</span>

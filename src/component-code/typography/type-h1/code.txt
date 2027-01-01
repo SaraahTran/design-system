@@ -1,8 +1,8 @@
-type-h1 Web 33/48 · Mobile 27/34
+type-h1 Web 33/48 · Mobile 33/40
 
 Tokens
 :root { --type-h1: 33px; --type-h1-line-height: 48px; }
-@media (max-width: 899px) { :root { --type-h1: 27px; --type-h1-line-height: 34px; } }
+@media (max-width: 899px) { :root { --type-h1: 33px; --type-h1-line-height: 40px; } }
 
 HTML
 <span class="spec-h1">Heading 1</span>

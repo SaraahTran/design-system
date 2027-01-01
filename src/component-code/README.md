@@ -11,16 +11,23 @@ rebuilding it from specs (approved by Sarah, 1 Jan 2027).
 - The same code split for direct use: `<component>.html`,
   `<component>.css`, `<component>.js` (only the parts that
   component has), plus `tokens.css` where the dropdown carries
-  token definitions (Typography).
+  token definitions (Typography, Dropdown motion,
+  Gradient/Solid Outline and Squarish radius).
 - `manifest.json` indexes every component: section, title,
-  path and files. 129 components across 16 sections at this
+  path and files. 131 components across 16 sections at this
   sync (1 Jan 2027).
 
 Tokens live in [`../tokens.js`](../tokens.js) (single source;
 `../tokens.css` is generated from it). Typography is one token
 per style with both sizes on the same token: Web size, and the
-smaller Mobile size below 900px (`--type-h1` 33px/48px Web,
-27px/34px Mobile, and so on). Component CSS sizes text with
+Mobile size below 900px (`--type-h1` 33px/48px Web,
+33px/40px Mobile, matching the Design System header, and
+so on). `tokens.css` also carries the radius tokens
+(`--radius-pill` 999px, `--radius-squarish` 12px,
+`--radius-squarish-container` 16px) and the dropdown motion
+tokens (`--motion-dropdown-duration` 300ms,
+`--motion-dropdown-easing` cubic-bezier(.22,1,.36,1)).
+Component CSS sizes text with
 `var(--type-...)`, never hard-coded sizes, so include
 `tokens.css` (or the token definitions from the Typography
 dropdowns) alongside any component CSS you copy.

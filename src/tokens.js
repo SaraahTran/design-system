@@ -69,8 +69,10 @@ export const mixedGradients = [
 ];
 
 // Typography: ONE token per style (Sarah, 1 Jan 2027). Each
-// token carries both sizes: the Web size, and the smaller
-// Mobile size below 900px on the same token. In CSS the token
+// token carries both sizes: the Web size, and the Mobile
+// size below 900px on the same token (type-h1 is 33px on
+// both, matching the Design System header; the rest are
+// smaller on Mobile). In CSS the token
 // is the custom property --type-<style> (line height rides
 // with it as --type-<style>-line-height); specimens and page
 // headings are sized by var(--type-...), never a hard-coded
@@ -82,7 +84,7 @@ export const mixedGradients = [
 // Headings letter-spacing -0.03em; body and labels -0.01em.
 export const typographyTokens = [
   { token: 'type-h1', font: 'PP Neue Montreal', weight: 600, letterSpacing: '-0.03em',
-    web: { fontSize: '33px', lineHeight: '48px' }, mobile: { fontSize: '27px', lineHeight: '34px' },
+    web: { fontSize: '33px', lineHeight: '48px' }, mobile: { fontSize: '33px', lineHeight: '40px' },
     note: 'centred, just the space/page name' },
   { token: 'type-h2', font: 'PP Neue Montreal', weight: 600, letterSpacing: '-0.03em',
     web: { fontSize: '25px', lineHeight: '1.2' }, mobile: { fontSize: '21px', lineHeight: '1.25' } },
@@ -122,12 +124,15 @@ export const shape = [
   ['radius-button', '8px'], ['button-min-height', '48px'],
   ['radius-tile', '16px'], ['radius-card', '20px'],
   ['radius-pill', '999px'], ['radius-search', '16px'],
+  ['radius-squarish', '12px'], ['radius-squarish-container', '16px'],
   ['search-height', '60px'], ['search-padding', '16px'],
   ['radius-rectangle-menu', '16px'], ['radius-rectangle-menu-item', '12px'],
   ['border-gradient-tile', '8px'],
 ];
 
 export const motion = [
+  ['motion-dropdown-duration', '300ms'],
+  ['motion-dropdown-easing', 'cubic-bezier(.22,1,.36,1)'],
   ['press-scale', '0.97'],
   ['motion-entrance', 'fade + rise, stagger 40-60ms, under 600ms'],
   ['motion-rubber', '0.56s cubic-bezier(.34,1.4,.64,1), stretch scaleX 1.18 / scaleY 0.84, settle 190ms'],
@@ -157,7 +162,10 @@ export const componentTokens = [
   ['tag-status', 'pill, PP Neue Montreal 600 12px, padding 4px 12px, colour is the status'],
   ['tag-info', 'pill, PP Neue Montreal 600 13px, padding 10px 4px, soft colour fill'],
   ['tag-filter', 'selectable pill, PP Neue Montreal 600 14px, padding 14px 6px, selected solid/gradient'],
-  ['dropdown', 'panel only, dividers, no chevron'],
+  ['dropdown', 'panel only, dividers, no chevron, drops down on motion-dropdown-duration 300ms / motion-dropdown-easing cubic-bezier(.22,1,.36,1)'],
+  ['button-gradient-outline', 'transparent, no fill, 4px family gradient outline only (masked ring), radius-pill, height 60px, padding 0 16px, PP Neue Montreal 600 15px'],
+  ['button-solid-outline', 'transparent, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, min-height 48px, padding 10px 22px, PP Neue Montreal 600 14.5px, selected solid fill, toggle one selected'],
+  ['button-squarish', 'Pill Menu squarish shape, container radius-squarish-container 16px / buttons radius-squarish 12px, centred, transparent 3px solid theme outline, min-height 44px, padding 8px 20px, PP Neue Montreal 600 14.5px, selected solid fill'],
   ['sticky-note', 'blue #9ED0FF, NAB grey #D8DBE0, r8, padding 36/20/20, top strip 24px, rotate .3deg'],
   ['browser-window', 'chrome #EAE2EF / dark #2F3148, r16, address pill, manual scroll, 2s top hold'],
   ['browser-tab-fan', 'tab windows r16, poses 90/160px, 5/9deg, scale .92/.84'],
@@ -223,9 +231,11 @@ export const itemTokens = [
   // Typography
   ['type-link', 'PP Neue Montreal 600, Web 14px/20px, Mobile 13.5px/19px, #1C1F24, inline-flex gap 6px, padding 4px 0'],
   // Patterns
-  ['corners', 'radius-button 8px, radius-tile 16px, radius-card 20px'],
+  ['corners', 'radius-button 8px, radius-tile 16px, radius-card 20px, radius-pill 999px, radius-squarish 12px, radius-squarish-container 16px'],
   // Buttons
-  ['button-gradient', 'Restaurants map List/Filters only: height 60px, radius 16px, padding 0 16px, PP Neue Montreal 600 15px, 4px gradient border (card-surface padding-box, main-gradient border-box)'],
+  ['button-gradient-outline', 'Restaurants map List/Filters pair: transparent, no fill, height 60px, radius-pill, padding 0 16px, PP Neue Montreal 600 15px, 4px family gradient outline only (masked ring, main-gradient)'],
+  ['button-solid-outline', 'transparent, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, min-height 48px, padding 10px 22px, PP Neue Montreal 600 14.5px, selected solid fill, toggle one selected'],
+  ['button-squarish', 'Pill Menu squarish shape, container radius-squarish-container 16px / buttons radius-squarish 12px, centred, transparent 3px solid theme outline, min-height 44px, padding 8px 20px, PP Neue Montreal 600 14.5px, selected solid fill'],
   ['button-outline', 'white card-surface fill, 2px solid rgba(0,22,102,.1), radius 8px, padding 6px 12px, PP Neue Montreal 600 12px, min-height 32px, gap 6px'],
   ['filter-tabs', 'gradient outline pill: radius 999px, 3px gradient border, padding 8px 18px, PP Neue Montreal 600 14.5px, min-height 40px, selected fill; solid tab variant Poppins 600 14px, padding 8px 12px, min-height 32px'],
   // Menus
@@ -258,7 +268,7 @@ export const itemTokens = [
   ['film-strip-carousel', 'Memories film strip, sprocket holes, scale 1.28, stage 340px'],
   ['album-rail', 'Mewo fanned album rail, 3D turn-away sleeves, record slides out and spins, stage min-height 340px'],
   ['card-swap', 'Bencho 3D card stack, front card to the back, stage 340px'],
-  ['polaroid-carousel', 'Memories stacked Polaroid pile, drag or tap a peeking frame, dots underneath, scale .74, stage 340px'],
+  ['polaroid-carousel', 'Memories stacked Polaroid pile, drag or tap a peeking frame, dots underneath, scale .74, stage 340px, pile aligns top in its stage, view padding 48px top / 24px bottom so rotated back frames are not clipped, centred horizontally'],
   // Cards
   ['glass-card', 'glass card specimen (journey card)'],
   ['gradient-border-card', 'card with gradient border frame'],

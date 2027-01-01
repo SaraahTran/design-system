@@ -1,0 +1,49 @@
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.btn-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.btn-demo--center { align-items: center; }
+.btn-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
+.btn-squarish-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px; box-sizing: border-box; border-radius: var(--radius-squarish-container); background: var(--card-surface); border: 1px solid rgba(28,31,36,.09); box-shadow: var(--shadow-sm); }
+.btn-squarish { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; box-sizing: border-box; border-radius: var(--radius-squarish); border: 3px solid var(--main-dark); background: transparent; color: var(--heading); font: inherit; font-size: 14.5px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+.btn-squarish[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
+.btn-squarish:active { transform: scale(.97); }
+.btn-solid-outline:focus-visible, .btn-squarish:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-solid-outline,
+        :root:not([data-theme="light"]) .btn-squarish { border-color: var(--main-dark-accent); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-solid-outline[aria-pressed="true"],
+        :root:not([data-theme="light"]) .btn-squarish[aria-pressed="true"] { border-color: var(--fill); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-squarish-row { background: rgba(30,32,48,.88); border-color: rgba(255,255,255,.08); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-solid-outline:focus-visible,
+        :root:not([data-theme="light"]) .btn-squarish:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .btn-solid-outline,
+      :root[data-theme="dark"] .btn-squarish { border-color: var(--main-dark-accent); }
+:root[data-theme="dark"] .btn-solid-outline[aria-pressed="true"],
+      :root[data-theme="dark"] .btn-squarish[aria-pressed="true"] { border-color: var(--fill); }
+:root[data-theme="dark"] .btn-squarish-row { background: rgba(30,32,48,.88); border-color: rgba(255,255,255,.08); }
+:root[data-theme="dark"] .btn-solid-outline:focus-visible,
+      :root[data-theme="dark"] .btn-squarish:focus-visible { outline-color: var(--main-dark-focus); }
+@media (prefers-reduced-motion: reduce) { .btn-gradient-outline, .btn-solid-outline, .btn-squarish { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-gradient-outline:active, .btn-solid-outline:active,
+        .btn-squarish:active { transform: none; } }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.btn-spec, .tag-spec { margin-top: 12px; }

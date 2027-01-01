@@ -88,8 +88,7 @@ def js_for(classes, attrs):
         if any(re.search(r"\." + re.escape(c) + r"(?![\w-])", b) for c in own)
         or any(len(a) >= 9 and a in b for a in attrs))
 
-def type_tokens_for(token):
-    names = ["--" + token, "--" + token + "-line-height"]
+def root_tokens_for(names):
     out = []
     for media, selector, body in RULES:
         if not re.search(r"(^|,)\s*:root\s*$", selector): continue
@@ -101,6 +100,9 @@ def type_tokens_for(token):
             rule = ":root { " + " ".join(decls) + " }"
             out.append(f"@media {media} {{ {rule} }}" if media else rule)
     return "\n".join(out)
+
+def type_tokens_for(token):
+    return root_tokens_for(["--" + token, "--" + token + "-line-height"])
 
 # ---------- DOM ----------
 VOID = {"br","hr","img","input","meta","link","source","col","wbr","area","base","embed","track"}
@@ -268,6 +270,19 @@ for h in query(ROOT, "section h2.item-title"):
     code = "HTML\n" + html + "\n\nCSS\n" + css_for(classes)
     js = js_for(classes, attrs)
     if js: code += "\n\nJS\n" + js
+    # Dropdown motion token in Code (pageScript): the Dropdown
+    # specimen drops down on --motion-dropdown-duration/-easing.
+    if query(clone, ".dropdown-specimen"):
+        motion_tokens = root_tokens_for(
+            ["--motion-dropdown-duration", "--motion-dropdown-easing"])
+        if motion_tokens: code = "Tokens\n" + motion_tokens + "\n\n" + code
+    # Radius tokens in Code (pageScript): Gradient/Solid Outline
+    # Buttons use radius-pill, Squarish the squarish pair.
+    if query(clone, ".btn-gradient-outline,.btn-solid-outline,.btn-squarish"):
+        radius_tokens = root_tokens_for(
+            ["--radius-pill", "--radius-squarish",
+             "--radius-squarish-container"])
+        if radius_tokens: code = "Tokens\n" + radius_tokens + "\n\n" + code
     add(section_of(card), h.text_content().strip(), code, card)
 
 # version tiles
@@ -341,6 +356,7 @@ def slugify(t):
     s = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
     return s or "item"
 
+readme = (OUT / "README.md").read_text() if (OUT / "README.md").exists() else None
 if OUT.exists():
     import shutil; shutil.rmtree(OUT)
 manifest = []
@@ -371,4 +387,6 @@ for e in final:
                      "path": f"src/component-code/{e['section']}/{slug}",
                      "files": files})
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+if readme is not None:
+    (OUT / "README.md").write_text(readme)
 print("wrote", OUT)

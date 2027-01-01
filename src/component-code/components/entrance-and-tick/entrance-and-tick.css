@@ -12,9 +12,9 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
         .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
 .btn-wrap { width: auto; align-self: flex-start; }
 .btn-purple { background: var(--primary-fill); color: var(--primary-text); border: 1px solid var(--primary-fill); border-radius: 8px; padding: 12px 28px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; min-height: 48px; white-space: nowrap; width: auto; }
-.btn-purple:focus-visible, .btn-light-purple:focus-visible, .btn-map:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-purple:focus-visible, :root:not([data-theme="light"]) .btn-light-purple:focus-visible, :root:not([data-theme="light"]) .btn-map:focus-visible { outline-color: var(--main-dark-focus); } }
-:root[data-theme="dark"] .btn-purple:focus-visible, :root[data-theme="dark"] .btn-light-purple:focus-visible, :root[data-theme="dark"] .btn-map:focus-visible { outline-color: var(--main-dark-focus); }
+.btn-purple:focus-visible, .btn-light-purple:focus-visible, .btn-gradient-outline:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-purple:focus-visible, :root:not([data-theme="light"]) .btn-light-purple:focus-visible, :root:not([data-theme="light"]) .btn-gradient-outline:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .btn-purple:focus-visible, :root[data-theme="dark"] .btn-light-purple:focus-visible, :root[data-theme="dark"] .btn-gradient-outline:focus-visible { outline-color: var(--main-dark-focus); }
 .search-demo-label { display: block; font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin: 0 0 8px; }
 .search-demo-label span { font-weight: 400; color: var(--muted); }
 .tabs-demo-group .search-demo-label { margin: 0; }

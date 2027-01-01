@@ -451,12 +451,37 @@
   },
   {
     "section": "buttons",
-    "title": "Gradient button",
-    "path": "src/component-code/buttons/gradient-button",
+    "title": "Gradient Outline Button",
+    "path": "src/component-code/buttons/gradient-outline-button",
     "files": [
       "code.txt",
-      "gradient-button.html",
-      "gradient-button.css"
+      "tokens.css",
+      "gradient-outline-button.html",
+      "gradient-outline-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Solid Outline Button",
+    "path": "src/component-code/buttons/solid-outline-button",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "solid-outline-button.html",
+      "solid-outline-button.css",
+      "solid-outline-button.js"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Squarish Button",
+    "path": "src/component-code/buttons/squarish-button",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "squarish-button.html",
+      "squarish-button.css",
+      "squarish-button.js"
     ]
   },
   {
@@ -599,6 +624,7 @@
     "path": "src/component-code/components/dropdown",
     "files": [
       "code.txt",
+      "tokens.css",
       "dropdown.html",
       "dropdown.css"
     ]
