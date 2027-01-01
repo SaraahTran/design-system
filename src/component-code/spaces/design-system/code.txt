@@ -1,0 +1,4 @@
+CSS
+.space-item {
+  --space-frame:linear-gradient(135deg,#D3CEE8,#F1A9C1)
+}

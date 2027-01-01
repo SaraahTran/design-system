@@ -1,0 +1,2 @@
+:root { --type-h3: 16px; --type-h3-line-height: 1.25; }
+@media (max-width: 899px) { :root { --type-h3: 15px; } }

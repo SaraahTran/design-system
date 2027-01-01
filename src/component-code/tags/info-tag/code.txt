@@ -1,0 +1,45 @@
+HTML
+<div class="tag-demo" aria-label="Info tag samples">
+              <span class="info-tag info-tag--rating">★ 4.8</span>
+              <span class="info-tag info-tag--time">◷ 30 mins</span>
+              <span class="info-tag info-tag--difficulty">▂▄▆ Easy</span>
+              <span class="info-tag info-tag--made">✓ Made it</span>
+              <span class="info-tag info-tag--price">A$12</span>
+            </div>
+            <p class="tag-spec">radius-pill · PP Neue Montreal SemiBold 600 13px · padding 4px 10px · soft colour fills</p>
+
+CSS
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.tag-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tag-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
+.info-tag { display: inline-flex; align-items: center; color: #1C1F24; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.info-tag--rating { background: #FFD37D; }
+.info-tag--time { background: #FEF3C8; }
+.info-tag--difficulty { background: #FBD9C2; }
+.info-tag--made { background: #FFFFFF; }
+.info-tag--price { background: #EFF6D2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .info-tag { background: rgba(23,26,43,.55); color: #FFFFFF; } }
+:root[data-theme="dark"] .info-tag { background: rgba(23,26,43,.55); color: #FFFFFF; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.btn-spec, .tag-spec { margin-top: 12px; }

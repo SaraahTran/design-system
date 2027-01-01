@@ -1,0 +1,2 @@
+:root { --type-link: 14px; --type-link-line-height: 20px; }
+@media (max-width: 899px) { :root { --type-link: 13.5px; --type-link-line-height: 19px; } }

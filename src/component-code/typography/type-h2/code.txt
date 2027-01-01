@@ -1,0 +1,13 @@
+type-h2 Web 25px · Mobile 21px
+
+Tokens
+:root { --type-h2: 25px; --type-h2-line-height: 1.2; }
+@media (max-width: 899px) { :root { --type-h2: 21px; --type-h2-line-height: 1.25; } }
+
+HTML
+<span class="spec-h2">Heading 2</span>
+
+CSS
+.spec-h2 { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-h2); font-weight: 600; color: #1C1F24; line-height: var(--type-h2-line-height); letter-spacing: -0.03em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-h2 { color: var(--main-dark-heading); } }
+:root[data-theme="dark"] .spec-h2 { color: var(--main-dark-heading); }

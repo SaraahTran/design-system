@@ -1,0 +1,11 @@
+type-h1 Web 33/48 · Mobile 27/34
+
+Tokens
+:root { --type-h1: 33px; --type-h1-line-height: 48px; }
+@media (max-width: 899px) { :root { --type-h1: 27px; --type-h1-line-height: 34px; } }
+
+HTML
+<span class="spec-h1">Heading 1</span>
+
+CSS
+.spec-h1 { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-h1); font-weight: 600; color: var(--pf-ink); line-height: var(--type-h1-line-height); letter-spacing: -0.03em; text-align: center; flex: 1; }

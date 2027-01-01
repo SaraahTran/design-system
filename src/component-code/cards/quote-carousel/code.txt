@@ -1,0 +1,127 @@
+HTML
+<div class="quote-carousel" data-quote-carousel="">
+            <div class="quote-carousel-stage">
+              <figure class="quote-card quote-card--yellow is-left" data-quote-slide="">
+                <span class="quote-card-mark" aria-hidden="true">“</span>
+                <blockquote class="quote-card-text">A clear card makes the next step easy to find.</blockquote>
+                <figcaption class="quote-card-attribution">Name, Role</figcaption>
+              </figure>
+              <figure class="quote-card quote-card--green is-centre" data-quote-slide="">
+                <span class="quote-card-mark" aria-hidden="true">“</span>
+                <blockquote class="quote-card-text">Colour helps people scan, group and remember.</blockquote>
+                <figcaption class="quote-card-attribution">Name, Role</figcaption>
+              </figure>
+              <figure class="quote-card quote-card--blue is-right" data-quote-slide="">
+                <span class="quote-card-mark" aria-hidden="true">“</span>
+                <blockquote class="quote-card-text">Good spacing gives every word room to breathe.</blockquote>
+                <figcaption class="quote-card-attribution">Name, Role</figcaption>
+              </figure>
+            </div>
+            <div class="btn-arrow-wide-row quote-card-nav">
+              <button type="button" class="btn-arrow-wide" data-quote-prev="" aria-label="Previous quote"><svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="#F9F7F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 12H7"></path><path d="M7 12c4 0 7-3 7.5-8"></path><path d="M7 12c4 0 7 3 7.5 8"></path></svg></button>
+              <button type="button" class="btn-arrow-wide" data-quote-next="" aria-label="Next quote"><svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="#F9F7F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h24"></path><path d="M29 12c-4 0-7-3-7.5-8"></path><path d="M29 12c-4 0-7 3-7.5 8"></path></svg></button>
+            </div>
+          </div>
+
+CSS
+.btn-colour:focus-visible, .btn-arrow:focus-visible, .btn-arrow-wide:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-colour:focus-visible,
+  :root:not([data-theme="light"]) .btn-arrow:focus-visible,
+  :root:not([data-theme="light"]) .btn-arrow-wide:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .btn-colour:focus-visible,
+:root[data-theme="dark"] .btn-arrow:focus-visible,
+:root[data-theme="dark"] .btn-arrow-wide:focus-visible { outline-color: var(--main-dark-focus); }
+.btn-arrow-wide-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-arrow-wide { width: 98px; height: 52px; flex: none; border: 0; border-radius: 999px; background: #3F342F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: transform .18s ease; }
+.btn-arrow-wide svg { display: block; }
+.btn-arrow-wide:hover:not(:disabled) { transform: scale(.94); }
+.btn-arrow-wide:active:not(:disabled) { transform: scale(.92); }
+.btn-arrow-wide:disabled { background: #8A6F5C; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .btn-colour, .btn-arrow, .btn-arrow-wide { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-colour:active, .btn-arrow:active,
+  .btn-arrow-wide:hover:not(:disabled),
+  .btn-arrow-wide:active:not(:disabled) { transform: none; } }
+.quote-card { margin: 0; border-radius: 28px; padding: 24px; color: #1C1F24; box-sizing: border-box; display: flex; flex-direction: column; min-height: 260px; }
+.quote-card--yellow { background: #FFD37D; }
+.quote-card--green { background: #77C69C; }
+.quote-card--blue { background: #9ED0FF; }
+.quote-card-mark { display: block; font-size: 44px; line-height: 0.7; font-weight: 600; margin-bottom: 18px; }
+.quote-card-text { margin: 0; font-size: 24px; line-height: 31px; font-weight: 400; letter-spacing: -0.01em; }
+.quote-card-attribution { margin-top: auto; padding-top: 20px; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+.quote-card-nav { margin-top: 16px; }
+@media (max-width: 560px) { .quote-card { min-height: 0; } }
+.quote-carousel-stage { position: relative; height: 400px; perspective: 1200px; overflow: hidden; border-radius: 28px; }
+.quote-carousel .quote-card { position: absolute; top: 0; left: 50%; width: min(340px, 62%); height: 100%; min-height: 0; transition: transform .65s ease, filter .65s ease; will-change: transform; }
+.quote-carousel .quote-card.is-centre { transform: translateX(-50%) rotateY(0deg); z-index: 2; filter: none; }
+.quote-carousel .quote-card.is-left { transform: translateX(-122%) rotateY(32deg) scale(.92); z-index: 1; filter: brightness(.8) saturate(.92); }
+.quote-carousel .quote-card.is-right { transform: translateX(22%) rotateY(-32deg) scale(.92); z-index: 1; filter: brightness(.8) saturate(.92); }
+.quote-carousel .quote-card-nav { justify-content: center; }
+@media (max-width: 560px) { .quote-carousel-stage { height: 420px; } }
+@media (max-width: 560px) { .quote-carousel .quote-card { width: 64%; padding: 20px; } }
+@media (max-width: 560px) { .quote-carousel .quote-card.is-left { transform: translateX(-116%) rotateY(30deg) scale(.92); } }
+@media (max-width: 560px) { .quote-carousel .quote-card.is-right { transform: translateX(16%) rotateY(-30deg) scale(.92); } }
+@media (max-width: 560px) { .quote-carousel .quote-card-text { font-size: 21px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .quote-carousel .quote-card { transition: none; } }
+
+JS
+/* Quote Carousel (Sarah, 1 Jan 2027): centre card flat,
+         side cards rotated in perspective and shaded, brown
+         pill prev/next wraps around. Autoplay only while the
+         carousel is on screen, the page is visible and motion
+         is allowed; it pauses offscreen, hidden, hovered or
+         focused, so nothing animates in a hidden section. */
+      document.querySelectorAll("[data-quote-carousel]").forEach(function (root) {
+        var slides = Array.prototype.slice.call(root.querySelectorAll("[data-quote-slide]"));
+        if (!slides.length) return;
+        var index = 1 % slides.length;
+        var timer = null;
+        var onScreen = false;
+        var held = false;
+        var reduceMotion = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function render() {
+          slides.forEach(function (slide, i) {
+            var offset = (i - index + slides.length) % slides.length;
+            slide.classList.toggle("is-centre", offset === 0);
+            slide.classList.toggle("is-right", offset === 1);
+            slide.classList.toggle("is-left", offset === slides.length - 1 && slides.length > 2);
+            if (offset === 0) slide.setAttribute("aria-current", "true");
+            else slide.removeAttribute("aria-current");
+          });
+        }
+        function stop() {
+          if (timer) { window.clearInterval(timer); timer = null; }
+        }
+        function start() {
+          stop();
+          if (reduceMotion || held || !onScreen || document.hidden) return;
+          timer = window.setInterval(function () {
+            index = (index + 1) % slides.length;
+            render();
+          }, 4500);
+        }
+        function step(dir) {
+          index = (index + dir + slides.length) % slides.length;
+          render();
+          start();
+        }
+        var prev = root.querySelector("[data-quote-prev]");
+        var next = root.querySelector("[data-quote-next]");
+        if (prev) prev.addEventListener("click", function () { step(-1); });
+        if (next) next.addEventListener("click", function () { step(1); });
+        root.addEventListener("pointerenter", function () { held = true; stop(); });
+        root.addEventListener("pointerleave", function () { held = false; start(); });
+        root.addEventListener("focusin", function () { held = true; stop(); });
+        root.addEventListener("focusout", function () { held = false; start(); });
+        document.addEventListener("visibilitychange", start);
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { onScreen = en.isIntersecting; });
+            start();
+          }, { threshold: 0.25 }).observe(root);
+        } else {
+          onScreen = true;
+          start();
+        }
+        render();
+      });

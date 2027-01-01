@@ -1,0 +1,2 @@
+:root { --type-stat: 36px; --type-stat-line-height: 1; }
+@media (max-width: 899px) { :root { --type-stat: 30px; } }

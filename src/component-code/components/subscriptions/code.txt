@@ -1,0 +1,36 @@
+HTML
+<div class="dash-box dash-box--plain">
+            <div class="sub-row">
+              <span class="sub-avatar" aria-hidden="true">I</span>
+              <span class="sub-text"><b>Item name</b><span>$7.99 / month · Renews 25 Dec 2026</span></span>
+              <span class="status-pill" style="background:#D5DA6D">Active</span>
+            </div>
+            <div class="sub-row">
+              <span class="sub-avatar" aria-hidden="true">S</span>
+              <span class="sub-text"><b>Second item</b><span>$49.99 / year · Cancel by 24 Dec 2026</span></span>
+              <span class="status-pill" style="background:#FFD37D">To cancel</span>
+            </div>
+            <div class="yearly-spend">
+              <div class="yearly-row"><b>2026</b><span>$145.87</span></div>
+              <div class="yearly-row yearly-row--sub"><span>Item name</span><span>$95.88</span></div>
+              <div class="yearly-row yearly-row--sub"><span>Second item</span><span>$49.99</span></div>
+            </div>
+          </div>
+
+CSS
+.dash-box { margin-top:14px;border:8px solid transparent;border-radius:20px;padding:20px;box-shadow:var(--shadow); background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#BCB9E0,#F1A9C1) border-box; }
+.dash-box--plain { border:0;background:var(--inner);box-shadow:none; }
+.status-pill { flex:none;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;color:#111; }
+.sub-row { display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow-sm); }
+.sub-avatar { flex:none;width:48px;height:48px;border-radius:14px;background:var(--fill);color:var(--fill-text); display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600; }
+.sub-text { flex:1;min-width:0; }
+.sub-text b { display:block;color:var(--heading); }
+.sub-text span { display:block;font-size:14px;color:var(--muted); }
+.yearly-spend { background:var(--card);border-radius:20px;padding:8px 16px;box-shadow:var(--shadow-sm); }
+.yearly-row { display:flex;justify-content:space-between;gap:16px;padding:12px 0;color:var(--heading); }
+.yearly-row+.yearly-row { border-top:1px solid var(--divider); }
+.yearly-row--sub { font-size:15px; }
+.sub-row { flex-wrap: wrap; }
+.sub-text { flex: 1 1 150px; min-width: 0; overflow-wrap: break-word; }
+.sub-row .status-pill { margin-left: auto; }
+.yearly-row { flex-wrap: wrap; }

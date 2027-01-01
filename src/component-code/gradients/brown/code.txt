@@ -1,0 +1,45 @@
+HTML
+<div class="grad-pair"><div class="grad-square"><span class="grad-fill" style="background:linear-gradient(135deg, #F9F7F0, #BFAE9F, #8A6F5C)"></span></div><div class="grad-square"><span class="grad-border-sq" style="background:var(--card-surface) padding-box, linear-gradient(135deg, #F9F7F0, #BFAE9F, #8A6F5C) border-box"></span></div></div><span class="grad-row" style="background:linear-gradient(90deg, #F9F7F0, #BFAE9F, #8A6F5C)"></span><div class="grad-body"><div class="stops"><button type="button" class="stop" data-hex="#F9F7F0" aria-label="Copy #F9F7F0"><i style="background:#F9F7F0"></i><b>#F9F7F0</b></button><button type="button" class="stop" data-hex="#BFAE9F" aria-label="Copy #BFAE9F"><i style="background:#BFAE9F"></i><b>#BFAE9F</b></button><button type="button" class="stop" data-hex="#8A6F5C" aria-label="Copy #8A6F5C"><i style="background:#8A6F5C"></i><b>#8A6F5C</b></button></div></div>
+
+CSS
+.grad-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grad-square { min-width: 0; }
+.grad-fill, .grad-border-sq { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; }
+.grad-fill { border: none; }
+.grad-border-sq { border: var(--gradient-border) solid transparent; }
+.grad-row { display: block; width: 100%; height: 40px; border-radius: 12px; margin-top: 10px; }
+.grad-body { padding: 12px 6px 4px; }
+.grad-body h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--heading); }
+.stops { display: flex; flex-wrap: wrap; gap: 8px; }
+.stop { display: inline-flex; align-items: center; gap: 7px; border: none; background: var(--inner); border-radius: 999px; padding: 5px 12px 5px 6px; font: inherit; font-size: 13px; color: inherit; cursor: pointer; min-height: 36px; }
+.stop i { width: 20px; height: 20px; border-radius: 50%; display: block; border: none; flex: none; }
+.stop b { font-weight: 600; letter-spacing: -0.01em; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+@media (max-width: 560px) { .grad-pair { grid-template-columns: 1fr 1fr; gap: 8px; } }
+@media (max-width: 560px) { .grad-row { height: 28px; border-radius: 10px; margin-top: 8px; } }
+@media (max-width: 560px) { .grad-body { padding: 10px 2px 2px; } }
+@media (max-width: 560px) { .grad-body h3 { font-size: 14.5px; line-height: 1.3; } }
+@media (max-width: 560px) { .stops { gap: 6px; } }
+@media (max-width: 560px) { .stop { font-size: 12px; padding: 4px 9px 4px 5px; min-height: 32px; } }
+@media (max-width: 560px) { .stop i { width: 16px; height: 16px; } }
+.grad-body, .bg-body { padding: 12px 4px 2px; }
+.grad-body h3 { margin-bottom: 8px; }
+.stop { color: var(--heading); }
+.grad-body .token-label { margin: -4px 0 8px; font-size: 14px; }
+@media (max-width: 560px) { .grad-body .token-label { font-size: 13.5px; } }
+@media (max-width: 560px) { .grad-body h2.item-title { font-size: 14.5px; line-height: 1.3; } }
+.grad-body h2.item-title { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--heading); }
+.grad-body h2.item-title { margin-bottom: 8px; }
+@media (min-width: 900px) { .bg-body .detail:has(.stop) { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; } }
+@media (min-width: 900px) { .bg-body .detail .stop { padding: 2px 7px 2px 3px; min-height: 26px; font-size: 11.5px; gap: 4px; } }
+@media (min-width: 900px) { .bg-body .detail .stop i { width: 13px; height: 13px; } }
+.stop { max-width: 100%; }

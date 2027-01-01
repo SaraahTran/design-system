@@ -1,0 +1,177 @@
+HTML
+<div class="rating-demo">
+            <p class="rating-heading">Rating</p>
+            <div class="rating-row">
+              <div class="rating-stars" role="radiogroup" aria-label="Rating out of 10" data-rating="">
+              <button type="button" role="radio" data-rating-star="1" aria-checked="false" aria-label="Rate 1 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="2" aria-checked="false" aria-label="Rate 2 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="3" aria-checked="false" aria-label="Rate 3 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="4" aria-checked="false" aria-label="Rate 4 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="5" aria-checked="false" aria-label="Rate 5 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="6" aria-checked="false" aria-label="Rate 6 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="7" aria-checked="false" aria-label="Rate 7 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="8" aria-checked="false" aria-label="Rate 8 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 0 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="9" aria-checked="true" aria-label="Rated 8.5 out of 10, tap again to clear"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 50% 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button><button type="button" role="radio" data-rating-star="10" aria-checked="false" aria-label="Rate 10 out of 10"><span class="rating-star-lift"><span class="rating-star-glyph"><svg class="rating-star-empty" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="transparent" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg class="rating-star-fill" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#f5b301" stroke="#f5b301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="clip-path:inset(0 100% 0 0)"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.532.532 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span></span></button>
+              </div>
+              <span class="rating-note" data-rating-note="">8.5 / 10</span>
+            </div>
+          </div>
+
+CSS
+.rating-demo { margin-top:14px;background:var(--inner);border-radius:16px;padding:18px; }
+.rating-heading { margin:0;font-size:18px;font-weight:600;line-height:1.75;color:var(--heading); }
+.rating-row { margin-top:4px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px; }
+.rating-stars { display:flex;min-width:0;flex:1;flex-wrap:nowrap;touch-action:pan-y;user-select:none; align-items:center;justify-content:center;gap:4px;padding-top:6px;-webkit-tap-highlight-color:transparent; }
+.rating-stars button { display:flex;min-width:0;max-width:30px;flex:1;align-items:center;justify-content:center; border:0;background:transparent;cursor:pointer;padding:2px 0;min-height:0; }
+.rating-star-lift { display:block;transform-origin:bottom;transition:transform 320ms cubic-bezier(0.23,1,0.32,1); }
+.rating-star-glyph { position:relative;display:block;width:20px;height:20px;transition:filter 160ms ease-out; }
+.rating-star-glyph svg { position:absolute;inset:0;width:20px;height:20px;transition:fill 160ms ease-out,stroke 160ms ease-out; }
+.rating-note { flex:none;font-size:12px;font-weight:600;color:var(--heading); }
+@media (prefers-reduced-motion: reduce) { .rating-star-lift,.rating-star-glyph,.rating-star-glyph svg { transition:none; } }
+
+JS
+        /* Travel specimens */
+        document.querySelectorAll("[data-globe-chip]").forEach(function (chip) {
+          chip.setAttribute("aria-pressed", "false");
+          chip.addEventListener("click", function () {
+            var on = chip.getAttribute("aria-pressed") === "true";
+            chip.parentElement.querySelectorAll("[data-globe-chip]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", on ? "false" : "true");
+          });
+        });
+        document.querySelectorAll("[data-stamp-book-toggle] button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var wrap = btn.closest(".stamp-book-demo");
+            wrap.querySelectorAll("[data-book-mode]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            wrap.querySelector("[data-stamp-grid]").classList.toggle("is-year", btn.getAttribute("data-book-mode") === "year");
+          });
+        });
+        /* Flip Card: Travel FlipFlightCard behaviour. Tap flips
+           front to boarding-pass back and back again, stub tears
+           mid-flip at 380ms, a swipe over 12px does not flip. */
+        document.querySelectorAll("[data-flight-flip]").forEach(function (card) {
+          var inner = card.querySelector("[data-flight-inner]");
+          var front = card.querySelector("[data-flight-front]");
+          var back = card.querySelector("[data-flight-back]");
+          var stub = card.querySelector("[data-pass-stub]");
+          var flipped = false, downX = null, tearTimer = null;
+          function flip() {
+            if (tearTimer) clearTimeout(tearTimer);
+            if (!flipped) {
+              tearTimer = setTimeout(function () {
+                if (stub) { stub.classList.remove("stub-tear"); void stub.offsetWidth; stub.classList.add("stub-tear"); }
+              }, 380);
+            }
+            flipped = !flipped;
+            inner.classList.toggle("flipped", flipped);
+            card.setAttribute("aria-pressed", flipped ? "true" : "false");
+            card.setAttribute("aria-label", flipped
+              ? "Flip Card boarding pass, Melbourne to Sydney. Tap to flip back to the front."
+              : "Flip Card front, Melbourne to Sydney, 1 Jan 2026. Tap to flip to the boarding pass.");
+            front.setAttribute("aria-hidden", flipped ? "true" : "false");
+            back.setAttribute("aria-hidden", flipped ? "false" : "true");
+            card.setAttribute("data-flipped", flipped ? "true" : "false");
+          }
+          card.addEventListener("pointerdown", function (e) { downX = e.clientX; });
+          card.addEventListener("click", function (e) {
+            if (downX !== null && Math.abs(e.clientX - downX) > 12) return;
+            flip();
+          });
+        });
+        /* Rating stars: Restaurants RatingStars behaviour.
+           Ten stars, peek wave on hover or press-drag, release
+           commits, tap cycle full to half to clear, committed
+           star pops to 1.3 over 300ms. */
+        document.querySelectorAll("[data-rating]").forEach(function (group) {
+          var stars = Array.prototype.slice.call(group.querySelectorAll("[data-rating-star]"));
+          var note = group.parentElement.querySelector("[data-rating-note]");
+          var value = 8.5, hover = null, settled = false, pressing = null;
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function isExact(a, b) { return Math.abs(a - b) < 0.001; }
+          function render() {
+            var previewing = hover !== null && !settled;
+            var shown = previewing ? hover : value;
+            stars.forEach(function (s, i) {
+              var n = i + 1;
+              var isFull = shown >= n - 0.001;
+              var isHalf = !previewing && !isFull && shown > n - 1 + 0.001 && shown < n - 0.001;
+              var isTopFull = isExact(value, n), isTopHalf = isExact(value, n - 0.5);
+              var fill = s.querySelector(".rating-star-fill");
+              if (fill) fill.style.clipPath = isFull ? "inset(0 0 0 0)" : (isHalf ? "inset(0 50% 0 0)" : "inset(0 100% 0 0)");
+              var glyph = s.querySelector(".rating-star-glyph");
+              if (glyph) glyph.style.filter = (isFull || isHalf) ? "drop-shadow(0 2px 4px rgba(245, 179, 1, 0.18))" : "none";
+              var lift = s.querySelector(".rating-star-lift");
+              if (lift) {
+                var lifted = previewing && !reduce && hover !== null && n <= hover;
+                lift.style.transform = lifted
+                  ? "translateY(" + (-6 * Math.max(0.25, 1 - (hover - n) * 0.22)) + "px) scale(" + (n === hover ? 1.15 : 1) + ")"
+                  : "translateY(0px) scale(1)";
+              }
+              s.setAttribute("aria-checked", (isTopFull || isTopHalf) ? "true" : "false");
+              s.setAttribute("aria-label", isTopFull
+                ? "Rated " + n + " out of 10, tap again for a half star"
+                : isTopHalf ? "Rated " + (n - 0.5) + " out of 10, tap again to clear"
+                : "Rate " + n + " out of 10");
+            });
+            if (note) note.textContent = value ? value + " / 10" : "";
+            group.setAttribute("data-rating-value", String(value));
+          }
+          function setHover(n) {
+            if (n === hover) return;
+            hover = n;
+            if (n !== null) settled = false;
+            render();
+          }
+          function starAt(x, y) {
+            var best = null, bestDist = Infinity, bestDy = Infinity;
+            stars.forEach(function (el, i) {
+              var r = el.getBoundingClientRect();
+              var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+              var dist = dx * dx + dy * dy;
+              if (dist < bestDist) { bestDist = dist; bestDy = Math.abs(dy); best = i + 1; }
+            });
+            return bestDy > 48 ? null : best;
+          }
+          function commitTap(n) {
+            if (isExact(value, n)) value = n - 0.5;
+            else if (isExact(value, n - 0.5)) value = 0;
+            else value = n;
+            settled = true;
+            render();
+            var glyph = stars[n - 1] && stars[n - 1].querySelector(".rating-star-glyph");
+            if (glyph && !reduce && glyph.animate) {
+              glyph.getAnimations().forEach(function (a) { a.cancel(); });
+              glyph.animate([
+                { transform: "scale(1)", easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+                { transform: "scale(1.3)", offset: 0.35, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+                { transform: "scale(1)" }
+              ], { duration: 300 });
+            }
+          }
+          group.addEventListener("pointerdown", function (e) {
+            e.stopPropagation();
+            if (!e.isPrimary || e.button !== 0 || pressing !== null) return;
+            try { group.setPointerCapture(e.pointerId); } catch (err) {}
+            pressing = e.pointerId;
+            setHover(starAt(e.clientX, e.clientY));
+          });
+          group.addEventListener("pointermove", function (e) {
+            e.stopPropagation();
+            if (pressing !== null && e.pointerId !== pressing) return;
+            if (pressing === null && e.pointerType !== "mouse") return;
+            setHover(starAt(e.clientX, e.clientY));
+          });
+          group.addEventListener("pointerup", function (e) {
+            e.stopPropagation();
+            if (pressing === null || e.pointerId !== pressing) return;
+            pressing = null;
+            if (hover !== null) commitTap(hover);
+            if (e.pointerType !== "mouse") setHover(null); else render();
+          });
+          group.addEventListener("pointercancel", function (e) {
+            e.stopPropagation();
+            if (e.pointerId !== pressing) return;
+            pressing = null; setHover(null);
+          });
+          group.addEventListener("pointerleave", function () {
+            if (pressing === null) setHover(null);
+          });
+          stars.forEach(function (s, i) {
+            s.addEventListener("click", function (e) { if (e.detail === 0) commitTap(i + 1); });
+          });
+          render();
+        });

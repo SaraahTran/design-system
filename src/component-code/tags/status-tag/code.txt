@@ -1,0 +1,43 @@
+HTML
+<div class="tag-demo" aria-label="Status tag samples">
+              <span class="status-tag status-tag--good">Good service</span>
+              <span class="status-tag status-tag--delays">Delays</span>
+              <span class="status-tag status-tag--disruption">Bus replacements</span>
+              <span class="status-tag status-tag--major">Major delays</span>
+              <span class="status-tag status-tag--cancelled">Cancelled</span>
+            </div>
+            <p class="tag-spec">radius-pill · PP Neue Montreal SemiBold 600 12px · padding 4px 12px · colour is the status</p>
+
+CSS
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.tag-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tag-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
+.status-tag { display: inline-flex; align-items: center; color: #1C1F24; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.status-tag--good { background: #D5DA6D; }
+.status-tag--delays { background: #FFD37D; }
+.status-tag--disruption { background: #F1A9C1; }
+.status-tag--major { background: #FD9E65; }
+.status-tag--cancelled { background: #F28B8B; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.btn-spec, .tag-spec { margin-top: 12px; }

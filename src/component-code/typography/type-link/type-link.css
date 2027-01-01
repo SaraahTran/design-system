@@ -1,0 +1,11 @@
+.rules-card .token-list b.spec-link { color: #1C1F24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rules-card .token-list b.spec-link { color: var(--main-dark-accent-text); } }
+:root[data-theme="dark"] .rules-card .token-list b.spec-link { color: var(--main-dark-accent-text); }
+.spec-link { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-link); font-weight: 600; color: #1C1F24; line-height: var(--type-link-line-height); letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+.spec-link svg { flex: none; display: block; }
+.spec-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-link { color: var(--main-dark-accent-text); } }
+:root[data-theme="dark"] .spec-link { color: var(--main-dark-accent-text); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-link:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .spec-link:focus-visible { outline-color: var(--main-dark-focus); }
+.hero-tokens-link .spec-link { display:inline-flex;align-items:center;gap:6px; }

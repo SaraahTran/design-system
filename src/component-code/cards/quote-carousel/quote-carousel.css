@@ -1,0 +1,38 @@
+.btn-colour:focus-visible, .btn-arrow:focus-visible, .btn-arrow-wide:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-colour:focus-visible,
+  :root:not([data-theme="light"]) .btn-arrow:focus-visible,
+  :root:not([data-theme="light"]) .btn-arrow-wide:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .btn-colour:focus-visible,
+:root[data-theme="dark"] .btn-arrow:focus-visible,
+:root[data-theme="dark"] .btn-arrow-wide:focus-visible { outline-color: var(--main-dark-focus); }
+.btn-arrow-wide-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-arrow-wide { width: 98px; height: 52px; flex: none; border: 0; border-radius: 999px; background: #3F342F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: transform .18s ease; }
+.btn-arrow-wide svg { display: block; }
+.btn-arrow-wide:hover:not(:disabled) { transform: scale(.94); }
+.btn-arrow-wide:active:not(:disabled) { transform: scale(.92); }
+.btn-arrow-wide:disabled { background: #8A6F5C; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .btn-colour, .btn-arrow, .btn-arrow-wide { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-colour:active, .btn-arrow:active,
+  .btn-arrow-wide:hover:not(:disabled),
+  .btn-arrow-wide:active:not(:disabled) { transform: none; } }
+.quote-card { margin: 0; border-radius: 28px; padding: 24px; color: #1C1F24; box-sizing: border-box; display: flex; flex-direction: column; min-height: 260px; }
+.quote-card--yellow { background: #FFD37D; }
+.quote-card--green { background: #77C69C; }
+.quote-card--blue { background: #9ED0FF; }
+.quote-card-mark { display: block; font-size: 44px; line-height: 0.7; font-weight: 600; margin-bottom: 18px; }
+.quote-card-text { margin: 0; font-size: 24px; line-height: 31px; font-weight: 400; letter-spacing: -0.01em; }
+.quote-card-attribution { margin-top: auto; padding-top: 20px; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+.quote-card-nav { margin-top: 16px; }
+@media (max-width: 560px) { .quote-card { min-height: 0; } }
+.quote-carousel-stage { position: relative; height: 400px; perspective: 1200px; overflow: hidden; border-radius: 28px; }
+.quote-carousel .quote-card { position: absolute; top: 0; left: 50%; width: min(340px, 62%); height: 100%; min-height: 0; transition: transform .65s ease, filter .65s ease; will-change: transform; }
+.quote-carousel .quote-card.is-centre { transform: translateX(-50%) rotateY(0deg); z-index: 2; filter: none; }
+.quote-carousel .quote-card.is-left { transform: translateX(-122%) rotateY(32deg) scale(.92); z-index: 1; filter: brightness(.8) saturate(.92); }
+.quote-carousel .quote-card.is-right { transform: translateX(22%) rotateY(-32deg) scale(.92); z-index: 1; filter: brightness(.8) saturate(.92); }
+.quote-carousel .quote-card-nav { justify-content: center; }
+@media (max-width: 560px) { .quote-carousel-stage { height: 420px; } }
+@media (max-width: 560px) { .quote-carousel .quote-card { width: 64%; padding: 20px; } }
+@media (max-width: 560px) { .quote-carousel .quote-card.is-left { transform: translateX(-116%) rotateY(30deg) scale(.92); } }
+@media (max-width: 560px) { .quote-carousel .quote-card.is-right { transform: translateX(16%) rotateY(-30deg) scale(.92); } }
+@media (max-width: 560px) { .quote-carousel .quote-card-text { font-size: 21px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .quote-carousel .quote-card { transition: none; } }

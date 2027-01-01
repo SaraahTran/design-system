@@ -1,0 +1,69 @@
+HTML
+<div class="btn-demo">
+              <div class="btn-variant">
+                <span class="btn-variant-label">Gradient outline <span></span></span>
+                <div class="tab-example-row" id="demo-tabs-gradient">
+                  <button type="button" class="tab-gradient" aria-pressed="true">All</button>
+                  <button type="button" class="tab-gradient" aria-pressed="false">Saved</button>
+                  <button type="button" class="tab-gradient" aria-pressed="false">Food</button>
+                  <button type="button" class="tab-gradient" aria-pressed="false">Free</button>
+                </div>
+              </div>
+              <div class="btn-variant">
+                <span class="btn-variant-label">Solid outline <span></span></span>
+                <div class="tab-example-row" id="demo-tabs-solid">
+                  <button type="button" class="tab" aria-pressed="true">All</button>
+                  <button type="button" class="tab" aria-pressed="false">Saved</button>
+                  <button type="button" class="tab" aria-pressed="false">Food</button>
+                  <button type="button" class="tab" aria-pressed="false">Free</button>
+                </div>
+              </div>
+            </div>
+
+CSS
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.tab-example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tab-gradient { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; border: 3px solid transparent; padding: 8px 18px; background: var(--card-surface) padding-box, var(--main-gradient) border-box; color: var(--heading); font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.25; min-height: 40px; box-sizing: border-box; cursor: pointer; }
+.tab-gradient[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
+.tab { --tab-colour: var(--fill); display: flex; flex-shrink: 0; align-items: center; justify-content: center; white-space: nowrap; border-radius: 9999px; border: 3px solid var(--tab-colour); padding: 8px 12px; font-family: Poppins, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; min-height: 32px; box-sizing: border-box; cursor: pointer; }
+@media (min-width: 640px) { .tab { padding: 8px 14px; } }
+.tab[aria-pressed="true"] { background: var(--tab-colour); color: var(--fill-text); }
+.tab[aria-pressed="false"] { background: var(--card); color: var(--heading); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab-gradient { background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box, var(--main-gradient) border-box; color: #FFFFFF; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab[aria-pressed="false"] { background: var(--main-dark-pill); color: #FFFFFF; } }
+:root[data-theme="dark"] .tab-gradient { background: linear-gradient(var(--main-dark-pill), var(--main-dark-pill)) padding-box, var(--main-gradient) border-box; color: #FFFFFF; }
+:root[data-theme="dark"] .tab[aria-pressed="false"] { background: var(--main-dark-pill); color: #FFFFFF; }
+.tab:focus-visible, .tab-gradient:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab:focus-visible, :root:not([data-theme="light"]) .tab-gradient:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .tab:focus-visible, :root[data-theme="dark"] .tab-gradient:focus-visible { outline-color: var(--main-dark-focus); }
+.btn-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.btn-variant { display: flex; flex-direction: column; gap: 6px; }
+.btn-variant-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; }
+.btn-variant-label span { font-weight: 400; color: var(--muted); }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .anchor-nav button:hover,
+        :root:not([data-theme="light"]) .tab-gradient[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); } }
+:root[data-theme="dark"] .anchor-nav button:hover,
+      :root[data-theme="dark"] .tab-gradient[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--fill-text); }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.btn-variant { min-width: 0; }

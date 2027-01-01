@@ -1,0 +1,62 @@
+HTML
+<div class="dash-box dash-box--plain">
+            <div class="note-card-demo">
+              <div class="note-head"><b>Note title</b><span class="note-tag">#tag</span></div>
+              <ul class="note-list" data-note-list="">
+                <li><button type="button" class="note-tick" aria-pressed="true" aria-label="Untick First item"><span class="note-circle is-ticked">✓</span><span class="note-item is-ticked">First item</span></button></li>
+                <li><button type="button" class="note-tick" aria-pressed="false" aria-label="Tick off Second item"><span class="note-circle"></span><span class="note-item">Second item</span></button></li>
+                <li><button type="button" class="note-tick" aria-pressed="false" aria-label="Tick off Third item"><span class="note-circle"></span><span class="note-item">Third item</span></button></li>
+              </ul>
+              <p class="note-body">Note text sits at 15px, with <span class="note-tag">#hashtags</span> as little pills you can filter by.</p>
+            </div>
+          </div>
+
+CSS
+.dash-box { margin-top:14px;border:8px solid transparent;border-radius:20px;padding:20px;box-shadow:var(--shadow); background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#BCB9E0,#F1A9C1) border-box; }
+.dash-box--plain { border:0;background:var(--inner);box-shadow:none; }
+.note-card-demo { background:var(--card);border:1px solid var(--divider);border-radius:20px;padding:16px;box-shadow:var(--shadow-sm); }
+.note-head { display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--heading); }
+.note-tag { display:inline-block;border-radius:999px;border:1px solid var(--divider);background:var(--inner); padding:2px 8px;font-size:13px;font-weight:600;color:var(--main-search-icon); }
+.note-list { list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:6px; }
+.note-tick { display:flex;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;font:inherit; padding:4px 0;text-align:left;width:100%; }
+.note-circle { flex:none;width:20px;height:20px;border-radius:999px;border:2px solid var(--muted); display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--main-search-icon); }
+.note-circle.is-ticked { border-color:var(--main-search-icon); }
+.note-item { font-size:15px;color:var(--heading); }
+.note-item.is-ticked { opacity:.6;text-decoration:line-through; }
+.note-body { margin:0;font-size:15px;line-height:1.5;color:var(--muted); }
+.note-head { flex-wrap: wrap; }
+
+JS
+/* Dashboard specimens */
+        document.querySelectorAll("[data-mood-row] .mood-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var was = btn.getAttribute("aria-pressed") === "true";
+            btn.parentElement.querySelectorAll(".mood-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", was ? "false" : "true");
+          });
+        });
+        document.querySelectorAll("[data-journal-save]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var saved = btn.parentElement.querySelector("[data-journal-saved]");
+            if (saved) saved.hidden = false;
+          });
+        });
+        document.querySelectorAll("[data-train-tiles] .train-tile-head").forEach(function (head) {
+          head.addEventListener("click", function () {
+            var body = head.parentElement.querySelector(".train-tile-body");
+            var open = head.getAttribute("aria-expanded") === "true";
+            head.setAttribute("aria-expanded", open ? "false" : "true");
+            if (body) body.hidden = open;
+          });
+        });
+        document.querySelectorAll("[data-note-list] .note-tick").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var on = btn.getAttribute("aria-pressed") === "true";
+            btn.setAttribute("aria-pressed", on ? "false" : "true");
+            var circle = btn.querySelector(".note-circle");
+            var item = btn.querySelector(".note-item");
+            circle.classList.toggle("is-ticked", !on);
+            circle.textContent = on ? "" : "✓";
+            item.classList.toggle("is-ticked", !on);
+          });
+        });

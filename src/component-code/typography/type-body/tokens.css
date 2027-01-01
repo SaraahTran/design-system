@@ -1,0 +1,2 @@
+:root { --type-body: 17px; --type-body-line-height: 1.65; }
+@media (max-width: 899px) { :root { --type-body: 15.5px; --type-body-line-height: 1.55; } }

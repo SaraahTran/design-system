@@ -1,0 +1,11 @@
+type-h4 Web 15px · Mobile 14px
+
+Tokens
+:root { --type-h4: 15px; --type-h4-line-height: 1.3; }
+@media (max-width: 899px) { :root { --type-h4: 14px; } }
+
+HTML
+<span class="spec-h4">Heading 4</span>
+
+CSS
+.spec-h4 { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-h4); font-weight: 600; color: var(--heading); line-height: var(--type-h4-line-height); letter-spacing: -0.03em; }

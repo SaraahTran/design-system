@@ -1,0 +1,221 @@
+HTML
+<p class="detail">One generic search bar, revealed by its icon or always visible.</p>
+            <div class="search-demo">
+              <span class="search-demo-label">Reveal interaction</span>
+              <div class="reveal-demo-head">
+                <span class="reveal-demo-title">Page title</span>
+                <button type="button" class="std-search-toggle" id="std-search-toggle" aria-expanded="false" aria-label="Open search" aria-controls="std-search-wrap">
+                  <svg class="std-icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <svg class="std-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden=""><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+              </div>
+              <div class="std-search-wrap" id="std-search-wrap" hidden="">
+                <label class="std-search-bar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <input type="search" id="std-search-field" placeholder="Search…" aria-label="Search">
+                  <button type="button" class="std-search-clear" data-std-clear="" aria-label="Clear search" hidden=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                </label>
+              </div>
+              <span class="search-demo-label search-demo-label--spaced">Always visible</span>
+              <div class="floating-demo">
+                <label class="std-search-bar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <input type="search" id="floating-search-field" placeholder="Search…" aria-label="Search">
+                  <button type="button" class="std-search-clear" data-std-clear="" aria-label="Clear search" hidden=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                </label>
+              </div>
+            </div>
+
+CSS
+:root[data-bg-choice="dark-gradient"] .bg-body h3,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+:root[data-bg-choice="dark-gradient"] .bg-body .used,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail,
+      :root[data-bg-choice="dark-gradient"] .bg-stops { color: #FFFFFF; }
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.bg-body .detail { margin: 0; font-size: 13px; color: var(--muted); }
+.bg-body .detail b { color: var(--heading); font-weight: 600; }
+.btn-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.btn-card .detail b { color: var(--heading); font-weight: 600; }
+.tag-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.tag-card .detail b { color: var(--heading); font-weight: 600; }
+.search-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.search-card .detail b { color: var(--heading); font-weight: 600; }
+.search-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; }
+.reveal-demo-head { position: relative; text-align: center; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+.reveal-demo-title { font-size: 20px; font-weight: 600; color: var(--heading); letter-spacing: -0.03em; }
+.std-search-toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: #1C1F24; cursor: pointer; padding: 8px; }
+.std-search-toggle svg { flex: none; display: block; }
+.std-search-toggle svg[hidden] { display: none; }
+.std-search-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .std-search-toggle { color: var(--main-dark-accent-text); } }
+:root[data-theme="dark"] .std-search-toggle { color: var(--main-dark-accent-text); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .std-search-toggle:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .std-search-toggle:focus-visible { outline-color: var(--main-dark-focus); }
+.std-search-wrap { margin-top: 8px; }
+.std-search-wrap[hidden] { display: none; }
+.std-search-bar { display: flex; align-items: center; gap: 10px; width: 100%; height: 60px; padding: 16px; border-radius: 16px; border: 4px solid transparent; background: linear-gradient(#ffffff, #ffffff) padding-box, var(--main-gradient) border-box; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); color: #1C1F24; font-family: "Poppins", ui-sans-system, system-ui, sans-serif; }
+.std-search-bar > svg { flex: none; display: block; color: var(--main-search-icon); }
+.std-search-bar input { flex: 1; min-width: 0; border: 0; background: transparent; font-family: "Poppins", ui-sans-system, system-ui, sans-serif; font-size: 13px; font-weight: 400; line-height: 18px; letter-spacing: -0.01em; color: #1C1F24; outline: none; min-height: 0; padding: 0; -webkit-appearance: none; appearance: none; }
+.std-search-bar input:focus,
+      .std-search-bar input:focus-visible { outline: none; }
+.std-search-bar input::placeholder { color: #5F6566; opacity: 1; }
+.std-search-bar input::-webkit-search-cancel-button,
+      .std-search-bar input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.std-search-clear { flex: none; width: 20px; height: 20px; min-height: 20px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: #5F6566; cursor: pointer; padding: 0; }
+.std-search-clear[hidden] { display: none; }
+.std-search-clear:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search-demo-label { display: block; font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin: 0 0 8px; }
+.search-demo-label span { font-weight: 400; color: var(--muted); }
+.floating-demo { border-radius: 16px; padding: 12px; min-height: 108px; background: linear-gradient(135deg, color-mix(in srgb, var(--main-light) 70%, transparent), color-mix(in srgb, var(--main-medium) 55%, transparent) 45%, color-mix(in srgb, var(--main-dark) 45%, transparent)); }
+:root[data-main-theme="white"] .floating-demo { background: linear-gradient(135deg, #F6F6F8, #E6E8F5 55%, #F6F6F8); }
+.event-card .spec-details-body > p.detail { margin-bottom: 0; }
+.event-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.event-card .detail b { color: var(--heading); font-weight: 600; }
+.tabs-demo-group .search-demo-label { margin: 0; }
+.anim-demo .search-demo-label { margin: 0; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .floating-demo { background: radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%), radial-gradient(60% 80% at 96% 10%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%), linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep)); } }
+:root[data-theme="dark"] .floating-demo { background: radial-gradient(70% 90% at 8% 0%, color-mix(in srgb, var(--main-dark-accent) 34%, transparent), transparent 100%), radial-gradient(60% 80% at 96% 10%, color-mix(in srgb, var(--main-dark-heading) 18%, transparent), transparent 100%), linear-gradient(180deg, var(--main-dark-frame), color-mix(in srgb, var(--main-dark-frame) 55%, #24273A) 55%, var(--main-dark-deep)); }
+.btn-card .detail, .search-card .detail, .event-card .detail { margin-bottom: 12px; }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.search-demo-label--spaced { margin-top: 16px; }
+@media (min-width: 900px) { .search-demo, .anim-demo { max-width: 820px; margin-inline: auto; } }
+input[type="search"]:focus, input[type="search"]:focus-visible,
+      input[type="text"]:focus, input[type="text"]:focus-visible,
+      input[type="email"]:focus, input[type="email"]:focus-visible,
+      textarea:focus, textarea:focus-visible,
+      .std-search-bar input:focus, .std-search-bar input:focus-visible,
+      .cal-search-bar input:focus, .cal-search-bar input:focus-visible,
+      .m3-field-input:focus, .m3-field-input:focus-visible,
+      .journal-notes:focus, .journal-notes:focus-visible { outline:none !important; box-shadow:none !important; border:none; }
+.std-search-bar:focus-within, .cal-search-bar:focus-within { outline:none;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1); }
+@media (pointer:coarse) { .std-search-bar input, .cal-search-bar input { font-size:16px; line-height:22px; transform:scale(.8125); transform-origin:left center; width:123.08%; flex:none; margin-right:-23.08%; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-main-theme="white"] .floating-demo { background: #101216; } }
+:root[data-theme="dark"][data-main-theme="white"] .floating-demo { background: #101216; }
+:root[data-main-theme="white"] .floating-demo { background: #F6F6F8; }
+:root[data-bg-choice="dark-gradient"] .bg-body h2.item-title,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+@media (min-width: 900px) { .bg-body .detail:has(.stop) { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; } }
+@media (min-width: 900px) { .bg-body .detail .stop { padding: 2px 7px 2px 3px; min-height: 26px; font-size: 11.5px; gap: 4px; } }
+@media (min-width: 900px) { .bg-body .detail .stop i { width: 13px; height: 13px; } }
+.std-search-bar { background: #FFFFFF; border: 4px solid var(--main-dark); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .std-search-bar { background: #FFFFFF; border-color: var(--main-dark-accent); color: #1C1F24; } }
+:root[data-theme="dark"] .std-search-bar { background: #FFFFFF; border-color: var(--main-dark-accent); color: #1C1F24; }
+.site-search-icon,
+.std-search-toggle,
+.cal-search-toggle { color: #1C1F24; }
+.std-search-bar > svg { color: #1C1F24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-search-icon,
+  :root:not([data-theme="light"]) .std-search-toggle,
+  :root:not([data-theme="light"]) .cal-search-toggle { color: #FFFFFF; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .std-search-bar > svg { color: #1C1F24; } }
+:root[data-theme="dark"] .site-search-icon,
+:root[data-theme="dark"] .std-search-toggle,
+:root[data-theme="dark"] .cal-search-toggle { color: #FFFFFF; }
+:root[data-theme="dark"] .std-search-bar > svg { color: #1C1F24; }
+.std-search-bar:focus-within,
+.cal-search-bar:focus-within { outline: 3px solid var(--main-dark); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-search input:focus,
+  :root:not([data-theme="light"]) .site-search input:focus-visible,
+  :root:not([data-theme="light"]) .std-search-bar:focus-within,
+  :root:not([data-theme="light"]) .cal-search-bar:focus-within { outline-color: var(--main-dark-accent); } }
+:root[data-theme="dark"] .site-search input:focus,
+:root[data-theme="dark"] .site-search input:focus-visible,
+:root[data-theme="dark"] .std-search-bar:focus-within,
+:root[data-theme="dark"] .cal-search-bar:focus-within { outline-color: var(--main-dark-accent); }
+
+JS
+/* Search: the icon toggles the bar, closing clears the
+         text. The clear x inside each bar empties the text and
+         the bar stays open. */
+      var stdToggle = document.getElementById("std-search-toggle");
+      var stdWrap = document.getElementById("std-search-wrap");
+      var stdField = document.getElementById("std-search-field");
+      if (stdToggle && stdWrap && stdField) {
+        var stdIconSearch = stdToggle.querySelector(".std-icon-search");
+        var stdIconClose = stdToggle.querySelector(".std-icon-close");
+        stdToggle.addEventListener("click", function () {
+          var open = stdToggle.getAttribute("aria-expanded") === "true";
+          if (open) {
+            stdField.value = "";
+            stdField.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          stdToggle.setAttribute("aria-expanded", open ? "false" : "true");
+          stdToggle.setAttribute("aria-label", open ? "Open search" : "Close search");
+          stdWrap.hidden = open;
+          if (stdIconSearch) stdIconSearch.toggleAttribute("hidden", !open);
+          if (stdIconClose) stdIconClose.toggleAttribute("hidden", open);
+          if (!open) stdField.focus();
+        });
+      }
+      document.querySelectorAll("[data-std-clear]").forEach(function (clearBtn) {
+        var bar = clearBtn.closest(".std-search-bar");
+        var field = bar ? bar.querySelector("input") : null;
+        if (!field) return;
+        field.addEventListener("input", function () { clearBtn.hidden = field.value === ""; });
+        clearBtn.addEventListener("click", function () {
+          field.value = "";
+          clearBtn.hidden = true;
+          field.focus();
+        });
+      });
+
+      /* ---------- Dropdown component specimen ---------- */
+      var dropdownToggle = document.getElementById("dropdown-toggle");
+      if (dropdownToggle) {
+        dropdownToggle.addEventListener("click", function () {
+          var expanded = dropdownToggle.getAttribute("aria-expanded") === "true";
+          var panel = document.getElementById(dropdownToggle.getAttribute("aria-controls"));
+          dropdownToggle.setAttribute("aria-expanded", expanded ? "false" : "true");
+          if (panel) panel.hidden = expanded;
+        });
+      }
+
+      /* ---------- Tabs component specimen ----------
+         One selected per group. The selected pill is a single
+         indicator that slides between tabs (Watchlist animation):
+         translateX to the selected tab's left edge, scaleX to its
+         width, transform-origin left centre, transform only.
+         The Watched / Want to watch panes crossfade with a soft
+         slide in the direction of travel; panes are stacked, so
+         nothing jumps. Colours come from CSS and switch with the
+         mode (light in light mode, Watchlist dark in dark mode). */
+      document.querySelectorAll(".pill-tabs").forEach(function (group) {
+        var tabs = Array.prototype.slice.call(group.querySelectorAll("button"));
+        var indicator = group.querySelector(".pill-tab-indicator");
+        function placeIndicator() {
+          if (!indicator || !tabs.length) return;
+          var selected = group.querySelector('button[aria-selected="true"]') || tabs[0];
+          var first = tabs[0];
+          if (!selected || !first.offsetWidth) return;
+          indicator.style.width = first.offsetWidth + "px";
+          indicator.style.transform =
+            "translateX(" + selected.offsetLeft + "px) scaleX(" +
+            (selected.offsetWidth / first.offsetWidth) + ")";
+          indicator.style.opacity = "1";
+        }
+        placeIndicator();
+        requestAnimationFrame(function () { group.classList.add("is-ready"); });

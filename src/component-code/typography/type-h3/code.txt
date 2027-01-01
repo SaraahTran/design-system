@@ -1,0 +1,13 @@
+type-h3 Web 16px · Mobile 15px
+
+Tokens
+:root { --type-h3: 16px; --type-h3-line-height: 1.25; }
+@media (max-width: 899px) { :root { --type-h3: 15px; } }
+
+HTML
+<span class="spec-h3">Heading 3</span>
+
+CSS
+.spec-h3 { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-h3); font-weight: 600; color: #1C1F24; line-height: var(--type-h3-line-height); letter-spacing: -0.03em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-h3 { color: var(--main-dark-heading); } }
+:root[data-theme="dark"] .spec-h3 { color: var(--main-dark-heading); }

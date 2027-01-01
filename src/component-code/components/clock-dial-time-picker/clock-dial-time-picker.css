@@ -1,0 +1,39 @@
+.time-picker { background: var(--inner); border-radius: 20px; padding: 24px; margin-top: 12px; }
+.time-fields-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.time-separator { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 40px; font-weight: 600; color: var(--heading); line-height: 1; flex: none; }
+.time-period { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.time-period-btn { width: 52px; min-height: 48px; border: none; border-radius: 999px; background: var(--card-surface); color: var(--heading); font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; padding: 0; transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+.time-period-btn:active { transform: scale(0.97); }
+.time-period-btn[aria-pressed="true"] { background: var(--selected-fill); color: var(--selected-text); }
+.time-period-btn:focus-visible, .time-mode-toggle:focus-visible,
+      .time-selector:focus-visible, .time-scroll-field:focus-visible,
+      .time-dial:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .time-period-btn:focus-visible,
+        :root:not([data-theme="light"]) .time-mode-toggle:focus-visible,
+        :root:not([data-theme="light"]) .time-selector:focus-visible,
+        :root:not([data-theme="light"]) .time-scroll-field:focus-visible,
+        :root:not([data-theme="light"]) .time-dial:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .time-period-btn:focus-visible,
+      :root[data-theme="dark"] .time-mode-toggle:focus-visible,
+      :root[data-theme="dark"] .time-selector:focus-visible,
+      :root[data-theme="dark"] .time-scroll-field:focus-visible,
+      :root[data-theme="dark"] .time-dial:focus-visible { outline-color: var(--main-dark-focus); }
+.time-mode-toggle { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; min-height: 48px; margin-top: 16px; padding: 0; border: none; border-radius: 999px; background: transparent; color: var(--heading); cursor: pointer; transition: transform .15s ease; }
+.time-mode-toggle:active { transform: scale(0.97); }
+.time-selector { flex: 1 1 96px; max-width: 96px; min-width: 72px; height: 80px; min-height: 80px; border: none; border-radius: 16px; background: var(--card-surface); color: var(--heading); font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 40px; font-weight: 600; cursor: pointer; padding: 0; transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+.time-selector:active { transform: scale(0.97); }
+.time-selector[aria-pressed="true"] { background: var(--selected-fill); color: var(--selected-text); font-weight: 600; }
+.time-dial { position: relative; width: 256px; height: 256px; max-width: 100%; aspect-ratio: 1; margin: 20px auto 0; border-radius: 50%; background: var(--card-surface); touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.time-input-field { flex: 1 1 96px; max-width: 96px; min-width: 72px; display: flex; flex-direction: column; gap: 6px; font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--heading); }
+.time-input-field input { width: 100%; height: 72px; min-height: 72px; border: none; border-radius: 16px; background: var(--card-surface); color: var(--heading); font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 40px; font-weight: 600; text-align: center; padding: 0; box-sizing: border-box; }
+.time-input-field input:focus { outline: none; }
+.time-input-field input:focus-visible { outline: none; box-shadow: none; border: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .time-input-field input:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .time-input-field input:focus-visible { outline-color: var(--main-dark-focus); }
+@media (prefers-reduced-motion: reduce) { .time-period-btn, .time-mode-toggle, .time-selector,
+        .time-scroll-row { transition: none; } }
+.time-picker { padding: clamp(12px, 4vw, 24px); box-sizing: border-box; max-width: 100%; }
+.time-fields-row { flex-wrap: wrap; max-width: 100%; }
+.time-selector { flex: 1 1 64px; min-width: 56px; }
+.time-period-btn { width: 48px; }
+.time-dial { width: min(256px, 100%); height: auto; aspect-ratio: 1; }

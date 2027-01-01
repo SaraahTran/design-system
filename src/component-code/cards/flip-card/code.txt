@@ -1,0 +1,232 @@
+HTML
+<button type="button" class="flight-flip-demo" data-flight-flip="" aria-pressed="false" aria-label="Flip Card front, Melbourne to Sydney, 1 Jan 2026. Tap to flip to the boarding pass.">
+            <span class="flight-flip-inner" data-flight-inner="">
+              <span class="flight-face-demo flight-front-demo" data-flight-front="">
+                <span class="flight-date-pill">1 Jan 2026 · XX 000</span>
+                <span class="flight-route-bar">
+                  <span><b>MEL</b><i>9:00 AM</i><i>Melbourne</i></span>
+                  <span class="flight-route-line" aria-hidden="true"><span class="flight-plane-circle"><span>✈</span></span></span>
+                  <span class="flight-route-right"><b>SYD</b><i>10:25 AM</i><i>Sydney</i></span>
+                </span>
+              </span>
+              <span class="flight-face-demo flight-back-demo" data-flight-back="" aria-hidden="true">
+                <span class="pass-top">
+                  <span class="pass-head"><b>Airline</b><span class="pass-class"><i>Class</i><b>ECONOMY</b></span></span>
+                  <span class="pass-route"><span><i>Melbourne</i><b>MEL</b><em>9:00 AM</em></span><span class="pass-plane" aria-hidden="true">✈</span><span class="flight-route-right"><i>Sydney</i><b>SYD</b><em>10:25 AM</em></span></span>
+                  <span class="pass-fields"><span>Passenger<b>Passenger name</b></span><span>Date<b>1 Jan 2026</b></span><span>Flight<b>XX 000</b></span><span class="pass-field-right">Seat<b>00A</b></span></span>
+                  <span class="pass-fields"><span>Terminal<b>-</b></span><span>Gate<b>-</b></span><span>Group<b>-</b></span><span class="pass-field-right">Boarding<b>-</b></span></span>
+                </span>
+                <span class="pass-perforation" aria-hidden="true"><span></span><span></span></span>
+                <span class="pass-stub" data-pass-stub="">
+                  <span class="pass-barcode" aria-hidden="true"><span style="width:6px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:8px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:6px"></span><span style="width:4px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:8px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:6px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:8px"></span><span style="width:2px"></span><span style="width:6px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:2px"></span><span style="width:6px"></span><span style="width:2px"></span><span style="width:4px"></span><span style="width:8px"></span></span>
+                  <span class="pass-code">MEL · SYD · XX000</span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+CSS
+.flight-flip-demo { margin-top:14px;display:block;width:100%;border:0;background:transparent; padding:0;cursor:pointer;font:inherit;text-align:left;perspective:1400px; }
+.flight-flip-inner { display:grid;transform-style:preserve-3d; transition:transform 0.72s cubic-bezier(0.3,0.7,0.3,1); }
+.flight-flip-inner.flipped { transform:rotateY(180deg); }
+.flight-face-demo { grid-area:1/1;min-width:0;display:block;border-radius:24px;overflow:hidden; backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box; }
+.flight-front-demo { position:relative;aspect-ratio:4/5;height:100%; background:linear-gradient(165deg,#9ED0FF,#7E93E0 55%,#494B76); box-shadow:0 18px 38px rgba(28,31,36,.22); }
+.flight-date-pill { position:absolute;left:12px;top:12px;border-radius:999px;padding:6px 12px; background:rgba(255,255,255,.92);font-size:13px;font-weight:600;line-height:1.2;color:#1C1F24; }
+.flight-route-bar { position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px; border-radius:18px;background:#fff;padding:12px 16px;color:#1C1F24; box-shadow:0 8px 24px rgba(28,31,36,.18); }
+.flight-route-bar b { display:block;font-size:19px;font-weight:600;line-height:1.15;letter-spacing:-0.03em; }
+.flight-route-bar i { display:block;font-style:normal;font-size:13px;font-weight:400;line-height:1.3;color:#6B6B6B; }
+.flight-route-bar i:first-of-type { font-size:14px;font-weight:600;line-height:1.35;color:#1C1F24; }
+.flight-route-line { position:relative;margin:0 4px;flex:1;border-top:2px dotted #C9CCD4; }
+.flight-plane-circle { position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px; border-radius:50%;background:#001666;color:#fff;display:flex;align-items:center;justify-content:center; font-size:15px;line-height:1; }
+.flight-plane-circle span { transform:rotate(45deg);display:inline-block; }
+.flight-route-right { text-align:right;margin-left:auto; }
+.flight-back-demo { transform:rotateY(180deg);background:#001666;color:#fff;display:flex;flex-direction:column; }
+.pass-top { position:relative;flex:1;overflow:hidden;border-radius:26px 26px 0 0;padding:16px 20px 20px; background:#001666;box-shadow:0 18px 38px rgba(0,0,0,.30);box-sizing:border-box; }
+.pass-head { display:flex;align-items:flex-start;justify-content:space-between; }
+.pass-head>b { font-size:18px;font-weight:600;line-height:1.1;letter-spacing:-0.03em; }
+.pass-class { text-align:right; }
+.pass-class i { display:block;font-style:normal;font-size:13px;font-weight:600;text-transform:uppercase; letter-spacing:-0.01em;color:rgba(255,255,255,.75); }
+.pass-class b { font-size:16px;font-weight:600;line-height:1.2; }
+.pass-route { margin-top:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px; }
+.pass-route i { display:block;font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:-0.01em; }
+.pass-route b { display:block;font-size:38px;font-weight:600;line-height:1.05;letter-spacing:-0.03em; }
+.pass-route em { display:block;font-style:normal;font-size:17px;font-weight:400;line-height:1.3; }
+.pass-plane { font-size:34px;line-height:1;margin-top:26px;display:inline-block;transform:rotate(38deg); }
+.pass-fields { margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px; font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:-0.01em;color:rgba(255,255,255,.75); }
+.pass-fields b { display:block;margin-top:0;font-size:16px;font-weight:600;line-height:1.25;color:#fff;text-transform:none;letter-spacing:-0.01em; }
+.pass-field-right { text-align:right; }
+.pass-perforation { position:relative;background:#001666;border-top:2px dashed rgba(255,255,255,.55); }
+.pass-perforation span { position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:#ECECEF; }
+.pass-perforation span:first-child { left:-11px; }
+.pass-perforation span:last-child { right:-11px; }
+.pass-stub { display:block;background:#001666;border-radius:0 0 26px 26px;padding:16px 20px 20px; transform-origin:50% 0;will-change:transform;box-shadow:0 18px 38px rgba(0,0,0,.30);box-sizing:border-box; }
+.pass-stub.stub-tear { animation:stub-tear 0.95s cubic-bezier(0.22,1,0.36,1) both; }
+.pass-barcode { display:flex;height:48px;align-items:stretch;justify-content:center;gap:3px; border-radius:8px;background:#fff;padding:8px 16px;box-sizing:border-box; }
+.pass-barcode span { background:#1C1F24;border-radius:1px; }
+.pass-code { display:block;margin-top:8px;text-align:center;font-size:15px;font-weight:600;letter-spacing:.3em; }
+@media (prefers-reduced-motion: reduce) { .flight-flip-inner { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .pass-stub.stub-tear { animation:none; } }
+@media (min-width: 900px) { .flight-flip-demo { max-width: 420px; margin-left: auto; margin-right: auto; } }
+.flight-flip-demo { max-width: min(420px, 100%); margin-inline: auto; box-sizing: border-box; }
+.flight-route-bar { flex-wrap: wrap; }
+#cards .flight-flip-demo,
+#cards .fan-wrap,
+#cards .up-card,
+#cards .resource-card,
+#cards .dark-panel,
+#cards .scroll-media.browser-window { margin-inline: auto; }
+
+JS
+        /* Travel specimens */
+        document.querySelectorAll("[data-globe-chip]").forEach(function (chip) {
+          chip.setAttribute("aria-pressed", "false");
+          chip.addEventListener("click", function () {
+            var on = chip.getAttribute("aria-pressed") === "true";
+            chip.parentElement.querySelectorAll("[data-globe-chip]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", on ? "false" : "true");
+          });
+        });
+        document.querySelectorAll("[data-stamp-book-toggle] button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var wrap = btn.closest(".stamp-book-demo");
+            wrap.querySelectorAll("[data-book-mode]").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            wrap.querySelector("[data-stamp-grid]").classList.toggle("is-year", btn.getAttribute("data-book-mode") === "year");
+          });
+        });
+        /* Flip Card: Travel FlipFlightCard behaviour. Tap flips
+           front to boarding-pass back and back again, stub tears
+           mid-flip at 380ms, a swipe over 12px does not flip. */
+        document.querySelectorAll("[data-flight-flip]").forEach(function (card) {
+          var inner = card.querySelector("[data-flight-inner]");
+          var front = card.querySelector("[data-flight-front]");
+          var back = card.querySelector("[data-flight-back]");
+          var stub = card.querySelector("[data-pass-stub]");
+          var flipped = false, downX = null, tearTimer = null;
+          function flip() {
+            if (tearTimer) clearTimeout(tearTimer);
+            if (!flipped) {
+              tearTimer = setTimeout(function () {
+                if (stub) { stub.classList.remove("stub-tear"); void stub.offsetWidth; stub.classList.add("stub-tear"); }
+              }, 380);
+            }
+            flipped = !flipped;
+            inner.classList.toggle("flipped", flipped);
+            card.setAttribute("aria-pressed", flipped ? "true" : "false");
+            card.setAttribute("aria-label", flipped
+              ? "Flip Card boarding pass, Melbourne to Sydney. Tap to flip back to the front."
+              : "Flip Card front, Melbourne to Sydney, 1 Jan 2026. Tap to flip to the boarding pass.");
+            front.setAttribute("aria-hidden", flipped ? "true" : "false");
+            back.setAttribute("aria-hidden", flipped ? "false" : "true");
+            card.setAttribute("data-flipped", flipped ? "true" : "false");
+          }
+          card.addEventListener("pointerdown", function (e) { downX = e.clientX; });
+          card.addEventListener("click", function (e) {
+            if (downX !== null && Math.abs(e.clientX - downX) > 12) return;
+            flip();
+          });
+        });
+        /* Rating stars: Restaurants RatingStars behaviour.
+           Ten stars, peek wave on hover or press-drag, release
+           commits, tap cycle full to half to clear, committed
+           star pops to 1.3 over 300ms. */
+        document.querySelectorAll("[data-rating]").forEach(function (group) {
+          var stars = Array.prototype.slice.call(group.querySelectorAll("[data-rating-star]"));
+          var note = group.parentElement.querySelector("[data-rating-note]");
+          var value = 8.5, hover = null, settled = false, pressing = null;
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function isExact(a, b) { return Math.abs(a - b) < 0.001; }
+          function render() {
+            var previewing = hover !== null && !settled;
+            var shown = previewing ? hover : value;
+            stars.forEach(function (s, i) {
+              var n = i + 1;
+              var isFull = shown >= n - 0.001;
+              var isHalf = !previewing && !isFull && shown > n - 1 + 0.001 && shown < n - 0.001;
+              var isTopFull = isExact(value, n), isTopHalf = isExact(value, n - 0.5);
+              var fill = s.querySelector(".rating-star-fill");
+              if (fill) fill.style.clipPath = isFull ? "inset(0 0 0 0)" : (isHalf ? "inset(0 50% 0 0)" : "inset(0 100% 0 0)");
+              var glyph = s.querySelector(".rating-star-glyph");
+              if (glyph) glyph.style.filter = (isFull || isHalf) ? "drop-shadow(0 2px 4px rgba(245, 179, 1, 0.18))" : "none";
+              var lift = s.querySelector(".rating-star-lift");
+              if (lift) {
+                var lifted = previewing && !reduce && hover !== null && n <= hover;
+                lift.style.transform = lifted
+                  ? "translateY(" + (-6 * Math.max(0.25, 1 - (hover - n) * 0.22)) + "px) scale(" + (n === hover ? 1.15 : 1) + ")"
+                  : "translateY(0px) scale(1)";
+              }
+              s.setAttribute("aria-checked", (isTopFull || isTopHalf) ? "true" : "false");
+              s.setAttribute("aria-label", isTopFull
+                ? "Rated " + n + " out of 10, tap again for a half star"
+                : isTopHalf ? "Rated " + (n - 0.5) + " out of 10, tap again to clear"
+                : "Rate " + n + " out of 10");
+            });
+            if (note) note.textContent = value ? value + " / 10" : "";
+            group.setAttribute("data-rating-value", String(value));
+          }
+          function setHover(n) {
+            if (n === hover) return;
+            hover = n;
+            if (n !== null) settled = false;
+            render();
+          }
+          function starAt(x, y) {
+            var best = null, bestDist = Infinity, bestDy = Infinity;
+            stars.forEach(function (el, i) {
+              var r = el.getBoundingClientRect();
+              var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+              var dist = dx * dx + dy * dy;
+              if (dist < bestDist) { bestDist = dist; bestDy = Math.abs(dy); best = i + 1; }
+            });
+            return bestDy > 48 ? null : best;
+          }
+          function commitTap(n) {
+            if (isExact(value, n)) value = n - 0.5;
+            else if (isExact(value, n - 0.5)) value = 0;
+            else value = n;
+            settled = true;
+            render();
+            var glyph = stars[n - 1] && stars[n - 1].querySelector(".rating-star-glyph");
+            if (glyph && !reduce && glyph.animate) {
+              glyph.getAnimations().forEach(function (a) { a.cancel(); });
+              glyph.animate([
+                { transform: "scale(1)", easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+                { transform: "scale(1.3)", offset: 0.35, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+                { transform: "scale(1)" }
+              ], { duration: 300 });
+            }
+          }
+          group.addEventListener("pointerdown", function (e) {
+            e.stopPropagation();
+            if (!e.isPrimary || e.button !== 0 || pressing !== null) return;
+            try { group.setPointerCapture(e.pointerId); } catch (err) {}
+            pressing = e.pointerId;
+            setHover(starAt(e.clientX, e.clientY));
+          });
+          group.addEventListener("pointermove", function (e) {
+            e.stopPropagation();
+            if (pressing !== null && e.pointerId !== pressing) return;
+            if (pressing === null && e.pointerType !== "mouse") return;
+            setHover(starAt(e.clientX, e.clientY));
+          });
+          group.addEventListener("pointerup", function (e) {
+            e.stopPropagation();
+            if (pressing === null || e.pointerId !== pressing) return;
+            pressing = null;
+            if (hover !== null) commitTap(hover);
+            if (e.pointerType !== "mouse") setHover(null); else render();
+          });
+          group.addEventListener("pointercancel", function (e) {
+            e.stopPropagation();
+            if (e.pointerId !== pressing) return;
+            pressing = null; setHover(null);
+          });
+          group.addEventListener("pointerleave", function () {
+            if (pressing === null) setHover(null);
+          });
+          stars.forEach(function (s, i) {
+            s.addEventListener("click", function (e) { if (e.detail === 0) commitTap(i + 1); });
+          });
+          render();
+        });

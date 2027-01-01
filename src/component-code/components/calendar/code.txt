@@ -1,0 +1,141 @@
+HTML
+<div class="cal-demo" id="cal-demo">
+            <div class="cal-box">
+              <div class="cal-head">
+                <h3 class="cal-heading"><span aria-hidden="true">🗓️ </span>Calendar</h3>
+                <button type="button" class="cal-search-toggle" id="cal-search-toggle" aria-expanded="false" aria-controls="cal-search" aria-label="Search events">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </button>
+              </div>
+              <div class="cal-search" id="cal-search" hidden="">
+                <label class="cal-search-bar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <input type="search" id="cal-search-input" placeholder="Search events…" aria-label="Search events" autocomplete="off">
+                </label>
+                <ul class="dash-event-list cal-search-results" id="cal-search-results" aria-label="Search results"></ul>
+                <p class="cal-search-empty" id="cal-search-empty" hidden="">No events match that search.</p>
+              </div>
+              <div class="cal-month-row">
+                <button type="button" class="cal-arrow" id="cal-prev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" class="cal-month-btn" id="cal-month-btn" aria-haspopup="dialog" aria-label="Change month and year, currently January 2027">Jan 2027</button>
+                <button type="button" class="cal-arrow" id="cal-next" aria-label="Next month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <div class="cal-tags" id="cal-tags" role="group" aria-label="Calendar categories"></div>
+              <div class="cal-grid-panel">
+                <div class="cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                <div class="cal-grid" id="cal-grid"></div>
+              </div>
+              <div class="cal-day-detail" id="cal-day-detail">
+                <div class="cal-day-clip"><div class="cal-day-inner" id="cal-day-inner"></div></div>
+              </div>
+            </div>
+            <div class="cal-picker-backdrop" id="cal-picker" hidden="">
+              <div class="cal-picker" role="dialog" aria-modal="true" aria-label="Select date">
+                <h3 class="cal-picker-title">Select date</h3>
+                <div class="cal-picker-cols">
+                  <div class="cal-picker-list" id="cal-picker-months" aria-label="Month"></div>
+                  <div class="cal-picker-list" id="cal-picker-years" aria-label="Year"></div>
+                </div>
+                <div class="cal-picker-actions">
+                  <button type="button" class="cal-picker-cancel" id="cal-picker-cancel">Cancel</button>
+                  <button type="button" class="cal-picker-ok" id="cal-picker-ok">OK</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+CSS
+.dash-event-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.cal-demo { margin-top:14px; position:relative; }
+.cal-box { background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,#F1A9C1,#F7CBD9) border-box; border:8px solid transparent; border-radius:20px; padding:20px; box-shadow:var(--shadow); }
+.cal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.cal-heading, .dash-box-heading { margin:0; font-size:25px; font-weight:600; line-height:1.2; letter-spacing:-0.03em; color:var(--heading); }
+.cal-search-toggle { flex:none; margin:-4px -8px 0 0; padding:8px; border:0; border-radius:999px; background:transparent; color:var(--heading); cursor:pointer; display:flex; }
+.cal-search { padding-top:12px; }
+.cal-search-bar { display:flex; align-items:center; gap:10px; height:60px; padding:16px; box-sizing:border-box; border-radius:16px; color:var(--main-search-icon); background:linear-gradient(var(--card),var(--card)) padding-box, linear-gradient(135deg,#7E6FD0 0%,#BCB9E0 48%,#8F83D8 100%) border-box; border:4px solid transparent; box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1); font-family:"Poppins",system-ui,sans-serif; }
+.cal-search-bar input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:13px; line-height:18px; color:var(--heading); }
+.cal-search-results { margin-top:16px; }
+.cal-search-empty { margin:16px 0 0; font-size:14px; color:var(--muted); }
+.cal-month-row { margin-top:4px; display:flex; align-items:center; justify-content:center; gap:4px; }
+.cal-arrow { width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; border:0; border-radius:999px; background:transparent; color:var(--heading); cursor:pointer; transition:background-color .2s ease-out, transform .2s ease-out; }
+.cal-arrow:hover { background:var(--inner); }
+.cal-arrow:active { transform:scale(.9); }
+.cal-month-btn { border:0; background:transparent; cursor:pointer; padding:4px 12px; border-radius:999px; font:inherit; font-size:25px; font-weight:600; line-height:1.2; letter-spacing:-0.03em; color:var(--heading); transition:background-color .2s ease-out, transform .2s ease-out; }
+.cal-month-btn:hover { background:var(--inner); }
+.cal-month-btn:active { transform:scale(.95); }
+.cal-tags { margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; }
+.cal-grid-panel { margin-top:16px; border-radius:24px; background:var(--inner); padding:8px; }
+.cal-dow, .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; }
+@media (min-width:640px) { .cal-dow,.cal-grid { gap:8px; } }
+.cal-dow span { padding:4px 0; font-size:12px; font-weight:600; letter-spacing:-0.01em; color:var(--heading); }
+.cal-day-detail { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows 340ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,visibility 0s linear 340ms; }
+.cal-day-detail.is-open { grid-template-rows:1fr; opacity:1; visibility:visible; transition:grid-template-rows 340ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,visibility 0s; }
+.cal-day-clip { overflow:hidden; min-height:0; }
+.cal-day-inner { padding-top:16px; }
+.cal-picker-backdrop { position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.4); padding:16px; animation:cal-fade-in 220ms ease-out both; }
+.cal-picker-backdrop[hidden] { display:none; }
+.cal-picker { width:min(448px,100%); background:var(--card); border-radius:24px; padding:20px; animation:cal-pop-in 300ms cubic-bezier(.22,1,.36,1) both; box-shadow:var(--shadow); }
+.cal-picker-title { margin:0; text-align:center; font-size:25px; font-weight:600; line-height:1.2; letter-spacing:-0.03em; color:var(--heading); }
+.cal-picker-cols { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.cal-picker-list { height:176px; overflow-y:auto; overscroll-behavior:contain; padding:68px 0; box-sizing:border-box; }
+.cal-picker-list button { display:block; width:100%; padding:10px 0; border:0; background:transparent; font:inherit; font-size:18px; text-align:center; color:var(--muted); cursor:pointer; }
+.cal-picker-list button[aria-pressed="true"] { border-top:1px solid var(--frame); border-bottom:1px solid var(--frame); font-weight:600; color:var(--heading); }
+.cal-picker-actions { margin-top:20px; display:flex; gap:12px; }
+.cal-picker-cancel, .cal-picker-ok { flex:1; border:0; border-radius:16px; padding:14px 16px; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+.cal-picker-cancel { background:var(--inner); color:var(--muted); }
+.cal-picker-ok { background:#BCB9E0; color:#001666; }
+@media (prefers-reduced-motion: reduce) { .cycle-track,.fan-win,.swap-card,.mini-folder-paper,.cal-day-detail { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .cal-picker,.cal-picker-backdrop { animation:none; } }
+input[type="search"]:focus, input[type="search"]:focus-visible,
+      input[type="text"]:focus, input[type="text"]:focus-visible,
+      input[type="email"]:focus, input[type="email"]:focus-visible,
+      textarea:focus, textarea:focus-visible,
+      .std-search-bar input:focus, .std-search-bar input:focus-visible,
+      .cal-search-bar input:focus, .cal-search-bar input:focus-visible,
+      .m3-field-input:focus, .m3-field-input:focus-visible,
+      .journal-notes:focus, .journal-notes:focus-visible { outline:none !important; box-shadow:none !important; border:none; }
+.std-search-bar:focus-within, .cal-search-bar:focus-within { outline:none;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1); }
+@media (pointer:coarse) { .std-search-bar input, .cal-search-bar input { font-size:16px; line-height:22px; transform:scale(.8125); transform-origin:left center; width:123.08%; flex:none; margin-right:-23.08%; } }
+.ds-date-sheet .cal-picker-list { position:relative;scrollbar-width:none; }
+.ds-date-sheet .cal-picker-list::-webkit-scrollbar { display:none; }
+.ds-date-sheet .cal-picker-list button { color:#5F6566; }
+.ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-top:1px solid #D9D6EC;border-bottom:1px solid #D9D6EC;color:#001666; }
+.ds-date-sheet .cal-picker-cancel { background:#F4F3FB;color:#5F6566; }
+.ds-date-sheet .cal-picker-ok { background:#BCB9E0;color:#001666; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-list button { color:#BEC5E2; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; } }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-list button { color:#BEC5E2; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; }
+.cal-box { max-width: 100%; box-sizing: border-box; }
+.cal-month-btn { white-space: nowrap; }
+.cal-dow, .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-dow span { min-width: 0; overflow: hidden; }
+.cal-head { flex-wrap: wrap; }
+.cal-heading { min-width: 0; }
+.cal-search-bar { background: var(--card); border: 4px solid var(--main-dark); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cal-search-bar { background: #24273A; border-color: var(--main-dark-accent); } }
+:root[data-theme="dark"] .cal-search-bar { background: #24273A; border-color: var(--main-dark-accent); }
+.site-search-icon,
+.std-search-toggle,
+.cal-search-toggle { color: #1C1F24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-search-icon,
+  :root:not([data-theme="light"]) .std-search-toggle,
+  :root:not([data-theme="light"]) .cal-search-toggle { color: #FFFFFF; } }
+:root[data-theme="dark"] .site-search-icon,
+:root[data-theme="dark"] .std-search-toggle,
+:root[data-theme="dark"] .cal-search-toggle { color: #FFFFFF; }
+.cal-search-bar > svg { color: #1C1F24; flex: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cal-search-bar > svg { color: #FFFFFF; } }
+:root[data-theme="dark"] .cal-search-bar > svg { color: #FFFFFF; }
+.std-search-bar:focus-within,
+.cal-search-bar:focus-within { outline: 3px solid var(--main-dark); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-search input:focus,
+  :root:not([data-theme="light"]) .site-search input:focus-visible,
+  :root:not([data-theme="light"]) .std-search-bar:focus-within,
+  :root:not([data-theme="light"]) .cal-search-bar:focus-within { outline-color: var(--main-dark-accent); } }
+:root[data-theme="dark"] .site-search input:focus,
+:root[data-theme="dark"] .site-search input:focus-visible,
+:root[data-theme="dark"] .std-search-bar:focus-within,
+:root[data-theme="dark"] .cal-search-bar:focus-within { outline-color: var(--main-dark-accent); }

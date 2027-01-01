@@ -1,0 +1,46 @@
+HTML
+<div class="journey-demo">
+            <div class="journey-demo-column">
+              <div class="journey-example">
+                <p class="journey-box-heading">Card heading</p>
+                <div class="journey-box">
+                  <p class="journey-box-body">Body text in a glass card, a translucent theme wash with soft glows, instead of a plain white card.</p>
+                  <p class="journey-box-body">Body text sits at 17px inside, with room to breathe.</p>
+                </div>
+              </div>
+              <div class="journey-example">
+                <p class="journey-box-heading">Card heading</p>
+                <div class="journey-box">
+                  <p class="journey-box-date">1 January 2026</p>
+                  <p class="journey-box-body">A date line can sit above the body text, with a photo or other content below it in the same card.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+CSS
+.journey-demo { --journey-body: #1C1F24; --journey-dim: #1C1F24; background: var(--page-bg); border: none; border-radius: 16px; padding: 24px 20px 30px; margin-top: 14px; }
+.journey-demo-column { max-width: 640px; margin: 0 auto; }
+.journey-example + .journey-example { margin-top: 38px; }
+.journey-box-heading { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--heading); margin: 0; }
+.journey-box { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid transparent; margin-top: 18px; padding: 28px 26px; background: radial-gradient(120% 90% at 0% 0%, rgba(188,185,224,.38), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, rgba(241,169,193,.30), transparent 55%) padding-box, linear-gradient(160deg, rgba(255,255,255,.88), rgba(234,226,239,.62)) padding-box, linear-gradient(135deg, rgba(188,185,224,.95), rgba(241,169,193,.90), rgba(158,208,255,.95)) border-box; box-shadow: 0 24px 48px rgba(80,60,140,.16), 0 4px 14px rgba(80,60,140,.10), inset 0 1px 0 rgba(255,255,255,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .journey-demo { --journey-body: #FFFFFF; --journey-dim: #EAE2EF; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .journey-box { background: radial-gradient(120% 90% at 0% 0%, rgba(188,185,224,.28), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, rgba(241,169,193,.18), transparent 55%) padding-box, linear-gradient(160deg, rgba(47,49,72,.90), rgba(36,39,58,.74)) padding-box, linear-gradient(135deg, rgba(188,185,224,.65), rgba(241,169,193,.55), rgba(158,208,255,.65)) border-box; box-shadow: 0 24px 48px rgba(8,8,24,.45), 0 4px 14px rgba(8,8,24,.35), inset 0 1px 0 rgba(234,226,239,.16); } }
+:root[data-theme="dark"] .journey-demo { --journey-body: #FFFFFF; --journey-dim: #EAE2EF; }
+:root[data-theme="dark"] .journey-box { background: radial-gradient(120% 90% at 0% 0%, rgba(188,185,224,.28), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, rgba(241,169,193,.18), transparent 55%) padding-box, linear-gradient(160deg, rgba(47,49,72,.90), rgba(36,39,58,.74)) padding-box, linear-gradient(135deg, rgba(188,185,224,.65), rgba(241,169,193,.55), rgba(158,208,255,.65)) border-box; box-shadow: 0 24px 48px rgba(8,8,24,.45), 0 4px 14px rgba(8,8,24,.35), inset 0 1px 0 rgba(234,226,239,.16); }
+.journey-box-date { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--journey-dim); margin: 0; }
+.journey-box-body { font-size: 17px; font-weight: 400; line-height: 1.65; letter-spacing: -0.01em; color: var(--journey-body); margin: 0; }
+.journey-box-date + .journey-box-body { margin-top: 14px; }
+.journey-box-body + .journey-box-body { margin-top: 12px; }
+.journey-demo { margin-top: 0; padding: 20px; }
+@media (max-width: 560px) { .journey-demo { padding: 16px 12px 20px; } }
+:root:not([data-main-theme="purple"]) .journey-box { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--main-dark) 38%, transparent), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--main-medium) 30%, transparent), transparent 55%) padding-box, linear-gradient(160deg, rgba(255,255,255,.88), color-mix(in srgb, var(--main-light) 62%, transparent)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--main-dark) 95%, transparent), color-mix(in srgb, var(--main-medium) 90%, transparent), color-mix(in srgb, var(--main-light) 95%, transparent)) border-box; box-shadow: 0 24px 48px color-mix(in srgb, var(--main-dark) 16%, transparent), 0 4px 14px color-mix(in srgb, var(--main-dark) 10%, transparent), inset 0 1px 0 rgba(255,255,255,.85); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-main-theme="purple"]) .journey-demo { --journey-body: #FFFFFF; --journey-dim: var(--main-dark-accent-text); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-main-theme="purple"]) .journey-box { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--main-dark-accent) 28%, transparent), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--main-dark-accent-2) 18%, transparent), transparent 55%) padding-box, linear-gradient(160deg, color-mix(in srgb, var(--main-dark-frame) 58%, rgba(36,39,58,.92)), rgba(23,26,43,.82)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--main-dark-accent) 65%, transparent), color-mix(in srgb, var(--main-dark-accent-2) 55%, transparent), color-mix(in srgb, var(--main-dark-heading) 65%, transparent)) border-box; box-shadow: 0 24px 48px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 color-mix(in srgb, var(--main-dark-heading) 16%, transparent); } }
+:root[data-theme="dark"]:not([data-main-theme="purple"]) .journey-demo { --journey-body: #FFFFFF; --journey-dim: var(--main-dark-accent-text); }
+:root[data-theme="dark"]:not([data-main-theme="purple"]) .journey-box { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--main-dark-accent) 28%, transparent), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--main-dark-accent-2) 18%, transparent), transparent 55%) padding-box, linear-gradient(160deg, color-mix(in srgb, var(--main-dark-frame) 58%, rgba(36,39,58,.92)), rgba(23,26,43,.82)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--main-dark-accent) 65%, transparent), color-mix(in srgb, var(--main-dark-accent-2) 55%, transparent), color-mix(in srgb, var(--main-dark-heading) 65%, transparent)) border-box; box-shadow: 0 24px 48px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 color-mix(in srgb, var(--main-dark-heading) 16%, transparent); }
+:root[data-main-theme="white"] .journey-box { background: radial-gradient(120% 90% at 0% 0%, rgba(95,101,102,.28), transparent 55%) padding-box, radial-gradient(110% 90% at 100% 100%, rgba(95,101,102,.16), transparent 55%) padding-box, linear-gradient(160deg, rgba(255,255,255,.92), rgba(246,246,248,.72)) padding-box, linear-gradient(135deg, rgba(95,101,102,.85), rgba(216,216,220,.90), rgba(255,255,255,.95)) border-box; box-shadow: 0 24px 48px rgba(28,31,36,.14), 0 4px 14px rgba(28,31,36,.08), inset 0 1px 0 rgba(255,255,255,.85); }
+#cards .journey-demo-column { max-width:none;margin:0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-main-theme="white"] .journey-box { background: linear-gradient(#24273A, #24273A) padding-box, linear-gradient(#FFFFFF, #FFFFFF) border-box; } }
+:root[data-theme="dark"][data-main-theme="white"] .journey-box { background: linear-gradient(#24273A, #24273A) padding-box, linear-gradient(#FFFFFF, #FFFFFF) border-box; }
+:root[data-main-theme="white"] .journey-box { background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(#1C1F24, #1C1F24) border-box; }

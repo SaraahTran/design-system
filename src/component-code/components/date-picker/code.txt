@@ -1,0 +1,150 @@
+HTML
+<div class="ds-date-sheet-wrap">
+            <div class="cal-picker ds-date-sheet" data-date-sheet="" role="dialog" aria-label="Select date">
+              <h3 class="cal-picker-title">Select date</h3>
+              <div class="cal-picker-cols">
+                <div class="cal-picker-list" data-date-months="" aria-label="Month">
+                    <button type="button" data-date-month-option="0" aria-pressed="true">Jan</button>
+                    <button type="button" data-date-month-option="1" aria-pressed="false">Feb</button>
+                    <button type="button" data-date-month-option="2" aria-pressed="false">Mar</button>
+                    <button type="button" data-date-month-option="3" aria-pressed="false">Apr</button>
+                    <button type="button" data-date-month-option="4" aria-pressed="false">May</button>
+                    <button type="button" data-date-month-option="5" aria-pressed="false">Jun</button>
+                    <button type="button" data-date-month-option="6" aria-pressed="false">Jul</button>
+                    <button type="button" data-date-month-option="7" aria-pressed="false">Aug</button>
+                    <button type="button" data-date-month-option="8" aria-pressed="false">Sep</button>
+                    <button type="button" data-date-month-option="9" aria-pressed="false">Oct</button>
+                    <button type="button" data-date-month-option="10" aria-pressed="false">Nov</button>
+                    <button type="button" data-date-month-option="11" aria-pressed="false">Dec</button>
+                </div>
+                <div class="cal-picker-list" data-date-years="" aria-label="Year">
+                    <button type="button" data-date-year-option="2024" aria-pressed="false">2024</button>
+                    <button type="button" data-date-year-option="2025" aria-pressed="false">2025</button>
+                    <button type="button" data-date-year-option="2026" aria-pressed="false">2026</button>
+                    <button type="button" data-date-year-option="2027" aria-pressed="true">2027</button>
+                    <button type="button" data-date-year-option="2028" aria-pressed="false">2028</button>
+                    <button type="button" data-date-year-option="2029" aria-pressed="false">2029</button>
+                    <button type="button" data-date-year-option="2030" aria-pressed="false">2030</button>
+                </div>
+              </div>
+              <div class="cal-picker-actions">
+                <button type="button" class="cal-picker-cancel" data-date-cancel="">Cancel</button>
+                <button type="button" class="cal-picker-ok" data-date-ok="">OK</button>
+              </div>
+              <span class="ds-date-status" data-date-status="" aria-live="polite">Jan 2027 selected</span>
+            </div>
+          </div>
+
+CSS
+.cal-picker { width:min(448px,100%); background:var(--card); border-radius:24px; padding:20px; animation:cal-pop-in 300ms cubic-bezier(.22,1,.36,1) both; box-shadow:var(--shadow); }
+.cal-picker-title { margin:0; text-align:center; font-size:25px; font-weight:600; line-height:1.2; letter-spacing:-0.03em; color:var(--heading); }
+.cal-picker-cols { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.cal-picker-list { height:176px; overflow-y:auto; overscroll-behavior:contain; padding:68px 0; box-sizing:border-box; }
+.cal-picker-list button { display:block; width:100%; padding:10px 0; border:0; background:transparent; font:inherit; font-size:18px; text-align:center; color:var(--muted); cursor:pointer; }
+.cal-picker-list button[aria-pressed="true"] { border-top:1px solid var(--frame); border-bottom:1px solid var(--frame); font-weight:600; color:var(--heading); }
+.cal-picker-actions { margin-top:20px; display:flex; gap:12px; }
+.cal-picker-cancel, .cal-picker-ok { flex:1; border:0; border-radius:16px; padding:14px 16px; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+.cal-picker-cancel { background:var(--inner); color:var(--muted); }
+.cal-picker-ok { background:#BCB9E0; color:#001666; }
+@media (prefers-reduced-motion: reduce) { .cal-picker,.cal-picker-backdrop { animation:none; } }
+.ds-date-sheet-wrap { display:flex;justify-content:center;margin-top:14px; }
+.ds-date-sheet { width:min(448px,100%);box-sizing:border-box;animation:none;background:#FFFFFF; }
+.ds-date-sheet .cal-picker-list { position:relative;scrollbar-width:none; }
+.ds-date-sheet .cal-picker-list::-webkit-scrollbar { display:none; }
+.ds-date-sheet .cal-picker-list button { color:#5F6566; }
+.ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-top:1px solid #D9D6EC;border-bottom:1px solid #D9D6EC;color:#001666; }
+.ds-date-sheet .cal-picker-cancel { background:#F4F3FB;color:#5F6566; }
+.ds-date-sheet .cal-picker-ok { background:#BCB9E0;color:#001666; }
+.ds-date-status { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet { background:#24273A; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-list button { color:#BEC5E2; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; } }
+:root[data-theme="dark"] .ds-date-sheet { background:#24273A; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-list button { color:#BEC5E2; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; }
+
+JS
+        /* Date Picker: full Select date sheet, Dashboard picker
+           values. Month and year lists scroll, the centred row
+           is selected, Cancel returns to the confirmed month,
+           OK confirms. */
+        document.querySelectorAll("[data-date-sheet]").forEach(function (sheet) {
+          var monthList = sheet.querySelector("[data-date-months]");
+          var yearList = sheet.querySelector("[data-date-years]");
+          var status = sheet.querySelector("[data-date-status]");
+          var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+          var confirmed = { month: 0, year: 2027 };
+          var pending = { month: confirmed.month, year: confirmed.year };
+          function buttons(list) { return Array.prototype.slice.call(list.querySelectorAll("button")); }
+          function render() {
+            buttons(monthList).forEach(function (b) {
+              b.setAttribute("aria-pressed", Number(b.getAttribute("data-date-month-option")) === pending.month ? "true" : "false");
+            });
+            buttons(yearList).forEach(function (b) {
+              b.setAttribute("aria-pressed", Number(b.getAttribute("data-date-year-option")) === pending.year ? "true" : "false");
+            });
+            sheet.setAttribute("data-date-pending", months[pending.month] + " " + pending.year);
+          }
+          function centre(list, btn, smooth) {
+            if (!btn) return;
+            var top = btn.offsetTop - (list.clientHeight - btn.offsetHeight) / 2;
+            if (list.scrollTo) list.scrollTo({ top: top, behavior: smooth ? "smooth" : "auto" });
+            else list.scrollTop = top;
+          }
+          function centrePending(smooth) {
+            centre(monthList, monthList.querySelector("[aria-pressed='true']"), smooth);
+            centre(yearList, yearList.querySelector("[aria-pressed='true']"), smooth);
+          }
+          buttons(monthList).forEach(function (b) {
+            b.addEventListener("click", function () {
+              pending.month = Number(b.getAttribute("data-date-month-option"));
+              render(); centre(monthList, b, true);
+            });
+          });
+          buttons(yearList).forEach(function (b) {
+            b.addEventListener("click", function () {
+              pending.year = Number(b.getAttribute("data-date-year-option"));
+              render(); centre(yearList, b, true);
+            });
+          });
+          [[monthList, "month", "data-date-month-option"], [yearList, "year", "data-date-year-option"]].forEach(function (cfg) {
+            var list = cfg[0], key = cfg[1], attr = cfg[2], timer = null;
+            list.addEventListener("scroll", function () {
+              window.clearTimeout(timer);
+              timer = window.setTimeout(function () {
+                if (!list.offsetParent) return;
+                var centreY = list.scrollTop + list.clientHeight / 2;
+                var best = null, bestDist = Infinity;
+                buttons(list).forEach(function (b) {
+                  var d = Math.abs((b.offsetTop + b.offsetHeight / 2) - centreY);
+                  if (d < bestDist) { bestDist = d; best = b; }
+                });
+                if (best && pending[key] !== Number(best.getAttribute(attr))) {
+                  pending[key] = Number(best.getAttribute(attr));
+                  render();
+                }
+              }, 120);
+            }, { passive: true });
+          });
+          sheet.querySelector("[data-date-cancel]").addEventListener("click", function () {
+            pending = { month: confirmed.month, year: confirmed.year };
+            render(); centrePending(true);
+            if (status) status.textContent = months[confirmed.month] + " " + confirmed.year + " selected";
+          });
+          sheet.querySelector("[data-date-ok]").addEventListener("click", function () {
+            confirmed = { month: pending.month, year: pending.year };
+            render(); centrePending(true);
+            sheet.setAttribute("data-date-selected", months[confirmed.month] + " " + confirmed.year);
+            if (status) status.textContent = months[confirmed.month] + " " + confirmed.year + " selected";
+          });
+          render();
+          sheet.setAttribute("data-date-selected", months[confirmed.month] + " " + confirmed.year);
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) centrePending(false); });
+            }, { threshold: 0.2 }).observe(sheet);
+          } else centrePending(false);
+          window.addEventListener("resize", function () { centrePending(false); });
+        });

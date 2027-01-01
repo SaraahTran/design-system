@@ -1,0 +1,92 @@
+HTML
+<div class="dropdown-demo">
+            <span class="search-demo-label">Non-dropdown (closed)</span>
+            <div class="dropdown-specimen dropdown-specimen--closed" aria-label="Non-dropdown version, closed">
+              <span class="dropdown-name">Item name</span>
+              <span class="dropdown-closed-sub">Renews 25 Dec 2026</span>
+            </div>
+            <span class="search-demo-label dropdown-open-label">Dropdown (open)</span>
+            <div class="dropdown-specimen">
+              <button type="button" class="dropdown-toggle" id="dropdown-toggle" aria-expanded="true" aria-controls="dropdown-panel" aria-label="Item name details">
+                <span class="dropdown-name">Item name</span>
+              </button>
+              <div class="dropdown-panel" id="dropdown-panel">
+                <div class="dropdown-row dropdown-row--short">
+                  <span class="dropdown-label">Renews</span>
+                  <span class="dropdown-value">25 Dec 2026 · in 11 days</span>
+                </div>
+                <div class="dropdown-row dropdown-row--short">
+                  <span class="dropdown-label">Cancel by</span>
+                  <span class="dropdown-value">24 Dec 2026</span>
+                </div>
+                <div class="dropdown-row">
+                  <span class="dropdown-label">How to cancel</span>
+                  <p class="dropdown-value dropdown-value--long">Open Settings, choose the item, then confirm the cancellation.</p>
+                </div>
+                <div class="dropdown-row">
+                  <span class="dropdown-label">Notes</span>
+                  <p class="dropdown-value dropdown-value--long dropdown-value--notes">Keep the confirmation until the next billing date.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+CSS
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.search-demo-label { display: block; font-size: 14px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; margin: 0 0 8px; }
+.search-demo-label span { font-weight: 400; color: var(--muted); }
+.event-demo, .dropdown-demo, .tabs-demo { margin-top: 14px; }
+.dropdown-demo { background: var(--inner); border: none; border-radius: 16px; padding: 16px; }
+.dropdown-specimen { max-width: 640px; margin: 0 auto; background: var(--card-surface) padding-box, var(--main-gradient) border-box; border: var(--gradient-border) solid transparent; border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+.dropdown-toggle { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 0; text-align: left; background: transparent; border: 0; cursor: pointer; font: inherit; color: var(--heading); }
+.dropdown-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dropdown-toggle:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .dropdown-toggle:focus-visible { outline-color: var(--main-dark-focus); }
+.dropdown-name { flex: 1; min-width: 0; display: block; font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--heading); }
+.dropdown-panel { margin-top: 12px; border-top: 1px solid rgba(0,22,102,0.1); }
+.dropdown-panel[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dropdown-panel { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); } }
+:root[data-theme="dark"] .dropdown-panel { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); }
+.dropdown-row { padding: 12px 0; }
+.dropdown-row + .dropdown-row { border-top: 1px solid rgba(0,22,102,0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dropdown-row + .dropdown-row { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); } }
+:root[data-theme="dark"] .dropdown-row + .dropdown-row { border-top-color: color-mix(in srgb, var(--main-dark-heading) 14%, transparent); }
+.dropdown-row--short { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.dropdown-label { flex: none; display: block; font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.375; letter-spacing: -0.01em; color: var(--heading); }
+.dropdown-value { display: block; text-align: right; font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.375; letter-spacing: -0.01em; color: var(--text-strong); }
+.dropdown-value--long { text-align: left; font-weight: 400; line-height: 1.625; margin: 4px 0 0; }
+.dropdown-value--notes { color: var(--muted); }
+.tabs-demo-group .search-demo-label { margin: 0; }
+.anim-demo .search-demo-label { margin: 0; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.dropdown-specimen--closed { margin-bottom:18px; }
+.dropdown-closed-sub { display:block; margin-top:4px; font-size:14px; color:var(--muted); }
+.dropdown-open-label { margin-top:4px; }
+.my-weather-detail .dropdown-panel { margin-top:4px; }
+.weather-specimen-demo .dropdown-panel { margin:0 }
+.weather-specimen-demo .dropdown-row { padding:12px 0 }
+.weather-specimen-demo .dropdown-row+.dropdown-row { border-top:1px solid var(--border) }
+.weather-specimen-demo .dropdown-row--short { display:flex;align-items:baseline;justify-content:space-between;gap:16px }
+.weather-specimen-demo .dropdown-label { flex:none;display:block;font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.375;letter-spacing:-0.01em;color:var(--subheading) }
+.weather-specimen-demo .dropdown-value { display:block;text-align:right;font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:15px;font-weight:400;line-height:1.375;letter-spacing:-0.01em;color:var(--subheading);margin:0 }

@@ -1,0 +1,43 @@
+HTML
+<span class="bg-sample bg-sample--palette-dark" role="img" aria-label="Dark palette-wash gradient background sample: equal purple, blue, pink, yellow and lime glows over a neutral charcoal base"></span>
+            <div class="bg-body">
+              <p class="used">Dark version, same for every theme.</p>
+            </div>
+
+CSS
+:root[data-bg-choice="dark-gradient"] .bg-body h3,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+:root[data-bg-choice="dark-gradient"] .bg-body .used,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail,
+      :root[data-bg-choice="dark-gradient"] .bg-stops { color: #FFFFFF; }
+.bg-picker .used { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.bg-sample { display: block; width: 100%; height: 150px; border-radius: 20px; border: none; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(127,127,127,.18); }
+.bg-sample--palette-dark { background: radial-gradient(60% 34% at 8% 0%, rgba(166,136,209,.32), transparent 100%), radial-gradient(55% 30% at 96% 6%, rgba(126,147,224,.32), transparent 100%), radial-gradient(50% 28% at 88% 58%, rgba(241,169,193,.32), transparent 100%), radial-gradient(46% 26% at 4% 68%, rgba(255,211,125,.32), transparent 100%), radial-gradient(44% 24% at 55% 100%, rgba(213,218,109,.32), transparent 100%), linear-gradient(180deg, #252833 0%, #1D2029 55%, #14161D 100%); }
+.bg-body { padding: 10px 2px 0; }
+.bg-body h3 { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+.bg-body .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.bg-body .detail { margin: 0; font-size: 13px; color: var(--muted); }
+.bg-body .detail b { color: var(--heading); font-weight: 600; }
+.btn-card .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.tag-card .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.search-card .used { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.grad-body, .bg-body { padding: 12px 4px 2px; }
+.bg-body h3 { margin-bottom: 4px; }
+.bg-body .used { margin-bottom: 8px; line-height: 1.5; }
+.bg-picker .used { margin-bottom: 12px; }
+.bg-sample { height: 140px; }
+@media (max-width: 560px) { .bg-sample { height: 128px; } }
+header.hero .bg-picker .used { margin: 0 0 10px; font-size: 12.5px; }
+@media (min-width: 900px) { .bg-sample { height: 160px; } }
+.bg-body .token-label { margin: 0 0 8px; font-size: 14px; }
+:root[data-bg-choice="dark-gradient"] .bg-body h2.item-title,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+.bg-body h2.item-title { margin: 0 0 2px; font-size: 17px; font-weight: 600; color: var(--heading); }
+.bg-body h2.item-title { margin-bottom: 4px; }
+@media (min-width: 900px) { .bg-body { flex: 1 1 auto; } }
+@media (min-width: 900px) { .bg-body .detail:has(.stop) { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; } }
+@media (min-width: 900px) { .bg-body .detail .stop { padding: 2px 7px 2px 3px; min-height: 26px; font-size: 11.5px; gap: 4px; } }
+@media (min-width: 900px) { .bg-body .detail .stop i { width: 13px; height: 13px; } }
+.bg-body { padding: 12px 4px 2px; }

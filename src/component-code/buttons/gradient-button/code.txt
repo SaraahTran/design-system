@@ -1,0 +1,65 @@
+HTML
+<p class="detail">Restaurants map List / Filters only.</p>
+            <div class="btn-demo">
+              <div class="btn-map-row">
+                <button type="button" class="btn-map" data-btn-demo="Gradient button">List</button>
+                <button type="button" class="btn-map" data-btn-demo="Gradient button">Filters</button>
+              </div>
+            </div>
+
+CSS
+:root[data-bg-choice="dark-gradient"] .bg-body h3,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+:root[data-bg-choice="dark-gradient"] .bg-body .used,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail,
+      :root[data-bg-choice="dark-gradient"] .bg-stops { color: #FFFFFF; }
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.bg-body .detail { margin: 0; font-size: 13px; color: var(--muted); }
+.bg-body .detail b { color: var(--heading); font-weight: 600; }
+.btn-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.btn-card .detail b { color: var(--heading); font-weight: 600; }
+.btn-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.btn-purple:focus-visible, .btn-light-purple:focus-visible, .btn-map:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-purple:focus-visible, :root:not([data-theme="light"]) .btn-light-purple:focus-visible, :root:not([data-theme="light"]) .btn-map:focus-visible { outline-color: var(--main-dark-focus); } }
+:root[data-theme="dark"] .btn-purple:focus-visible, :root[data-theme="dark"] .btn-light-purple:focus-visible, :root[data-theme="dark"] .btn-map:focus-visible { outline-color: var(--main-dark-focus); }
+.btn-map-row { display: flex; gap: 10px; }
+.btn-map { flex: 1; min-width: 0; height: 60px; min-height: 60px; border-radius: 16px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--heading); background: var(--card-surface) padding-box, var(--main-gradient) border-box; border: 4px solid transparent; white-space: nowrap; }
+.tag-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.tag-card .detail b { color: var(--heading); font-weight: 600; }
+.search-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.search-card .detail b { color: var(--heading); font-weight: 600; }
+.event-card .spec-details-body > p.detail { margin-bottom: 0; }
+.event-card .detail { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.event-card .detail b { color: var(--heading); font-weight: 600; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.btn-card .detail, .search-card .detail, .event-card .detail { margin-bottom: 12px; }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+:root[data-bg-choice="dark-gradient"] .bg-body h2.item-title,
+      :root[data-bg-choice="dark-gradient"] .bg-body .detail b,
+      :root[data-bg-choice="dark-gradient"] .bg-stops b { color: var(--main-dark-heading); }
+.btn-map-row { flex-wrap: wrap; }
+.btn-map { flex: 1 1 84px; white-space: normal; text-align: center; overflow-wrap: anywhere; padding: 0 8px; }
+@media (min-width: 900px) { .bg-body .detail:has(.stop) { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; } }
+@media (min-width: 900px) { .bg-body .detail .stop { padding: 2px 7px 2px 3px; min-height: 26px; font-size: 11.5px; gap: 4px; } }
+@media (min-width: 900px) { .bg-body .detail .stop i { width: 13px; height: 13px; } }

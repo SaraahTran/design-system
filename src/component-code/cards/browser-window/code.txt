@@ -1,0 +1,136 @@
+HTML
+<div class="scroll-media browser-window ds-browser-window"><div class="bw-bar"><div class="bw-left"><span class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bw-controls"><span class="bw-btn off" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"></path></svg></span><span class="bw-btn off bw-fwd" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"></path></svg></span><button type="button" class="bw-btn" aria-label="Restart scrolling page" data-bw-reload=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4"></path></svg></button></span></div><span class="bw-address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>telstra.com.au/connected</span><span></span></div><div class="bw-loader" aria-hidden="true"></div><div class="bw-page" data-bw-page="" tabindex="0" aria-label="Better Connected page, scrollable"><div class="bw-spec-page"><div class="bw-spec-block bw-spec-block--purple"><b>Better Connected</b><span></span><span class="s"></span></div><div class="bw-spec-block bw-spec-block--pink"><b>Stories</b><span></span><span class="s"></span></div><div class="bw-spec-block bw-spec-block--blue"><b>Guides</b><span></span><span class="s"></span></div><div class="bw-spec-block bw-spec-block--lime"><b>Community</b><span></span><span class="s"></span></div><div class="bw-spec-block bw-spec-block--yellow"><b>Latest</b><span></span><span class="s"></span></div></div></div></div>
+
+CSS
+.scroll-media.browser-window { container-type:inline-size;display:flex;flex-direction:column;padding:0;background:#EAE2EF;border:1px solid rgba(28,31,36,.10);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(20,20,60,.16);width:100%;height:500px;box-sizing:border-box }
+@media (max-width:760px) { .scroll-media.browser-window { height:440px } }
+:root[data-theme="dark"] .scroll-media.browser-window { background:#2F3148;border-color:rgba(234,226,239,.22);box-shadow:0 18px 40px rgba(0,0,0,.35) }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .scroll-media.browser-window { background:#2F3148;border-color:rgba(234,226,239,.22);box-shadow:0 18px 40px rgba(0,0,0,.35) } }
+.bw-bar { display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 12px 8px }
+.bw-left { display:flex;align-items:center;gap:12px;justify-self:start;min-width:0 }
+.bw-dots { display:flex;gap:7px;flex:none }
+.bw-dots i { width:11px;height:11px;border-radius:50%;background:#B9B3CC;display:block }
+:root[data-theme="dark"] .bw-dots i { background:#5A5E7D }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .bw-dots i { background:#5A5E7D } }
+.bw-controls { display:flex;gap:2px;flex:none }
+.bw-controls .bw-btn { width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:#5F6566;padding:0 }
+:root[data-theme="dark"] .bw-controls .bw-btn { color:#C6C9E8 }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .bw-controls .bw-btn { color:#C6C9E8 } }
+.bw-controls .bw-btn svg { width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block }
+.bw-controls .bw-btn.off { opacity:.35 }
+button.bw-btn { cursor:pointer }
+button.bw-btn:hover { background:rgba(255,255,255,.65) }
+:root[data-theme="dark"] button.bw-btn:hover { background:rgba(255,255,255,.10) }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) button.bw-btn:hover { background:rgba(255,255,255,.10) } }
+.bw-address { display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#5F6566;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(420px,52vw) }
+:root[data-theme="dark"] .bw-address { background:#24273A;color:#C6C9E8 }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .bw-address { background:#24273A;color:#C6C9E8 } }
+.bw-address svg { width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round }
+.bw-loader { height:2px;margin:0 12px;border-radius:99px;background:linear-gradient(90deg,#8B7FD4,#D96A94);transform-origin:left;animation:bwLoad 1.2s ease both }
+.bw-page { flex:1;min-height:0;margin:6px;border-radius:10px;overflow:hidden;background:#fff;position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;outline:none }
+.bw-page:focus-visible { outline:none;box-shadow:none }
+@media (max-width:760px) { .bw-bar { display:flex;gap:8px;padding:8px 10px 6px } }
+@media (max-width:760px) { .bw-left { gap:8px } }
+@media (max-width:760px) { .bw-controls .bw-btn.off { display:none } }
+@media (max-width:760px) { .bw-address { flex:1;min-width:0;max-width:none;padding:6px 10px;font-size:12.5px } }
+.bw-spec-page { display:flex;flex-direction:column }
+.bw-spec-block { padding:28px;min-height:190px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px }
+.bw-spec-block b { font-size:28px;font-weight:600;letter-spacing:-0.03em;color:#1C1F24 }
+.bw-spec-block span { display:block;height:12px;border-radius:99px;background:rgba(28,31,36,.18);width:82% }
+.bw-spec-block span.s { width:54% }
+.bw-spec-block--purple { background:#EAE2EF }
+.bw-spec-block--pink { background:#FDE8F1 }
+.bw-spec-block--blue { background:#E3F1FF }
+.bw-spec-block--lime { background:#EEF0DC }
+.bw-spec-block--yellow { background:#FFF3D6 }
+#cards .flight-flip-demo,
+#cards .fan-wrap,
+#cards .up-card,
+#cards .resource-card,
+#cards .dark-panel,
+#cards .scroll-media.browser-window { margin-inline: auto; }
+
+JS
+/* Browser Window: manual scroll inside, auto-scroll in view
+           after a 2 second hold at the top (portfolio standard),
+           pause on hover or touch, reload restarts. */
+        document.querySelectorAll("[data-bw-page]").forEach(function (page) {
+          var win = page.closest(".browser-window");
+          var timer = null, raf = null, start = 0, from = 0, dur = 0, paused = false;
+          function stopAuto() { if (raf) cancelAnimationFrame(raf); raf = null; if (timer) clearTimeout(timer); timer = null; }
+          function step(now) {
+            if (paused) { raf = null; return; }
+            var t = Math.min(1, (now - start) / dur);
+            var ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            page.scrollTop = from + (page.scrollHeight - page.clientHeight - from) * ease;
+            if (t < 1) raf = requestAnimationFrame(step); else raf = null;
+          }
+          function play() {
+            stopAuto();
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            timer = setTimeout(function () {
+              from = page.scrollTop;
+              var dist = Math.abs(page.scrollHeight - page.clientHeight - from);
+              dur = Math.max(1000, dist / 90 * 1000);
+              start = performance.now();
+              raf = requestAnimationFrame(step);
+            }, 2000);
+          }
+          page.addEventListener("pointerdown", function () { paused = true; stopAuto(); });
+          page.addEventListener("wheel", function () { paused = true; stopAuto(); }, { passive: true });
+          win.addEventListener("mouseenter", function () { paused = true; stopAuto(); });
+          win.addEventListener("mouseleave", function () { paused = false; play(); });
+          var reload = win.querySelector("[data-bw-reload]");
+          if (reload) reload.addEventListener("click", function () {
+            page.scrollTop = 0; paused = false;
+            var loader = win.querySelector(".bw-loader");
+            if (loader) { loader.style.animation = "none"; void loader.offsetWidth; loader.style.animation = ""; }
+            play();
+          });
+          new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting && !paused) play(); else stopAuto(); });
+          }, { threshold: .3 }).observe(win);
+        });
+
+        /* Browser Tab Fan: portfolio tabPose exact. */
+        document.querySelectorAll("[data-tab-stack]").forEach(function (stack) {
+          var items = [
+            ["Better Connected", "linear-gradient(135deg,#BCB9E0,#F1A9C1)"],
+            ["Marketing Campaigns", "linear-gradient(135deg,#F1A9C1,#FFD37D)"],
+            ["Articles", "linear-gradient(135deg,#9ED0FF,#BCB9E0)"],
+            ["Banker", "linear-gradient(135deg,#D5DA6D,#9ED0FF)"],
+            ["Case Studies", "linear-gradient(135deg,#FD9E65,#F1A9C1)"]
+          ];
+          var active = 0;
+          var dotsWrap = stack.parentElement.querySelector("[data-tab-dots]");
+          function pose(off) {
+            var n = items.length; off = ((off % n) + n) % n; if (off > n / 2) off -= n;
+            var a = Math.abs(off), sgn = Math.sign(off);
+            var k = innerWidth <= 760 ? .18 : innerWidth <= 1180 ? .4 : .45;
+            if (a === 0) return { x: 0, y: 0, r: 0, sc: 1, op: 1, z: 30 };
+            if (a === 1) return { x: sgn * 90 * k, y: 26, r: sgn * 5, sc: .92, op: 1, z: 20 };
+            if (a === 2) return { x: sgn * 160 * k, y: 52, r: sgn * 9, sc: .84, op: .85, z: 10 };
+            return { x: sgn * 220 * k, y: 78, r: sgn * 12, sc: .76, op: 0, z: 0 };
+          }
+          function render() {
+            stack.innerHTML = items.map(function (it, i) {
+              var q = pose(i - active);
+              return '<button type="button" class="tab-window' + (i === active ? " front" : "") + '" data-i="' + i +
+                '" aria-label="' + it[0] + ', bring to front" style="transform:translate(' + q.x + "px," + q.y + "px) rotate(" + q.r + "deg) scale(" + q.sc + ");opacity:" + q.op + ";z-index:" + q.z + ";pointer-events:" + (q.op ? "auto" : "none") +
+                '"><span class="tab-bar"><span class="tab-icon">' + it[0][0] + "</span>" + it[0] + '<i aria-hidden="true">&#8599;</i></span><span class="ds-tab-body" style="background:' + it[1] + '"></span></button>';
+            }).join("");
+            stack.querySelectorAll(".tab-window").forEach(function (el) {
+              el.addEventListener("click", function () { active = Number(el.getAttribute("data-i")); render(); });
+            });
+            if (dotsWrap) {
+              dotsWrap.innerHTML = items.map(function (it, i) {
+                return '<button type="button" aria-label="Show ' + it[0] + '"' + (i === active ? ' class="on"' : "") + "></button>";
+              }).join("");
+              dotsWrap.querySelectorAll("button").forEach(function (el, i) {
+                el.addEventListener("click", function () { active = i; render(); });
+              });
+            }
+          }
+          render();
+          addEventListener("resize", render);
+        });

@@ -1,0 +1,9 @@
+HTML
+<div class="space-scale"><div class="space-row"><span class="space-bar" style="width:4px"></span><b>space-4</b><span>4px</span></div><div class="space-row"><span class="space-bar" style="width:8px"></span><b>space-8</b><span>8px</span></div><div class="space-row"><span class="space-bar" style="width:12px"></span><b>space-12</b><span>12px</span></div><div class="space-row"><span class="space-bar" style="width:16px"></span><b>space-16</b><span>16px</span></div><div class="space-row"><span class="space-bar" style="width:20px"></span><b>space-20</b><span>20px</span></div><div class="space-row"><span class="space-bar" style="width:24px"></span><b>space-24</b><span>24px</span></div><div class="space-row"><span class="space-bar" style="width:32px"></span><b>space-32</b><span>32px</span></div><div class="space-row"><span class="space-bar" style="width:40px"></span><b>space-40</b><span>40px</span></div><div class="space-row"><span class="space-bar" style="width:48px"></span><b>space-48</b><span>48px</span></div></div>
+
+CSS
+.space-scale { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.space-row { display: flex; align-items: center; gap: 12px; color: var(--heading); }
+.space-bar { display: block; height: 16px; border-radius: 4px; background: var(--main-medium); flex: none; }
+.space-row b { font-size: 15px; min-width: 76px; }
+.space-row span:last-child { color: var(--muted); font-size: 14px; }

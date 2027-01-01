@@ -1,0 +1,1314 @@
+[
+  {
+    "section": "gradients",
+    "title": "Purple",
+    "path": "src/component-code/gradients/purple",
+    "files": [
+      "code.txt",
+      "purple.html",
+      "purple.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Lime",
+    "path": "src/component-code/gradients/lime",
+    "files": [
+      "code.txt",
+      "lime.html",
+      "lime.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Green",
+    "path": "src/component-code/gradients/green",
+    "files": [
+      "code.txt",
+      "green.html",
+      "green.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Pink",
+    "path": "src/component-code/gradients/pink",
+    "files": [
+      "code.txt",
+      "pink.html",
+      "pink.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Orange",
+    "path": "src/component-code/gradients/orange",
+    "files": [
+      "code.txt",
+      "orange.html",
+      "orange.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Yellow",
+    "path": "src/component-code/gradients/yellow",
+    "files": [
+      "code.txt",
+      "yellow.html",
+      "yellow.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Blue",
+    "path": "src/component-code/gradients/blue",
+    "files": [
+      "code.txt",
+      "blue.html",
+      "blue.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Red",
+    "path": "src/component-code/gradients/red",
+    "files": [
+      "code.txt",
+      "red.html",
+      "red.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Beige",
+    "path": "src/component-code/gradients/beige",
+    "files": [
+      "code.txt",
+      "beige.html",
+      "beige.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Brown",
+    "path": "src/component-code/gradients/brown",
+    "files": [
+      "code.txt",
+      "brown.html",
+      "brown.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Purple to Pink",
+    "path": "src/component-code/gradients/purple-to-pink",
+    "files": [
+      "code.txt",
+      "purple-to-pink.html",
+      "purple-to-pink.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Purple to Blue",
+    "path": "src/component-code/gradients/purple-to-blue",
+    "files": [
+      "code.txt",
+      "purple-to-blue.html",
+      "purple-to-blue.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Orange to Yellow",
+    "path": "src/component-code/gradients/orange-to-yellow",
+    "files": [
+      "code.txt",
+      "orange-to-yellow.html",
+      "orange-to-yellow.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Red to Pink",
+    "path": "src/component-code/gradients/red-to-pink",
+    "files": [
+      "code.txt",
+      "red-to-pink.html",
+      "red-to-pink.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Purple",
+    "path": "src/component-code/gradients/purple-2",
+    "files": [
+      "code.txt",
+      "purple-2.html",
+      "purple-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Lime",
+    "path": "src/component-code/gradients/lime-2",
+    "files": [
+      "code.txt",
+      "lime-2.html",
+      "lime-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Green",
+    "path": "src/component-code/gradients/green-2",
+    "files": [
+      "code.txt",
+      "green-2.html",
+      "green-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Pink",
+    "path": "src/component-code/gradients/pink-2",
+    "files": [
+      "code.txt",
+      "pink-2.html",
+      "pink-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Orange",
+    "path": "src/component-code/gradients/orange-2",
+    "files": [
+      "code.txt",
+      "orange-2.html",
+      "orange-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Yellow",
+    "path": "src/component-code/gradients/yellow-2",
+    "files": [
+      "code.txt",
+      "yellow-2.html",
+      "yellow-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Blue",
+    "path": "src/component-code/gradients/blue-2",
+    "files": [
+      "code.txt",
+      "blue-2.html",
+      "blue-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Red",
+    "path": "src/component-code/gradients/red-2",
+    "files": [
+      "code.txt",
+      "red-2.html",
+      "red-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Beige",
+    "path": "src/component-code/gradients/beige-2",
+    "files": [
+      "code.txt",
+      "beige-2.html",
+      "beige-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "Brown",
+    "path": "src/component-code/gradients/brown-2",
+    "files": [
+      "code.txt",
+      "brown-2.html",
+      "brown-2.css"
+    ]
+  },
+  {
+    "section": "gradients",
+    "title": "White and black",
+    "path": "src/component-code/gradients/white-and-black",
+    "files": [
+      "code.txt",
+      "white-and-black.html",
+      "white-and-black.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "White",
+    "path": "src/component-code/backgrounds/white",
+    "files": [
+      "code.txt",
+      "white.html",
+      "white.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Cream",
+    "path": "src/component-code/backgrounds/cream",
+    "files": [
+      "code.txt",
+      "cream.html",
+      "cream.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Solid",
+    "path": "src/component-code/backgrounds/solid",
+    "files": [
+      "code.txt",
+      "solid.html",
+      "solid.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Solid",
+    "path": "src/component-code/backgrounds/solid-2",
+    "files": [
+      "code.txt",
+      "solid-2.html",
+      "solid-2.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Theme gradient",
+    "path": "src/component-code/backgrounds/theme-gradient",
+    "files": [
+      "code.txt",
+      "theme-gradient.html",
+      "theme-gradient.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Light gradient",
+    "path": "src/component-code/backgrounds/light-gradient",
+    "files": [
+      "code.txt",
+      "light-gradient.html",
+      "light-gradient.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Dark gradient",
+    "path": "src/component-code/backgrounds/dark-gradient",
+    "files": [
+      "code.txt",
+      "dark-gradient.html",
+      "dark-gradient.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Palette wash",
+    "path": "src/component-code/backgrounds/palette-wash",
+    "files": [
+      "code.txt",
+      "palette-wash.html",
+      "palette-wash.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Dark palette wash",
+    "path": "src/component-code/backgrounds/dark-palette-wash",
+    "files": [
+      "code.txt",
+      "dark-palette-wash.html",
+      "dark-palette-wash.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Lavender-white",
+    "path": "src/component-code/backgrounds/lavender-white",
+    "files": [
+      "code.txt",
+      "lavender-white.html",
+      "lavender-white.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Light cool grey",
+    "path": "src/component-code/backgrounds/light-cool-grey",
+    "files": [
+      "code.txt",
+      "light-cool-grey.html",
+      "light-cool-grey.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Black",
+    "path": "src/component-code/backgrounds/black",
+    "files": [
+      "code.txt",
+      "black.html",
+      "black.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Panel",
+    "path": "src/component-code/backgrounds/panel",
+    "files": [
+      "code.txt",
+      "panel.html",
+      "panel.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Inner",
+    "path": "src/component-code/backgrounds/inner",
+    "files": [
+      "code.txt",
+      "inner.html",
+      "inner.css"
+    ]
+  },
+  {
+    "section": "backgrounds",
+    "title": "Raised",
+    "path": "src/component-code/backgrounds/raised",
+    "files": [
+      "code.txt",
+      "raised.html",
+      "raised.css"
+    ]
+  },
+  {
+    "section": "patterns",
+    "title": "Gradient tile",
+    "path": "src/component-code/patterns/gradient-tile",
+    "files": [
+      "code.txt",
+      "gradient-tile.html",
+      "gradient-tile.css"
+    ]
+  },
+  {
+    "section": "patterns",
+    "title": "Corners",
+    "path": "src/component-code/patterns/corners",
+    "files": [
+      "code.txt",
+      "corners.html",
+      "corners.css"
+    ]
+  },
+  {
+    "section": "spacing",
+    "title": "Spacing scale",
+    "path": "src/component-code/spacing/spacing-scale",
+    "files": [
+      "code.txt",
+      "spacing-scale.html",
+      "spacing-scale.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Medium purple button",
+    "path": "src/component-code/buttons/medium-purple-button",
+    "files": [
+      "code.txt",
+      "medium-purple-button.html",
+      "medium-purple-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Light purple button",
+    "path": "src/component-code/buttons/light-purple-button",
+    "files": [
+      "code.txt",
+      "light-purple-button.html",
+      "light-purple-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Gradient button",
+    "path": "src/component-code/buttons/gradient-button",
+    "files": [
+      "code.txt",
+      "gradient-button.html",
+      "gradient-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Small grey outline button",
+    "path": "src/component-code/buttons/small-grey-outline-button",
+    "files": [
+      "code.txt",
+      "small-grey-outline-button.html",
+      "small-grey-outline-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Colour buttons",
+    "path": "src/component-code/buttons/colour-buttons",
+    "files": [
+      "code.txt",
+      "colour-buttons.html",
+      "colour-buttons.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Arrow button",
+    "path": "src/component-code/buttons/arrow-button",
+    "files": [
+      "code.txt",
+      "arrow-button.html",
+      "arrow-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Wide arrow button",
+    "path": "src/component-code/buttons/wide-arrow-button",
+    "files": [
+      "code.txt",
+      "wide-arrow-button.html",
+      "wide-arrow-button.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Filter tabs",
+    "path": "src/component-code/buttons/filter-tabs",
+    "files": [
+      "code.txt",
+      "filter-tabs.html",
+      "filter-tabs.css"
+    ]
+  },
+  {
+    "section": "menus",
+    "title": "Rectangle Menu",
+    "path": "src/component-code/menus/rectangle-menu",
+    "files": [
+      "code.txt",
+      "rectangle-menu.html",
+      "rectangle-menu.css",
+      "rectangle-menu.js"
+    ]
+  },
+  {
+    "section": "menus",
+    "title": "Rounded Menu",
+    "path": "src/component-code/menus/rounded-menu",
+    "files": [
+      "code.txt",
+      "rounded-menu.html",
+      "rounded-menu.css",
+      "rounded-menu.js"
+    ]
+  },
+  {
+    "section": "search",
+    "title": "Search bar",
+    "path": "src/component-code/search/search-bar",
+    "files": [
+      "code.txt",
+      "search-bar.html",
+      "search-bar.css",
+      "search-bar.js"
+    ]
+  },
+  {
+    "section": "tags",
+    "title": "Sale tag",
+    "path": "src/component-code/tags/sale-tag",
+    "files": [
+      "code.txt",
+      "sale-tag.html",
+      "sale-tag.css"
+    ]
+  },
+  {
+    "section": "tags",
+    "title": "Status tag",
+    "path": "src/component-code/tags/status-tag",
+    "files": [
+      "code.txt",
+      "status-tag.html",
+      "status-tag.css"
+    ]
+  },
+  {
+    "section": "tags",
+    "title": "Info tag",
+    "path": "src/component-code/tags/info-tag",
+    "files": [
+      "code.txt",
+      "info-tag.html",
+      "info-tag.css"
+    ]
+  },
+  {
+    "section": "tags",
+    "title": "Filter tag",
+    "path": "src/component-code/tags/filter-tag",
+    "files": [
+      "code.txt",
+      "filter-tag.html",
+      "filter-tag.css",
+      "filter-tag.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Event list",
+    "path": "src/component-code/components/event-list",
+    "files": [
+      "code.txt",
+      "event-list.html",
+      "event-list.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Dropdown",
+    "path": "src/component-code/components/dropdown",
+    "files": [
+      "code.txt",
+      "dropdown.html",
+      "dropdown.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Calendar",
+    "path": "src/component-code/components/calendar",
+    "files": [
+      "code.txt",
+      "calendar.html",
+      "calendar.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Date Picker",
+    "path": "src/component-code/components/date-picker",
+    "files": [
+      "code.txt",
+      "date-picker.html",
+      "date-picker.css",
+      "date-picker.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Entrance and tick",
+    "path": "src/component-code/components/entrance-and-tick",
+    "files": [
+      "code.txt",
+      "entrance-and-tick.html",
+      "entrance-and-tick.css",
+      "entrance-and-tick.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Scroll Time Picker",
+    "path": "src/component-code/components/scroll-time-picker",
+    "files": [
+      "code.txt",
+      "scroll-time-picker.html",
+      "scroll-time-picker.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Clock Dial Time Picker",
+    "path": "src/component-code/components/clock-dial-time-picker",
+    "files": [
+      "code.txt",
+      "clock-dial-time-picker.html",
+      "clock-dial-time-picker.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Bottom Sheet",
+    "path": "src/component-code/components/bottom-sheet",
+    "files": [
+      "code.txt",
+      "bottom-sheet.html",
+      "bottom-sheet.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Switch",
+    "path": "src/component-code/components/switch",
+    "files": [
+      "code.txt",
+      "switch.html",
+      "switch.css",
+      "switch.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Checkbox",
+    "path": "src/component-code/components/checkbox",
+    "files": [
+      "code.txt",
+      "checkbox.html",
+      "checkbox.css",
+      "checkbox.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Slider",
+    "path": "src/component-code/components/slider",
+    "files": [
+      "code.txt",
+      "slider.html",
+      "slider.css",
+      "slider.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Text Field",
+    "path": "src/component-code/components/text-field",
+    "files": [
+      "code.txt",
+      "text-field.html",
+      "text-field.css",
+      "text-field.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Sticker Logo",
+    "path": "src/component-code/components/sticker-logo",
+    "files": [
+      "code.txt",
+      "sticker-logo.html",
+      "sticker-logo.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Subscriptions",
+    "path": "src/component-code/components/subscriptions",
+    "files": [
+      "code.txt",
+      "subscriptions.html",
+      "subscriptions.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Notes",
+    "path": "src/component-code/components/notes",
+    "files": [
+      "code.txt",
+      "notes.html",
+      "notes.css",
+      "notes.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Travel globe",
+    "path": "src/component-code/components/travel-globe",
+    "files": [
+      "code.txt",
+      "travel-globe.html",
+      "travel-globe.css"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Rating stars",
+    "path": "src/component-code/components/rating-stars",
+    "files": [
+      "code.txt",
+      "rating-stars.html",
+      "rating-stars.css",
+      "rating-stars.js"
+    ]
+  },
+  {
+    "section": "components",
+    "title": "Weather",
+    "path": "src/component-code/components/weather",
+    "files": [
+      "code.txt",
+      "weather.html",
+      "weather.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Glass Card",
+    "path": "src/component-code/cards/glass-card",
+    "files": [
+      "code.txt",
+      "glass-card.html",
+      "glass-card.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Gradient Border Card",
+    "path": "src/component-code/cards/gradient-border-card",
+    "files": [
+      "code.txt",
+      "gradient-border-card.html",
+      "gradient-border-card.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Flip Card",
+    "path": "src/component-code/cards/flip-card",
+    "files": [
+      "code.txt",
+      "flip-card.html",
+      "flip-card.css",
+      "flip-card.js"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Sticky Note",
+    "path": "src/component-code/cards/sticky-note",
+    "files": [
+      "code.txt",
+      "sticky-note.html",
+      "sticky-note.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Browser Window",
+    "path": "src/component-code/cards/browser-window",
+    "files": [
+      "code.txt",
+      "browser-window.html",
+      "browser-window.css",
+      "browser-window.js"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Browser Fan",
+    "path": "src/component-code/cards/browser-fan",
+    "files": [
+      "code.txt",
+      "browser-fan.html",
+      "browser-fan.css",
+      "browser-fan.js"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Browser Tab Card",
+    "path": "src/component-code/cards/browser-tab-card",
+    "files": [
+      "code.txt",
+      "browser-tab-card.html",
+      "browser-tab-card.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Resource Card",
+    "path": "src/component-code/cards/resource-card",
+    "files": [
+      "code.txt",
+      "resource-card.html",
+      "resource-card.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Quote Carousel",
+    "path": "src/component-code/cards/quote-carousel",
+    "files": [
+      "code.txt",
+      "quote-carousel.html",
+      "quote-carousel.css",
+      "quote-carousel.js"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Dark Panel",
+    "path": "src/component-code/cards/dark-panel",
+    "files": [
+      "code.txt",
+      "dark-panel.html",
+      "dark-panel.css"
+    ]
+  },
+  {
+    "section": "buttons",
+    "title": "Cute Pills",
+    "path": "src/component-code/buttons/cute-pills",
+    "files": [
+      "code.txt",
+      "cute-pills.html",
+      "cute-pills.css"
+    ]
+  },
+  {
+    "section": "carousels",
+    "title": "Carousel",
+    "path": "src/component-code/carousels/carousel",
+    "files": [
+      "code.txt",
+      "carousel.html",
+      "carousel.css"
+    ]
+  },
+  {
+    "section": "carousels",
+    "title": "Film Strip Carousel",
+    "path": "src/component-code/carousels/film-strip-carousel",
+    "files": [
+      "code.txt",
+      "film-strip-carousel.html",
+      "film-strip-carousel.css"
+    ]
+  },
+  {
+    "section": "carousels",
+    "title": "Album Rail",
+    "path": "src/component-code/carousels/album-rail",
+    "files": [
+      "code.txt",
+      "album-rail.html",
+      "album-rail.css"
+    ]
+  },
+  {
+    "section": "carousels",
+    "title": "Card Swap",
+    "path": "src/component-code/carousels/card-swap",
+    "files": [
+      "code.txt",
+      "card-swap.html",
+      "card-swap.css"
+    ]
+  },
+  {
+    "section": "carousels",
+    "title": "Polaroid Carousel",
+    "path": "src/component-code/carousels/polaroid-carousel",
+    "files": [
+      "code.txt",
+      "polaroid-carousel.html",
+      "polaroid-carousel.css"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Folder",
+    "path": "src/component-code/cards/folder",
+    "files": [
+      "code.txt",
+      "folder.html",
+      "folder.css",
+      "folder.js"
+    ]
+  },
+  {
+    "section": "cards",
+    "title": "Map Pin",
+    "path": "src/component-code/cards/map-pin",
+    "files": [
+      "code.txt",
+      "map-pin.html",
+      "map-pin.css",
+      "map-pin.js"
+    ]
+  },
+  {
+    "section": "background-animations",
+    "title": "Grainient",
+    "path": "src/component-code/background-animations/grainient",
+    "files": [
+      "code.txt",
+      "grainient.html",
+      "grainient.css",
+      "grainient.js"
+    ]
+  },
+  {
+    "section": "background-animations",
+    "title": "Side Rays",
+    "path": "src/component-code/background-animations/side-rays",
+    "files": [
+      "code.txt",
+      "side-rays.html",
+      "side-rays.css",
+      "side-rays.js"
+    ]
+  },
+  {
+    "section": "background-animations",
+    "title": "Gradient Waves",
+    "path": "src/component-code/background-animations/gradient-waves",
+    "files": [
+      "code.txt",
+      "gradient-waves.html",
+      "gradient-waves.css",
+      "gradient-waves.js"
+    ]
+  },
+  {
+    "section": "background-animations",
+    "title": "Heatwave",
+    "path": "src/component-code/background-animations/heatwave",
+    "files": [
+      "code.txt",
+      "heatwave.html",
+      "heatwave.css",
+      "heatwave.js"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Highlight Text",
+    "path": "src/component-code/text-animations/highlight-text",
+    "files": [
+      "code.txt",
+      "highlight-text.html",
+      "highlight-text.css",
+      "highlight-text.js"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Underline Text",
+    "path": "src/component-code/text-animations/underline-text",
+    "files": [
+      "code.txt",
+      "underline-text.html",
+      "underline-text.css",
+      "underline-text.js"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Squiggly Underline",
+    "path": "src/component-code/text-animations/squiggly-underline",
+    "files": [
+      "code.txt",
+      "squiggly-underline.html",
+      "squiggly-underline.css",
+      "squiggly-underline.js"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Typing Animated Text",
+    "path": "src/component-code/text-animations/typing-animated-text",
+    "files": [
+      "code.txt",
+      "typing-animated-text.html",
+      "typing-animated-text.css",
+      "typing-animated-text.js"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Underline Highlight",
+    "path": "src/component-code/text-animations/underline-highlight",
+    "files": [
+      "code.txt",
+      "underline-highlight.html",
+      "underline-highlight.css"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Gradient Text",
+    "path": "src/component-code/text-animations/gradient-text",
+    "files": [
+      "code.txt",
+      "gradient-text.html",
+      "gradient-text.css",
+      "gradient-text.js"
+    ]
+  },
+  {
+    "section": "text-animations",
+    "title": "Count Up",
+    "path": "src/component-code/text-animations/count-up",
+    "files": [
+      "code.txt",
+      "count-up.html",
+      "count-up.css",
+      "count-up.js"
+    ]
+  },
+  {
+    "section": "colours",
+    "title": "Main colours",
+    "path": "src/component-code/colours/main-colours",
+    "files": [
+      "code.txt",
+      "tokens.css"
+    ]
+  },
+  {
+    "section": "colours",
+    "title": "Text colours",
+    "path": "src/component-code/colours/text-colours",
+    "files": [
+      "code.txt",
+      "tokens.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-h1",
+    "path": "src/component-code/typography/type-h1",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-h1.html",
+      "type-h1.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-h2",
+    "path": "src/component-code/typography/type-h2",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-h2.html",
+      "type-h2.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-h3",
+    "path": "src/component-code/typography/type-h3",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-h3.html",
+      "type-h3.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-h4",
+    "path": "src/component-code/typography/type-h4",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-h4.html",
+      "type-h4.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-card-title",
+    "path": "src/component-code/typography/type-card-title",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-card-title.html",
+      "type-card-title.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-subhead",
+    "path": "src/component-code/typography/type-subhead",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-subhead.html",
+      "type-subhead.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-body",
+    "path": "src/component-code/typography/type-body",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-body.html",
+      "type-body.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-stat",
+    "path": "src/component-code/typography/type-stat",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-stat.html",
+      "type-stat.css"
+    ]
+  },
+  {
+    "section": "typography",
+    "title": "type-link",
+    "path": "src/component-code/typography/type-link",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "type-link.html",
+      "type-link.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Dashboard",
+    "path": "src/component-code/spaces/dashboard",
+    "files": [
+      "code.txt",
+      "dashboard.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Melbourne",
+    "path": "src/component-code/spaces/melbourne",
+    "files": [
+      "code.txt",
+      "melbourne.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Restaurants",
+    "path": "src/component-code/spaces/restaurants",
+    "files": [
+      "code.txt",
+      "restaurants.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Recipes",
+    "path": "src/component-code/spaces/recipes",
+    "files": [
+      "code.txt",
+      "recipes.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Wishlist",
+    "path": "src/component-code/spaces/wishlist",
+    "files": [
+      "code.txt",
+      "wishlist.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Watchlist",
+    "path": "src/component-code/spaces/watchlist",
+    "files": [
+      "code.txt",
+      "watchlist.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Memories",
+    "path": "src/component-code/spaces/memories",
+    "files": [
+      "code.txt",
+      "memories.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Pokemon",
+    "path": "src/component-code/spaces/pokemon",
+    "files": [
+      "code.txt",
+      "pokemon.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Stickers",
+    "path": "src/component-code/spaces/stickers",
+    "files": [
+      "code.txt",
+      "stickers.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Korea Packing List",
+    "path": "src/component-code/spaces/korea-packing-list",
+    "files": [
+      "code.txt",
+      "korea-packing-list.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Travel Log",
+    "path": "src/component-code/spaces/travel-log",
+    "files": [
+      "code.txt",
+      "travel-log.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "GeoGuessr",
+    "path": "src/component-code/spaces/geoguessr",
+    "files": [
+      "code.txt",
+      "geoguessr.css"
+    ]
+  },
+  {
+    "section": "spaces",
+    "title": "Design System",
+    "path": "src/component-code/spaces/design-system",
+    "files": [
+      "code.txt",
+      "design-system.css"
+    ]
+  }
+]

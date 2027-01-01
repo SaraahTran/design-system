@@ -1,0 +1,15 @@
+HTML
+<div class="sticky-notes ds-sticky-notes">
+            <div class="sticky-note"><h3 class="sticky-title">Blue sticky note</h3><p>Portfolio case study notes sit on this note. Title, then body text.</p></div>
+            <div class="sticky-note sticky-note--grey"><h3 class="sticky-title">Grey sticky note</h3><p>The NAB case study variant. Same shape, grey fill.</p></div>
+          </div>
+
+CSS
+.ds-sticky-notes { display:grid;grid-template-columns:1fr;gap:18px;margin-top:14px }
+.sticky-note { position:relative;transform:rotate(.3deg);border:1px solid rgba(0,0,0,.06);border-radius:8px;padding:36px 20px 20px;box-shadow:0 12px 28px rgba(20,20,40,.14);overflow:hidden;background:#9ED0FF;color:#1C1F24;display:flex;flex-direction:column;gap:8px;min-height:220px;box-sizing:border-box;width:100% }
+.sticky-note::before { content:'';position:absolute;top:0;left:0;width:100%;height:24px;background:rgba(0,0,0,.03) }
+.ds-sticky-notes .sticky-note:nth-child(2) { transform:rotate(-.3deg) }
+.sticky-note--grey { background:#D8DBE0 }
+.sticky-title { font-size:17px;font-weight:600;letter-spacing:-0.03em;color:#1C1F24;margin:0 }
+.sticky-note p { font-size:15px;line-height:1.45;color:#1C1F24;flex:1;margin:0 }
+@media (max-width:760px) { .sticky-note { min-height:180px } }

@@ -1,0 +1,35 @@
+HTML
+<div class="weather-specimen-demo" data-weather-exact=""></div>
+
+CSS
+.weather-specimen-demo { --surface:#ffffff;--text:#001666;--dim:#5f6566;--border:rgba(0,22,102,.1);--radius:20px;--subheading:#1c1f24;--focus:#001666;--tile:#f6f6fb;--glass-shadow:0 10px 32px rgba(0,22,102,.08),0 2px 8px rgba(0,22,102,.05);margin-top:14px }
+:root[data-theme="dark"] .weather-specimen-demo { --surface:#24273a;--text:#ffffff;--subheading:#eae2ef;--dim:#c9c9d4;--border:rgba(255,255,255,.14);--glass-shadow:0 10px 32px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);--focus:#f5bde6;--tile:#1e2030 }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .weather-specimen-demo { --surface:#24273a;--text:#ffffff;--subheading:#eae2ef;--dim:#c9c9d4;--border:rgba(255,255,255,.14);--glass-shadow:0 10px 32px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);--focus:#f5bde6;--tile:#1e2030 } }
+.weather-specimen-demo .glass-panel { background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--frame-grad) border-box;border:5px solid transparent;box-shadow:var(--glass-shadow) }
+.weather-specimen-demo .weather-box { --text:#6b6b6b;font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:17px;font-weight:400;line-height:1.65;letter-spacing:-0.01em;color:var(--text) }
+:root[data-theme="dark"] .weather-specimen-demo .weather-box { --text:#e4e6ee }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .weather-specimen-demo .weather-box { --text:#e4e6ee } }
+.weather-specimen-demo .weather-box .font-display { font-family:"PP Neue Montreal",system-ui,sans-serif;font-weight:600;color:var(--subheading) }
+.weather-specimen-demo .frame-blue { --frame-grad:linear-gradient(135deg,#bcb9e0,#9ed0ff);border-width:8px }
+.weather-specimen-demo .section-heading { font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:25px;font-weight:600;line-height:1.2;letter-spacing:-0.03em;color:var(--subheading);margin:0 }
+.weather-specimen-demo .mini-heading { color:var(--subheading) }
+.weather-specimen-demo .h3-heading { font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:-0.03em;color:var(--subheading);margin:0 }
+.weather-specimen-demo .weather-chart-viewport { cursor:grab;-webkit-tap-highlight-color:transparent }
+.weather-specimen-demo .weather-days-carousel { scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity }
+.weather-specimen-demo .weather-days-carousel::-webkit-scrollbar { display:none }
+.weather-specimen-demo .weather-days-carousel>button { scroll-snap-align:center;background:none;border:0;font:inherit;cursor:pointer }
+.weather-specimen-demo .weather-chart-viewport:focus-visible { outline:2px solid var(--focus);outline-offset:2px;border-radius:12px }
+.weather-specimen-demo .weather-chart-fade { animation:weather-chart-fade 180ms ease both }
+@media (prefers-reduced-motion:reduce) { .weather-specimen-demo .weather-chart-fade { animation:none } }
+.weather-specimen-demo .day-detail { display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 340ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,visibility 0s linear 340ms }
+.weather-specimen-demo .day-detail-open { grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 340ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,visibility 0s }
+.weather-specimen-demo .day-detail-clip { overflow:hidden;min-height:0 }
+@media (prefers-reduced-motion:reduce) { .weather-specimen-demo .day-detail,.weather-specimen-demo .day-detail-open { transition:none } }
+.weather-specimen-demo .dropdown-panel { margin:0 }
+.weather-specimen-demo .dropdown-row { padding:12px 0 }
+.weather-specimen-demo .dropdown-row+.dropdown-row { border-top:1px solid var(--border) }
+.weather-specimen-demo .dropdown-row--short { display:flex;align-items:baseline;justify-content:space-between;gap:16px }
+.weather-specimen-demo .dropdown-label { flex:none;display:block;font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.375;letter-spacing:-0.01em;color:var(--subheading) }
+.weather-specimen-demo .dropdown-value { display:block;text-align:right;font-family:"PP Neue Montreal",system-ui,sans-serif;font-size:15px;font-weight:400;line-height:1.375;letter-spacing:-0.01em;color:var(--subheading);margin:0 }
+.weather-specimen-demo h3 { margin: 0; }
+.weather-specimen-demo { max-width: 430px; margin-inline: auto; overflow: hidden; border-radius: 24px; }

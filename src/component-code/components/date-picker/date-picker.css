@@ -1,0 +1,28 @@
+.cal-picker { width:min(448px,100%); background:var(--card); border-radius:24px; padding:20px; animation:cal-pop-in 300ms cubic-bezier(.22,1,.36,1) both; box-shadow:var(--shadow); }
+.cal-picker-title { margin:0; text-align:center; font-size:25px; font-weight:600; line-height:1.2; letter-spacing:-0.03em; color:var(--heading); }
+.cal-picker-cols { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.cal-picker-list { height:176px; overflow-y:auto; overscroll-behavior:contain; padding:68px 0; box-sizing:border-box; }
+.cal-picker-list button { display:block; width:100%; padding:10px 0; border:0; background:transparent; font:inherit; font-size:18px; text-align:center; color:var(--muted); cursor:pointer; }
+.cal-picker-list button[aria-pressed="true"] { border-top:1px solid var(--frame); border-bottom:1px solid var(--frame); font-weight:600; color:var(--heading); }
+.cal-picker-actions { margin-top:20px; display:flex; gap:12px; }
+.cal-picker-cancel, .cal-picker-ok { flex:1; border:0; border-radius:16px; padding:14px 16px; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+.cal-picker-cancel { background:var(--inner); color:var(--muted); }
+.cal-picker-ok { background:#BCB9E0; color:#001666; }
+@media (prefers-reduced-motion: reduce) { .cal-picker,.cal-picker-backdrop { animation:none; } }
+.ds-date-sheet-wrap { display:flex;justify-content:center;margin-top:14px; }
+.ds-date-sheet { width:min(448px,100%);box-sizing:border-box;animation:none;background:#FFFFFF; }
+.ds-date-sheet .cal-picker-list { position:relative;scrollbar-width:none; }
+.ds-date-sheet .cal-picker-list::-webkit-scrollbar { display:none; }
+.ds-date-sheet .cal-picker-list button { color:#5F6566; }
+.ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-top:1px solid #D9D6EC;border-bottom:1px solid #D9D6EC;color:#001666; }
+.ds-date-sheet .cal-picker-cancel { background:#F4F3FB;color:#5F6566; }
+.ds-date-sheet .cal-picker-ok { background:#BCB9E0;color:#001666; }
+.ds-date-status { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet { background:#24273A; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-list button { color:#BEC5E2; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; } }
+:root[data-theme="dark"] .ds-date-sheet { background:#24273A; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-list button { color:#BEC5E2; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-list button[aria-pressed="true"] { border-color:#4A4D6E;color:#EAE2EF; }
+:root[data-theme="dark"] .ds-date-sheet .cal-picker-cancel { background:#2F3148;color:#BEC5E2; }

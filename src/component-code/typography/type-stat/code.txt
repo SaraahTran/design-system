@@ -1,0 +1,13 @@
+type-stat Web 36px · Mobile 30px
+
+Tokens
+:root { --type-stat: 36px; --type-stat-line-height: 1; }
+@media (max-width: 899px) { :root { --type-stat: 30px; } }
+
+HTML
+<span class="spec-stat">12,345</span>
+
+CSS
+.spec-stat { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-stat); font-weight: 600; color: #1C1F24; line-height: var(--type-stat-line-height); letter-spacing: -0.03em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-stat { color: #E6E8F5; } }
+:root[data-theme="dark"] .spec-stat { color: #E6E8F5; }

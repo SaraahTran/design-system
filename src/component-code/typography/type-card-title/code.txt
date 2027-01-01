@@ -1,0 +1,13 @@
+type-card-title Web 20px · Mobile 17px
+
+Tokens
+:root { --type-card-title: 20px; --type-card-title-line-height: 1.25; }
+@media (max-width: 899px) { :root { --type-card-title: 17px; } }
+
+HTML
+<span class="spec-card-title">Card title</span>
+
+CSS
+.spec-card-title { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-card-title); font-weight: 600; color: #1C1F24; line-height: var(--type-card-title-line-height); letter-spacing: -0.03em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-card-title { color: var(--main-dark-heading); } }
+:root[data-theme="dark"] .spec-card-title { color: var(--main-dark-heading); }

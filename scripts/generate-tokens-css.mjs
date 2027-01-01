@@ -1,7 +1,7 @@
 // Generates src/tokens.css (CSS variables per colour theme) from
 // src/tokens.js, the single source of truth. Run before build/dev.
 import { writeFileSync } from 'fs';
-import { themes } from '../src/tokens.js';
+import { themes, typographyTokens } from '../src/tokens.js';
 
 const blocks = themes.map((t) => {
   const wash = t.id === 'white'
@@ -25,8 +25,13 @@ const blocks = themes.map((t) => {
 }`;
 });
 
+// Typography tokens: one token per style, Web size on :root,
+// Mobile size on the same token below 900px (Sarah, 1 Jan 2027).
+const typeTokens = typographyTokens.filter((t) => t.web);
+const typeBlock = `:root {\n${typeTokens.map((t) => `  --${t.token}: ${t.web.fontSize}; --${t.token}-line-height: ${t.web.lineHeight};`).join('\n')}\n}\n@media (max-width: 899px) {\n  :root {\n${typeTokens.map((t) => `    --${t.token}: ${t.mobile.fontSize}; --${t.token}-line-height: ${t.mobile.lineHeight};`).join('\n')}\n  }\n}`;
+
 writeFileSync(
   new URL('../src/tokens.css', import.meta.url),
-  `/* GENERATED from src/tokens.js by scripts/generate-tokens-css.mjs. Do not edit. */\n${blocks.join('\n')}\n`
+  `/* GENERATED from src/tokens.js by scripts/generate-tokens-css.mjs. Do not edit. */\n${typeBlock}\n${blocks.join('\n')}\n`
 );
 console.log('src/tokens.css generated from src/tokens.js');

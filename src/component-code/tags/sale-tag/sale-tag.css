@@ -1,0 +1,34 @@
+body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+      .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+      .btn-card, .tag-card, .search-card, .event-card,
+      .type-specimens, .btn-demo, .tag-demo,
+      .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+      .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+@media (prefers-reduced-motion: reduce) { body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
+        .swatch, .grad-card, .bg-card, .rules-card, .pattern-card,
+        .btn-card, .tag-card, .search-card, .event-card,
+        .type-specimens, .btn-demo, .tag-demo,
+        .search-demo, .dropdown-demo, .tabs-demo, .anim-demo,
+        .btn-purple, .btn-light-purple, .tab-gradient, .tab, #toast { transition: none; } }
+.btn-variant { display: flex; flex-direction: column; gap: 6px; }
+.btn-variant-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--heading); letter-spacing: -0.01em; }
+.btn-variant-label span { font-weight: 400; color: var(--muted); }
+.tag-demo { background: var(--inner); border: none; border-radius: 16px; padding: 18px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tag-spec { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
+.sale-tag { display: inline-flex; align-items: center; gap: 6px; background: #E06565; color: #ffffff; border-radius: 999px; font-weight: 600; line-height: 1.3; box-shadow: 0 2px 8px rgba(0,22,102,0.18); white-space: nowrap; }
+.sale-tag svg { display: block; flex: none; }
+.sale-tag--sm { padding: 2px 8px; font-size: 11px; }
+.sale-tag--md { padding: 4px 10px; font-size: 12px; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.btn-demo, .tag-demo, .search-demo, .dropdown-demo, .tabs-demo, .anim-demo { padding: 16px; }
+.btn-spec, .tag-spec { margin-top: 12px; }
+.btn-variant { min-width: 0; }

@@ -1,0 +1,21 @@
+HTML
+<div class="g-tile">Exhibitions tile<small>Standard · 8px gradient border</small></div>
+            <div class="g-tile g-tile--thin">Exhibitions tile<small>Melbourne · Thinner 3px gradient border</small></div>
+
+CSS
+.g-tile { border-radius: 16px; padding: 16px; background: var(--card-surface) padding-box, var(--main-gradient) border-box; border: var(--gradient-border) solid transparent; font-weight: 600; color: var(--heading); font-size: 15px; }
+.g-tile small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.g-tile + .g-tile { margin-top: 12px; }
+.g-tile--thin { border-width: 3px; }
+.pattern-card h3 + .g-tile { margin-top: 14px; }
+.anchor-nav button,
+      .hero-swatch,
+      .btn-demo,
+      .tag-demo,
+      .search-demo,
+      .event-demo,
+      .dropdown-demo,
+      .tabs-demo,
+      .g-tile,
+      .stop { box-shadow: var(--shadow-sm); }
+.pattern-card h2.item-title + .g-tile { margin-top: 14px; }

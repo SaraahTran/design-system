@@ -1,0 +1,121 @@
+HTML
+<figure class="version-tile">
+              <button type="button" class="version-stage text-stage" data-text-replay="" aria-label="Highlight Text. Tap to replay it.">
+                <span class="ph-line">Make the <span class="ph-mark" style="--hl:#FFD37D">important bits</span></span>
+                <span class="ph-line">impossible to <span class="ph-mark ph-mark--d1" style="--hl:#F1A9C1">miss</span></span>
+              </button>
+              </figure>
+
+CSS
+.version-tile { margin:0; min-width:0; }
+.version-stage { position:relative; height:196px; border-radius:16px; background:var(--inner); overflow:hidden; display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
+button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color:var(--heading); }
+.version-tile figcaption { margin-top:10px; font-size:14px; line-height:1.5; color:var(--muted); }
+.version-tile figcaption b { display:block; font-size:16px; font-weight:600; color:var(--heading); }
+.text-stage { flex-direction:column;gap:18px;padding:20px;text-align:center; }
+.ph-line { display:block;font-size:26px;font-weight:600;letter-spacing:-0.03em;line-height:1.35;color:var(--heading); }
+.ph-mark { position:relative;display:inline-block;padding:0 .18em;white-space:nowrap;z-index:0; }
+.ph-mark::before { content:"";position:absolute;left:0;right:0;top:12%;bottom:6%;border-radius:4px; background:var(--hl);z-index:-1;transform:scaleX(0);transform-origin:left; }
+.is-playing .ph-mark::before { animation:ph-swipe .7s cubic-bezier(.22,1,.36,1) forwards; }
+.is-playing .ph-mark--d1::before { animation-delay:.25s; }
+#text-animations .version-tile figcaption { margin:0 0 10px; }
+@media (prefers-reduced-motion: reduce) { .ph-mark::before { transform:scaleX(1); } }
+#cards .version-tile { width:100%; }
+.version-tile > .code-details { margin-top: 10px; }
+.version-tile figcaption h2.item-title { display: block; font-size: 16px; font-weight: 600; color: var(--heading); margin: 0; }
+.version-tile { background: var(--card-surface); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+.version-tile figcaption { order: -1; margin: 0 0 14px; }
+.version-tile figcaption .token-label { margin: 8px 0 0; }
+.version-tile > .code-details { margin-top: 14px; }
+.version-tile figcaption .token-label { margin: 8px 0 0; }
+@media (max-width: 899px) { .version-tile { padding: 18px; } }
+.grad-card, .bg-card, .version-tile, .event-card,
+.btn-card, .tag-card, .search-card, .pattern-card { overflow: hidden; }
+.event-card, .version-tile, .bg-card, .grad-card { min-width: 0; }
+.event-card img, .event-card svg, .event-card canvas,
+.version-tile img, .version-tile svg, .version-tile canvas { max-width: 100%; }
+.version-tile { overflow: hidden; }
+.event-card, .btn-card, .tag-card, .search-card, .pattern-card,
+.grad-card, .bg-card, .dark-theme-card, .version-tile,
+.type-box, .rules-card { display: flex; flex-direction: column; height: 100%; min-width: 0; box-sizing: border-box; }
+.event-card > .code-details, .btn-card > .code-details,
+.tag-card > .code-details, .search-card > .code-details,
+.pattern-card > .code-details, .grad-card > .code-details,
+.bg-card > .code-details, .version-tile > .code-details,
+.type-box > .code-details { margin-top: auto; padding-top: 14px; }
+@media (max-width: 899px) { .pattern-card, .btn-card, .tag-card, .search-card, .event-card,
+  .grad-card, .bg-card, .dark-theme-card, .version-tile, .type-box { padding: 14px; } }
+
+JS
+        /* Text animations */
+        function playText(stage) {
+          stage.classList.remove("is-playing");
+          void stage.offsetWidth;
+          stage.classList.add("is-playing");
+        }
+        document.querySelectorAll("[data-text-replay]").forEach(function (stage) {
+          stage.addEventListener("click", function () { playText(stage); });
+          if ("IntersectionObserver" in window && !reduceMotion) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { playText(stage); io.disconnect(); } });
+            }, { threshold: 0.4 });
+            io.observe(stage);
+          } else playText(stage);
+        });
+        document.querySelectorAll("[data-typing]").forEach(function (stage) {
+          var out = stage.querySelector("[data-typing-text]");
+          var text = "I am typing";
+          var timer = null;
+          function type() {
+            if (reduceMotion) { out.textContent = text; return; }
+            var i = 0; out.textContent = "";
+            window.clearInterval(timer);
+            timer = window.setInterval(function () {
+              if (document.hidden || !stage.offsetParent) return;
+              i++; out.textContent = text.slice(0, i);
+              if (i >= text.length) window.clearInterval(timer);
+            }, 65);
+          }
+          stage.addEventListener("click", type);
+          if ("IntersectionObserver" in window) {
+            var io2 = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { type(); io2.disconnect(); } });
+            }, { threshold: 0.4 });
+            io2.observe(stage);
+          } else type();
+        });
+        document.querySelectorAll(".uhl").forEach(function (word) {
+          function toggle() {
+            var on = word.classList.toggle("is-highlighted");
+            word.setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          word.addEventListener("click", toggle);
+          word.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+          });
+        });
+        document.querySelectorAll("[data-count-up]").forEach(function (stage) {
+          var num = stage.querySelector("[data-count-num]");
+          var raf = null;
+          function count() {
+            if (reduceMotion) { num.textContent = "407"; return; }
+            var start = null;
+            window.cancelAnimationFrame(raf);
+            function step(ts) {
+              if (document.hidden || !stage.offsetParent) { raf = window.requestAnimationFrame(step); return; }
+              if (!start) start = ts;
+              var p = Math.min(1, (ts - start) / 1600);
+              num.textContent = Math.round(407 * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) raf = window.requestAnimationFrame(step);
+            }
+            raf = window.requestAnimationFrame(step);
+          }
+          stage.addEventListener("click", count);
+          stage.addEventListener("mouseenter", count);
+          if ("IntersectionObserver" in window) {
+            var io3 = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) { if (en.isIntersecting) { count(); io3.disconnect(); } });
+            }, { threshold: 0.4 });
+            io3.observe(stage);
+          }
+        });

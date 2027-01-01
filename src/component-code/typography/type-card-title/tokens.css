@@ -1,0 +1,2 @@
+:root { --type-card-title: 20px; --type-card-title-line-height: 1.25; }
+@media (max-width: 899px) { :root { --type-card-title: 17px; } }

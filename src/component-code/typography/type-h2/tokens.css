@@ -1,0 +1,2 @@
+:root { --type-h2: 25px; --type-h2-line-height: 1.2; }
+@media (max-width: 899px) { :root { --type-h2: 21px; --type-h2-line-height: 1.25; } }

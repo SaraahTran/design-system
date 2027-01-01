@@ -1,0 +1,18 @@
+.fan-wrap { display:flex;flex-direction:column;justify-content:center;width:100% }
+.tab-stack { position:relative;min-height:460px;overflow:visible;margin:0;width:100% }
+@media (max-width:760px) { .tab-stack { min-height:360px } }
+.tab-dots { display:flex;gap:8px;justify-content:center;align-items:center;width:100%;margin:6px auto 0;box-sizing:border-box }
+.tab-dots button { width:9px;height:9px;min-width:0;min-height:0;flex:none;border-radius:50%;border:0;background:rgba(150,150,180,.45);cursor:pointer;padding:0 }
+.tab-dots button.on { background:#BCB9E0;transform:scale(1.25) }
+.fan-wrap { margin:0 auto;width:100%;max-width:640px }
+.tab-stack { margin:0 auto;width:100%;overflow:visible }
+@media (max-width:760px) { .fan-wrap { margin:0 auto;width:100% } }
+@media (max-width:760px) { .tab-stack { margin:0 auto;width:100% } }
+.fan-wrap { max-width: 100%; overflow: hidden; box-sizing: border-box; }
+.tab-stack { overflow: hidden; min-height: clamp(300px, 90vw, 460px); }
+#cards .flight-flip-demo,
+#cards .fan-wrap,
+#cards .up-card,
+#cards .resource-card,
+#cards .dark-panel,
+#cards .scroll-media.browser-window { margin-inline: auto; }

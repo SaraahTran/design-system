@@ -1,0 +1,84 @@
+HTML
+<figure class="version-tile">
+              <div class="version-stage folder-stage">
+                <button type="button" class="mini-folder" data-folder="" data-open="false" aria-expanded="false" aria-label="Open folder">
+                  <span class="mini-folder-paper" aria-hidden="true"></span>
+                  <span class="mini-folder-front">Folder</span>
+                </button>
+              </div>
+            </figure>
+
+CSS
+.version-tile { margin:0; min-width:0; }
+.version-stage { position:relative; height:196px; border-radius:16px; background:var(--inner); overflow:hidden; display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
+button.version-stage { width:100%; border:0; font:inherit; cursor:pointer; color:var(--heading); }
+.version-tile figcaption { margin-top:10px; font-size:14px; line-height:1.5; color:var(--muted); }
+.version-tile figcaption b { display:block; font-size:16px; font-weight:600; color:var(--heading); }
+.mini-folder { position:relative;width:210px;height:140px;border:0;background:transparent;cursor:pointer;font:inherit; }
+.mini-folder::before { content:"";position:absolute;left:0;top:0;width:42%;height:34px;border-radius:16px 16px 0 0;background:#EAE2EF; }
+.mini-folder-paper { position:absolute;left:8%;right:8%;top:16px;height:70px;border-radius:12px;background:#fff; box-shadow:0 -1px 4px rgba(0,0,0,.12);transform:translateY(8px) rotate(-3deg);transition:transform 520ms cubic-bezier(.23,1,.32,1); }
+.mini-folder[data-open="true"] .mini-folder-paper { transform:translateY(-16px) rotate(-5deg); }
+.mini-folder-front { position:absolute;left:0;right:0;bottom:0;height:104px;border-radius:20px;background:#EAE2EF; color:#1C1F24;display:flex;align-items:flex-end;padding:18px 20px;box-sizing:border-box; font-weight:600;font-size:20px;letter-spacing:-0.03em;box-shadow:0 -6px 14px rgba(0,0,0,.12); }
+#text-animations .version-tile figcaption { margin:0 0 10px; }
+@media (prefers-reduced-motion: reduce) { .cycle-track,.fan-win,.swap-card,.mini-folder-paper,.cal-day-detail { transition:none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mini-folder-front,:root:not([data-theme="light"]) .mini-folder::before { background:#494B76;color:#EAE2EF; } }
+:root[data-theme="dark"] .mini-folder-front,:root[data-theme="dark"] .mini-folder::before { background:#494B76;color:#EAE2EF; }
+#cards .version-tile { width:100%; }
+.version-tile > .code-details { margin-top: 10px; }
+.version-tile figcaption h2.item-title { display: block; font-size: 16px; font-weight: 600; color: var(--heading); margin: 0; }
+.version-tile { background: var(--card-surface); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
+.version-tile figcaption { order: -1; margin: 0 0 14px; }
+.version-tile figcaption .token-label { margin: 8px 0 0; }
+.version-tile > .code-details { margin-top: 14px; }
+.version-tile figcaption .token-label { margin: 8px 0 0; }
+@media (max-width: 899px) { .version-tile { padding: 18px; } }
+.grad-card, .bg-card, .version-tile, .event-card,
+.btn-card, .tag-card, .search-card, .pattern-card { overflow: hidden; }
+.event-card, .version-tile, .bg-card, .grad-card { min-width: 0; }
+.event-card img, .event-card svg, .event-card canvas,
+.version-tile img, .version-tile svg, .version-tile canvas { max-width: 100%; }
+.version-tile { overflow: hidden; }
+.event-card, .btn-card, .tag-card, .search-card, .pattern-card,
+.grad-card, .bg-card, .dark-theme-card, .version-tile,
+.type-box, .rules-card { display: flex; flex-direction: column; height: 100%; min-width: 0; box-sizing: border-box; }
+.event-card > .code-details, .btn-card > .code-details,
+.tag-card > .code-details, .search-card > .code-details,
+.pattern-card > .code-details, .grad-card > .code-details,
+.bg-card > .code-details, .version-tile > .code-details,
+.type-box > .code-details { margin-top: auto; padding-top: 14px; }
+@media (max-width: 899px) { .pattern-card, .btn-card, .tag-card, .search-card, .event-card,
+  .grad-card, .bg-card, .dark-theme-card, .version-tile, .type-box { padding: 14px; } }
+
+JS
+/* Cards versions */
+        document.querySelectorAll("[data-fan] .fan-win").forEach(function (win) {
+          win.addEventListener("click", function () {
+            win.parentElement.querySelectorAll(".fan-win").forEach(function (w) { w.classList.remove("is-front"); });
+            win.classList.add("is-front");
+          });
+        });
+        document.querySelectorAll("[data-stamp]").forEach(function (stamp) {
+          stamp.addEventListener("click", function () {
+            var ink = stamp.querySelector(".mini-stamp-ink");
+            var on = stamp.getAttribute("aria-pressed") === "true";
+            stamp.setAttribute("aria-pressed", on ? "false" : "true");
+            if (ink) ink.hidden = on;
+          });
+        });
+        document.querySelectorAll("[data-folder]").forEach(function (folder) {
+          folder.addEventListener("click", function () {
+            var open = folder.getAttribute("data-open") === "true";
+            folder.setAttribute("data-open", open ? "false" : "true");
+            folder.setAttribute("aria-expanded", open ? "false" : "true");
+          });
+        });
+        document.querySelectorAll("[data-pin]").forEach(function (pin) {
+          pin.addEventListener("click", function () {
+            var stage = pin.closest(".version-stage");
+            var card = stage.querySelector("[data-pin-card]");
+            card.querySelector("[data-pin-name]").textContent = pin.getAttribute("data-name");
+            card.querySelector("[data-pin-meta]").textContent = pin.getAttribute("data-meta");
+            card.querySelector("[data-pin-addr]").textContent = pin.getAttribute("data-addr");
+            card.hidden = false;
+          });
+        });

@@ -1,0 +1,79 @@
+HTML
+<div class="m3-demo m3-fields">
+            <div class="m3-field m3-field--filled">
+              <label class="m3-field-label" for="field-name">Name</label>
+              <input class="m3-field-input" id="field-name" type="text" autocomplete="name">
+            </div>
+            <p class="m3-field-support">As it appears on your account</p>
+            <div class="m3-field m3-field--outlined">
+              <label class="m3-field-label" for="field-email">Email</label>
+              <input class="m3-field-input" id="field-email" type="email" autocomplete="email" aria-describedby="field-email-support">
+            </div>
+            <p class="m3-field-support" id="field-email-support">We only email about your account</p>
+          </div>
+
+CSS
+.m3-demo { margin-top: 14px; }
+.m3-fields { display: flex; flex-direction: column; }
+.m3-field { position: relative; border-radius: 16px; min-height: 64px; box-sizing: border-box; transition: box-shadow .15s ease, border-color .15s ease; }
+.m3-field--filled { background: var(--inner); }
+.m3-field--outlined { background: var(--card); border: 1.5px solid var(--frame); }
+.m3-field:focus-within { box-shadow: none; }
+.m3-field--outlined:focus-within { border-color: var(--frame); }
+.m3-field.is-error { box-shadow: inset 0 0 0 2px var(--red-dark, #E06565); }
+.m3-field--outlined.is-error { border-color: transparent; }
+.m3-field-label { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 16px; font-weight: 600; color: var(--heading); pointer-events: none; transition: top .15s ease, transform .15s ease, font-size .15s ease; }
+.m3-field.is-floating .m3-field-label { top: 10px; transform: none; font-size: 13px; font-weight: 600; }
+.m3-field.is-error .m3-field-label { color: var(--red-dark, #E06565); }
+.m3-field-input:focus, .m3-field-input:focus-visible { outline: none; }
+.m3-field-input { width: 100%; min-height: 64px; box-sizing: border-box; padding: 26px 16px 8px; background: none; border: none; outline: none; font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: 16px; font-weight: 400; color: var(--body-text); caret-color: var(--heading); }
+.m3-field-support { margin: 2px 0 16px; padding: 0 16px; font-size: 14px; font-weight: 400; color: var(--body-text); line-height: 1.4; }
+.m3-field-support.is-error { color: var(--red-dark, #E06565); font-weight: 600; }
+.m3-field-support:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .m3-btn, .m3-switch-track, .m3-switch-handle, .m3-check-box,
+        .m3-slider-bubble, .m3-scrim, .m3-sheet,
+        .m3-field, .m3-field-label { transition: none; } }
+input[type="search"]:focus, input[type="search"]:focus-visible,
+      input[type="text"]:focus, input[type="text"]:focus-visible,
+      input[type="email"]:focus, input[type="email"]:focus-visible,
+      textarea:focus, textarea:focus-visible,
+      .std-search-bar input:focus, .std-search-bar input:focus-visible,
+      .cal-search-bar input:focus, .cal-search-bar input:focus-visible,
+      .m3-field-input:focus, .m3-field-input:focus-visible,
+      .journal-notes:focus, .journal-notes:focus-visible { outline:none !important; box-shadow:none !important; border:none; }
+
+JS
+/* Text fields: floating label + email error state */
+        document.querySelectorAll(".m3-field").forEach(function (field) {
+          var input = field.querySelector(".m3-field-input");
+          if (!input) return;
+          function syncFloat() {
+            field.classList.toggle("is-floating",
+              document.activeElement === input || input.value.length > 0);
+          }
+          input.addEventListener("focus", syncFloat);
+          input.addEventListener("blur", syncFloat);
+          input.addEventListener("input", syncFloat);
+          syncFloat();
+        });
+        var email = document.getElementById("field-email");
+        var emailSupport = document.getElementById("field-email-support");
+        if (email && emailSupport) {
+          var emailField = email.closest(".m3-field");
+          function validateEmail() {
+            var v = email.value.trim();
+            var bad = v.length > 0 && v.indexOf("@") === -1;
+            if (emailField) emailField.classList.toggle("is-error", bad);
+            emailSupport.classList.toggle("is-error", bad);
+            emailSupport.textContent = bad
+              ? "Enter a valid email address"
+              : "We only email about your account";
+            if (bad) email.setAttribute("aria-invalid", "true");
+            else email.removeAttribute("aria-invalid");
+          }
+          email.addEventListener("blur", validateEmail);
+          email.addEventListener("input", function () {
+            if (emailField && emailField.classList.contains("is-error"))
+              validateEmail();
+          });
+        }

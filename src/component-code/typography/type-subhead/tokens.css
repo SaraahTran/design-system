@@ -1,0 +1,2 @@
+:root { --type-subhead: 19px; --type-subhead-line-height: 1.45; }
+@media (max-width: 899px) { :root { --type-subhead: 16.5px; --type-subhead-line-height: 1.4; } }

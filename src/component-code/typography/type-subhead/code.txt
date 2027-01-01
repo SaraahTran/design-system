@@ -1,0 +1,13 @@
+type-subhead Web 19px · Mobile 16.5px
+
+Tokens
+:root { --type-subhead: 19px; --type-subhead-line-height: 1.45; }
+@media (max-width: 899px) { :root { --type-subhead: 16.5px; --type-subhead-line-height: 1.4; } }
+
+HTML
+<span class="spec-sub">Subheading</span>
+
+CSS
+.spec-sub { font-family: "PP Neue Montreal", system-ui, sans-serif; font-size: var(--type-subhead); font-weight: 400; color: #1C1F24; line-height: var(--type-subhead-line-height); letter-spacing: -0.01em; max-width: 58ch; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spec-sub { color: var(--main-dark-accent-text); } }
+:root[data-theme="dark"] .spec-sub { color: var(--main-dark-accent-text); }

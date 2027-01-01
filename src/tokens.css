@@ -1,4 +1,28 @@
 /* GENERATED from src/tokens.js by scripts/generate-tokens-css.mjs. Do not edit. */
+:root {
+  --type-h1: 33px; --type-h1-line-height: 48px;
+  --type-h2: 25px; --type-h2-line-height: 1.2;
+  --type-h3: 16px; --type-h3-line-height: 1.25;
+  --type-h4: 15px; --type-h4-line-height: 1.3;
+  --type-card-title: 20px; --type-card-title-line-height: 1.25;
+  --type-subhead: 19px; --type-subhead-line-height: 1.45;
+  --type-body: 17px; --type-body-line-height: 1.65;
+  --type-stat: 36px; --type-stat-line-height: 1;
+  --type-link: 14px; --type-link-line-height: 20px;
+}
+@media (max-width: 899px) {
+  :root {
+    --type-h1: 27px; --type-h1-line-height: 34px;
+    --type-h2: 21px; --type-h2-line-height: 1.25;
+    --type-h3: 15px; --type-h3-line-height: 1.25;
+    --type-h4: 14px; --type-h4-line-height: 1.3;
+    --type-card-title: 17px; --type-card-title-line-height: 1.25;
+    --type-subhead: 16.5px; --type-subhead-line-height: 1.4;
+    --type-body: 15.5px; --type-body-line-height: 1.55;
+    --type-stat: 30px; --type-stat-line-height: 1;
+    --type-link: 13.5px; --type-link-line-height: 19px;
+  }
+}
 :root[data-main-theme='purple'] .ds-root {
   --main-light:#EAE2EF; --main-medium:#D3CEE8; --main-dark:#BCB9E0; --main-deep:#494B76;
   --dark-heading:#EAE2EF; --dark-accent:#C6A0F6; --dark-accent-text:#C6A0F6; --dark-accent-2:#F5BDE6;
@@ -8,7 +32,7 @@
   --raised-light:#F1F0F6;
   --frame-light:#D9D6EC;
 }
-:root[data-main-theme='green'] .ds-root {
+:root[data-main-theme='lime'] .ds-root {
   --main-light:#E8EBAF; --main-medium:#D5DA6D; --main-dark:#A9B73C; --main-deep:#5C6B24;
   --dark-heading:#E8EBAF; --dark-accent:#A9B73C; --dark-accent-text:#E8EBAF; --dark-accent-2:#E8EBAF;
   --light-gradient:linear-gradient(180deg,#E8EBAF 0%,#F6F7E1 45%,#FFFFFF 100%);
@@ -16,6 +40,15 @@
   --inner-light:color-mix(in srgb,#E8EBAF 38%,#FFFFFF);
   --raised-light:color-mix(in srgb,#E8EBAF 62%,#FFFFFF);
   --frame-light:color-mix(in srgb,#D5DA6D 55%,#FFFFFF);
+}
+:root[data-main-theme='green'] .ds-root {
+  --main-light:#CDEEDD; --main-medium:#77C69C; --main-dark:#3F9E6F; --main-deep:#1E4D36;
+  --dark-heading:#CDEEDD; --dark-accent:#3F9E6F; --dark-accent-text:#CDEEDD; --dark-accent-2:#CDEEDD;
+  --light-gradient:linear-gradient(180deg,#CDEEDD 0%,#EFF9F3 45%,#FFFFFF 100%);
+  --primary-light:#77C69C; --secondary-light:#CDEEDD;
+  --inner-light:color-mix(in srgb,#CDEEDD 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#CDEEDD 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#77C69C 55%,#FFFFFF);
 }
 :root[data-main-theme='pink'] .ds-root {
   --main-light:#F7CBD9; --main-medium:#F1A9C1; --main-dark:#D96A94; --main-deep:#7A3A56;
@@ -27,8 +60,8 @@
   --frame-light:color-mix(in srgb,#F1A9C1 55%,#FFFFFF);
 }
 :root[data-main-theme='orange'] .ds-root {
-  --main-light:#FECAAA; --main-medium:#FD9E65; --main-dark:#E07B39; --main-deep:#8A4A22;
-  --dark-heading:#FECAAA; --dark-accent:#E07B39; --dark-accent-text:#FECAAA; --dark-accent-2:#FECAAA;
+  --main-light:#FECAAA; --main-medium:#FD9E65; --main-dark:#F47F43; --main-deep:#8A4A22;
+  --dark-heading:#FECAAA; --dark-accent:#F47F43; --dark-accent-text:#FECAAA; --dark-accent-2:#FECAAA;
   --light-gradient:linear-gradient(180deg,#FECAAA 0%,#FFEBDF 45%,#FFFFFF 100%);
   --primary-light:#FD9E65; --secondary-light:#FECAAA;
   --inner-light:color-mix(in srgb,#FECAAA 38%,#FFFFFF);
@@ -36,22 +69,22 @@
   --frame-light:color-mix(in srgb,#FD9E65 55%,#FFFFFF);
 }
 :root[data-main-theme='yellow'] .ds-root {
-  --main-light:#FEEABA; --main-medium:#FDD982; --main-dark:#F0C040; --main-deep:#7A5E1E;
+  --main-light:#FEEABA; --main-medium:#FFD37D; --main-dark:#F0C040; --main-deep:#5D4F23;
   --dark-heading:#FEEABA; --dark-accent:#F0C040; --dark-accent-text:#FEEABA; --dark-accent-2:#FEEABA;
   --light-gradient:linear-gradient(180deg,#FEEABA 0%,#FFF7E5 45%,#FFFFFF 100%);
-  --primary-light:#FDD982; --secondary-light:#FEEABA;
+  --primary-light:#FFD37D; --secondary-light:#FEEABA;
   --inner-light:color-mix(in srgb,#FEEABA 38%,#FFFFFF);
   --raised-light:color-mix(in srgb,#FEEABA 62%,#FFFFFF);
-  --frame-light:color-mix(in srgb,#FDD982 55%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#FFD37D 55%,#FFFFFF);
 }
 :root[data-main-theme='blue'] .ds-root {
-  --main-light:#DAE1FD; --main-medium:#BBC8FC; --main-dark:#7E93E0; --main-deep:#35497E;
+  --main-light:#D9EEFF; --main-medium:#9ED0FF; --main-dark:#7E93E0; --main-deep:#303C4F;
   --dark-heading:#E6E8F5; --dark-accent:#7E93E0; --dark-accent-text:#E6E8F5; --dark-accent-2:#E6E8F5;
-  --light-gradient:linear-gradient(180deg,#DAE1FD 0%,#F1F4FE 45%,#FFFFFF 100%);
-  --primary-light:#BBC8FC; --secondary-light:#DAE1FD;
-  --inner-light:color-mix(in srgb,#DAE1FD 38%,#FFFFFF);
-  --raised-light:color-mix(in srgb,#DAE1FD 62%,#FFFFFF);
-  --frame-light:color-mix(in srgb,#BBC8FC 55%,#FFFFFF);
+  --light-gradient:linear-gradient(180deg,#D9EEFF 0%,#EDF6FF 45%,#FFFFFF 100%);
+  --primary-light:#9ED0FF; --secondary-light:#D9EEFF;
+  --inner-light:color-mix(in srgb,#D9EEFF 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#D9EEFF 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#9ED0FF 55%,#FFFFFF);
 }
 :root[data-main-theme='red'] .ds-root {
   --main-light:#FAD1D1; --main-medium:#F28B8B; --main-dark:#E06565; --main-deep:#7A3538;
@@ -70,6 +103,15 @@
   --inner-light:color-mix(in srgb,#EFE0CB 38%,#FFFFFF);
   --raised-light:color-mix(in srgb,#EFE0CB 62%,#FFFFFF);
   --frame-light:color-mix(in srgb,#D8BFA0 55%,#FFFFFF);
+}
+:root[data-main-theme='brown'] .ds-root {
+  --main-light:#F9F7F0; --main-medium:#BFAE9F; --main-dark:#8A6F5C; --main-deep:#3F342F;
+  --dark-heading:#F9F7F0; --dark-accent:#8A6F5C; --dark-accent-text:#F9F7F0; --dark-accent-2:#F9F7F0;
+  --light-gradient:linear-gradient(180deg,#F9F7F0 0%,#FDFBF7 45%,#FFFFFF 100%);
+  --primary-light:#BFAE9F; --secondary-light:#F9F7F0;
+  --inner-light:color-mix(in srgb,#F9F7F0 38%,#FFFFFF);
+  --raised-light:color-mix(in srgb,#F9F7F0 62%,#FFFFFF);
+  --frame-light:color-mix(in srgb,#BFAE9F 55%,#FFFFFF);
 }
 :root[data-main-theme='white'] .ds-root {
   --main-light:#FFFFFF; --main-medium:#FFFFFF; --main-dark:#1C1F24; --main-deep:#1C1F24;
