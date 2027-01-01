@@ -36,8 +36,8 @@
   --frame-light:color-mix(in srgb,#FD9E65 55%,#FFFFFF);
 }
 :root[data-main-theme='yellow'] .ds-root {
-  --main-light:#FEEABA; --main-medium:#FDD982; --main-dark:#E0AC3A; --main-deep:#7A5E1E;
-  --dark-heading:#FEEABA; --dark-accent:#E0AC3A; --dark-accent-text:#FEEABA; --dark-accent-2:#FEEABA;
+  --main-light:#FEEABA; --main-medium:#FDD982; --main-dark:#F0C040; --main-deep:#7A5E1E;
+  --dark-heading:#FEEABA; --dark-accent:#F0C040; --dark-accent-text:#FEEABA; --dark-accent-2:#FEEABA;
   --light-gradient:linear-gradient(180deg,#FEEABA 0%,#FFF7E5 45%,#FFFFFF 100%);
   --primary-light:#FDD982; --secondary-light:#FEEABA;
   --inner-light:color-mix(in srgb,#FEEABA 38%,#FFFFFF);
