@@ -175,6 +175,7 @@ export const itemTokens = [
   ['filter-tabs', 'gradient outline pill: radius 999px, 3px gradient border, padding 8px 18px, Geist 600 14.5px, min-height 40px, selected fill; solid tab variant Poppins 600 14px, padding 8px 12px, min-height 32px'],
   // Menus
   ['rounded-menu', 'rounded pill menu, sliding thumb motion-rubber'],
+  ['rounded-menu-toggle', 'two-option toggle variant of Rounded Menu, same pill style and sliding indicator motion-rubber, radius-pill, selected fill lighter purple #D3CEE8 in light mode'],
   // Components
   ['event-row', 'Dashboard event row: date square at start, category bar, title, location'],
   ['date-square', 'Dashboard date square at the start of the event row'],
