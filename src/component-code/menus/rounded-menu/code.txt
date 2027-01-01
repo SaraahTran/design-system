@@ -89,6 +89,8 @@ body, header.hero, .anchor-nav, .anchor-nav button, .theme-toggle,
 :root[data-theme="dark"] .only-light.grad-card { display: none; }
 :root[data-theme="dark"] .only-dark.bg-card,
 :root[data-theme="dark"] .only-dark.grad-card { display: flex; }
+#gradients .only-dark { padding-top: 44px; }
+@media (max-width: 899px) { #gradients .only-dark { padding-top: 40px; } }
 
 JS
 /* Code JS for: .rubber-segment */

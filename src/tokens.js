@@ -173,6 +173,7 @@ export const componentTokens = [
   ['button-gradient-outline', 'transparent, no fill, 4px family gradient outline only (masked ring), radius-pill, height 60px, padding 0 16px, PP Neue Montreal 600 15px'],
   ['button-solid-outline', 'transparent, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, min-height 48px, padding 10px 22px, PP Neue Montreal 600 14.5px, selected solid fill, toggle one selected'],
   ['button-squarish', 'Pill Menu squarish shape, container radius-squarish-container 16px / buttons radius-squarish 12px, centred, transparent 3px solid theme outline, min-height 44px, padding 8px 20px, PP Neue Montreal 600 14.5px, selected solid fill'],
+  ['button-header-circle', 'header circles minimise/expand and moon/sun: 36px circle / 18px icon mobile, 44px / 20px web, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, white card fill light / #24273A dark, minus/plus stroke 2.5, moon/sun stroke 2, press scale .97 on motion-press-duration 150ms / motion-press-easing ease'],
   ['sticky-note', 'square aspect-ratio 1/1, three in a row on web, blue #9ED0FF / NAB grey #D8DBE0 / pink #F1A9C1, dark #1C1F24 title and body, r8, padding 36/20/20, top strip 24px, rotate .3deg'],
   ['browser-window', 'chrome #EAE2EF / dark #2F3148, r16, address pill, manual scroll, 2s top hold'],
   ['browser-tab-fan', 'tab windows r16, poses 90/160px, 5/9deg, scale .92/.84'],
@@ -245,6 +246,7 @@ export const itemTokens = [
   ['button-squarish', 'Pill Menu squarish shape, container radius-squarish-container 16px / buttons radius-squarish 12px, centred, transparent 3px solid theme outline, min-height 44px, padding 8px 20px, PP Neue Montreal 600 14.5px, selected solid fill'],
   ['button-outline', 'white card-surface fill, 2px solid rgba(0,22,102,.1), radius 8px, padding 6px 12px, PP Neue Montreal 600 12px, min-height 32px, gap 6px'],
   ['filter-tabs', 'gradient outline pill: radius 999px, 3px gradient border, padding 8px 18px, PP Neue Montreal 600 14.5px, min-height 40px, selected fill; solid tab variant Poppins 600 14px, padding 8px 12px, min-height 32px'],
+  ['button-header-circle', 'header circles minimise/expand and moon/sun: 36px circle / 18px icon mobile, 44px / 20px web, 3px solid theme outline (main-dark light, main-dark-accent dark), radius-pill, white card fill light / #24273A dark, minus/plus stroke 2.5, moon/sun stroke 2, press scale .97 on motion-press-duration 150ms / motion-press-easing ease'],
   // Menus
   ['rounded-menu', 'rounded pill menu, sliding thumb motion-rubber'],
   ['rounded-menu-toggle', 'two-option toggle variant of Rounded Menu, same pill style and sliding indicator motion-rubber, radius-pill, selected fill lighter purple #D3CEE8 in light mode'],

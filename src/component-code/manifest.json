@@ -580,6 +580,18 @@
     ]
   },
   {
+    "section": "buttons",
+    "title": "Header Circle Icons",
+    "path": "src/component-code/buttons/header-circle-icons",
+    "files": [
+      "code.txt",
+      "tokens.css",
+      "header-circle-icons.html",
+      "header-circle-icons.css",
+      "header-circle-icons.js"
+    ]
+  },
+  {
     "section": "menus",
     "title": "Rectangle Menu",
     "path": "src/component-code/menus/rectangle-menu",
